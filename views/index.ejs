@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <%- include('partials/header', { title: title}); -%>
+</head>
+<body>
+    <h1><%= title %></h1>
+    <p><%- utils.stripTags("<b>Bold</b><i>Italic</i>",['i']) %></p>
+    <form action="/" method="post">
+        <input type="text" name="name" id="name" />
+        <input type="text" name="address" id="address" />
+        <button type="submit">Go</button>
+    </form>
+</body>
+</html>
