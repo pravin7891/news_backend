@@ -1,0 +1,36 @@
+'use strict';
+const bcrypt = require('bcrypt');
+/** @type {import('sequelize-cli').Migration} */
+module.exports = {
+  async up (queryInterface, Sequelize) {
+    /**
+     * Add seed commands here.
+     *
+     * Example:
+     * await queryInterface.bulkInsert('People', [{
+     *   name: 'John Doe',
+     *   isBetaMember: false
+     * }], {});
+    */
+    return queryInterface.bulkInsert('users', [{
+      firstName: 'Admin',
+      email: 'pravin77891@gmail.com',
+      password: bcrypt.hashSync('Express1234', bcrypt.genSaltSync(8)),
+    },
+    {
+      firstName: 'Editor',
+      email: 'edit@example.com',
+      password: bcrypt.hashSync('Express1234', bcrypt.genSaltSync(8)),
+    }]);
+  },
+
+  async down (queryInterface, Sequelize) {
+    /**
+     * Add commands to revert seed here.
+     *
+     * Example:
+     * await queryInterface.bulkDelete('People', null, {});
+     */
+    return queryInterface.bulkDelete('users', null, {});
+  }
+};

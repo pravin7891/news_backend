@@ -2,7 +2,7 @@
 const {
   Model
 } = require('sequelize');
-const Report = require('./report');
+const {Report} = require('./index');
 module.exports = (sequelize, DataTypes) => {
   class Category extends Model {
     /**
@@ -12,7 +12,7 @@ module.exports = (sequelize, DataTypes) => {
      */
     static associate(models) {
       // define association here
-      Category.hasMany(Report,{
+      this.hasMany(models.Report,{
         foreignKey: 'category_id'
       })
     }

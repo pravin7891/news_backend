@@ -11,7 +11,7 @@ module.exports = (sequelize, DataTypes) => {
      */
     static associate(models) {
       // define association here
-      User.hasMany(Report,{
+      this.hasMany(models.Report,{
         foreignKey: 'user_id'
       })
     }
@@ -30,5 +30,5 @@ module.exports = (sequelize, DataTypes) => {
     tableName: 'users',
     modelName: 'User',
   });
-  return User;
-};
+return User;
+}

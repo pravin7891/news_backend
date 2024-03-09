@@ -1,5 +1,4 @@
 'use strict';
-const Report = require('../models/report');
 /** @type {import('sequelize-cli').Migration} */
 module.exports = {
   async up(queryInterface, Sequelize) {
@@ -11,13 +10,13 @@ module.exports = {
         type: Sequelize.INTEGER
       },
       report_id: {
-          type: DataTypes.INTEGER,
-          references: {
-            // This is a reference to another model
-            model: Report,
-            // This is the column name of the referenced model
-            key: 'id',
-          }          
+          type: Sequelize.INTEGER,
+        references: {
+          // This is a reference to another model
+          model: 'reports',
+          // This is the column name of the referenced model
+          key: 'id',
+        }          
       },
       content: {
         type: Sequelize.TEXT('long'),
@@ -33,7 +32,8 @@ module.exports = {
       },
       createdAt: {
         allowNull: false,
-        type: Sequelize.DATE
+        type: Sequelize.DATE,
+        defaultValue: Sequelize.literal('CURRENT_TIMESTAMP')
       },
       updatedAt: {
         allowNull: false,

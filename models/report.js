@@ -2,9 +2,8 @@
 const {
   Model
 } = require('sequelize');
-const User = require('./user');
-const Category = require('./category');
-const Reportmeta = require('./reportmeta');
+const {User, Category, Reportmeta} = require('./index');
+
 module.exports = (sequelize, DataTypes) => {
   class Report extends Model {
     /**
@@ -14,9 +13,9 @@ module.exports = (sequelize, DataTypes) => {
      */
     static associate(models) {
       // define association here
-      Report.belongsTo(User);
-      Report.belongsTo(Category);
-      Report.hasOne(Reportmeta, {
+      this.belongsTo(models.User);
+      this.belongsTo(models.Category);
+      this.hasOne(models.ReportMeta, {
         onUpdate: 'CASCADE'
       })
     }

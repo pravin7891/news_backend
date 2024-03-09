@@ -1,6 +1,6 @@
 'use strict';
-const Category = require('../models/category');
-const User = require('../models/user');
+const {Category, User} = require('../models');
+
 /** @type {import('sequelize-cli').Migration} */
 module.exports = {
   async up(queryInterface, Sequelize) {
@@ -12,22 +12,22 @@ module.exports = {
         type: Sequelize.INTEGER
       },
       user_id: {
-        type: Sequelize.STRING,
-        references: {
-          // This is a reference to another model
-          model: User,
-          // This is the column name of the referenced model
-          key: 'id',
-        }   
+        type: Sequelize.INTEGER,
+        // references: {
+        //   // This is a reference to another model
+        //   model: User,
+        //   // This is the column name of the referenced model
+        //   key: 'id',
+        // }   
       },
       category_id: {
-        type: Sequelize.STRING,
-        references: {
-          // This is a reference to another model
-          model: Category,
-          // This is the column name of the referenced model
-          key: 'id',
-        }   
+        type: Sequelize.INTEGER,
+        // references: {
+        //   // This is a reference to another model
+        //   model: Category,
+        //   // This is the column name of the referenced model
+        //   key: 'id',
+        // }   
       },
       title: {
         type: Sequelize.STRING
@@ -36,23 +36,28 @@ module.exports = {
         type: Sequelize.STRING
       },
       authors: {
-        type: Sequelize.STRING
+        type: Sequelize.STRING,
+        allowNull: true,
       },
       description: {
-        type: Sequelize.STRING
+        type: Sequelize.STRING,
+        allowNull: true,
       },
       keyword: {
         type: Sequelize.STRING
       },
       pubDate: {
-        type: Sequelize.DATE
+        type: Sequelize.DATE,
+        allowNull: true,
       },
       isDraft: {
-        type: Sequelize.BOOLEAN
+        type: Sequelize.BOOLEAN,
+        defaultValue: 1
       },
       createdAt: {
         allowNull: false,
-        type: Sequelize.DATE
+        type: Sequelize.DATE,
+         defaultValue: Sequelize.literal('CURRENT_TIMESTAMP')
       },
       updatedAt: {
         allowNull: false,

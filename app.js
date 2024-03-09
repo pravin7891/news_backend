@@ -6,11 +6,22 @@ const app = express();
 require('dotenv').config();
 const helper = require('./resources/utils');
 const {staticRoutes} = require('./routes/customRoutes');
-//initialize Database
-require('./db');
-const session = require('express-session')
+
+const session = require('express-session');
 const { createLogger, format, transports } = require('winston');
-const {combine, printf, timestamp, metadata} = format
+const {combine, printf, timestamp, metadata} = format;
+//initialize Database
+const {sequelize} = require('./models');
+(async function(){
+  try {
+  await sequelize.authenticate();
+  console.log('Database Connection has been established successfully.');
+} catch (error) {
+  console.error('Unable to connect to the database:', error);
+}
+})();
+
+const { requiresAuthentication, requiresNoAuthentication } = require('./middlewares')
 const loggerFormat = printf(({level, message, timestamp, ...metadata}) =>{
   let msg =   `{timestamp: ${timestamp} level: ${level} message: ${message}}`;
   if(metadata){
@@ -22,7 +33,8 @@ const loggerFormat = printf(({level, message, timestamp, ...metadata}) =>{
     msg += ' '+JSON.stringify(metadata);
   }
 });
-global.logger = createLogger({
+
+app.locals.logger = createLogger({
   format: combine(timestamp(),loggerFormat),
   transports: [
     new transports.Console({
@@ -30,12 +42,16 @@ global.logger = createLogger({
     })
   ]
 })
-app.use(express.static('public'))
+//app.use(express.static('public'));
+app.use('/static/', express.static( __dirname + '/public/static' ));
+app.use('/assets/', express.static( __dirname + '/public/assets' ));
+
 app.use(express.urlencoded({ extended: true }));
 app.use(session({
   secret: 'hfs@3fg5ikhdFvbhjFGb',  // a secret string used to sign the session ID cookie
   resave: false,  // don't save session if unmodified
-  saveUninitialized: false  // don't create session until something stored
+  saveUninitialized: false,  // don't create session until something stored
+  cookie: { maxAge: 60000 }
 }));
 //expose url to view
 app.use ((req, res, next) => {
@@ -66,9 +82,8 @@ app.set('view engine', 'ejs');
 
 //Register your routes
 app.use('/', siteRouter);
-app.use('/auth/', authRouter);
-app.use('/admin/', adminRouter);
-
+app.use('/auth/',requiresNoAuthentication, authRouter);
+app.use('/admin/', requiresAuthentication, adminRouter);
 //error handling
 function logErrors (err, req, res, next) {
   console.error(err.stack)
