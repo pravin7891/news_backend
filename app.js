@@ -1,6 +1,7 @@
 const express = require('express');
 const siteRouter = require('./routes/site');
 const adminRouter = require('./routes/admin');
+const adminApiRouter = require('./routes/api.admin');
 const authRouter = require('./routes/auth');
 const app = express();
 require('dotenv').config();
@@ -84,6 +85,7 @@ app.set('view engine', 'ejs');
 app.use('/', siteRouter);
 app.use('/auth/',requiresNoAuthentication, authRouter);
 app.use('/admin/', requiresAuthentication, adminRouter);
+app.use('/api/', requiresAuthentication, adminApiRouter);
 //error handling
 function logErrors (err, req, res, next) {
   console.error(err.stack)

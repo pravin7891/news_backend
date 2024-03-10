@@ -1,0 +1,65 @@
+<nav class="navbar navbar-light navbar-vertical navbar-expand-xl" aria-labelledby="dropdownMenuButton1">
+  <script>
+    var navbarStyle = localStorage.getItem("navbarStyle");
+    if (navbarStyle && navbarStyle !== 'transparent') {
+      document.querySelector('.navbar-vertical').classList.add(`navbar-${navbarStyle}`);
+    }
+  </script>            
+  <div class="collapse navbar-collapse" id="navbarVerticalCollapse">
+    <div class="navbar-vertical-content scrollbar">
+      <ul class="navbar-nav flex-column mb-3" id="navbarVerticalNav">
+        <li class="nav-item">
+          <!-- parent pages--><a class="nav-link dropdown-indicator" href="#dashboard" role="button" data-bs-toggle="collapse" aria-expanded="true" aria-controls="dashboard">
+            <div class="d-flex align-items-center"><span class="nav-link-icon">
+              </span><span class="nav-link-text ps-1">Dashboard</span></div>
+          </a>                  
+        </li>
+<li class="nav-item">
+    <!-- label-->
+    <div class="row navbar-vertical-label-wrapper mt-3 mb-2">
+      <div class="col-auto navbar-vertical-label">Pages</div>
+      <div class="col ps-0">
+        <hr class="mb-0 navbar-vertical-divider">
+      </div>
+    </div><a class="nav-link" href="#authentication" role="button" data-bs-toggle="collapse" aria-expanded="false" aria-controls="authentication">
+      <div class="d-flex align-items-center"><span class="nav-link-icon"><svg class="svg-inline--fa fa-lock fa-w-14" aria-hidden="true" focusable="false" data-prefix="fas" data-icon="lock" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" data-fa-i2svg=""><path fill="currentColor" d="M400 224h-24v-72C376 68.2 307.8 0 224 0S72 68.2 72 152v72H48c-26.5 0-48 21.5-48 48v192c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48V272c0-26.5-21.5-48-48-48zm-104 0H152v-72c0-39.7 32.3-72 72-72s72 32.3 72 72v72z"></path></svg><!-- <span class="fas fa-lock"></span> Font Awesome fontawesome.com --></span><span class="nav-link-text ps-1">Authentication</span></div>
+    </a>
+    <!-- Main nav link 1-->
+    <a class="nav-link dropdown-indicator" href="#categories" role="button" data-bs-toggle="collapse" aria-expanded="false" aria-controls="reports">
+      <div class="d-flex align-items-center"><span class="nav-link-icon">
+        <span class="material-symbols-outlined">article</span>
+      </span><span class="nav-link-text ps-1">Categories</span></div>
+    </a>
+    <!-- slide down sublinks -->
+    <ul class="nav collapse" id="categories">
+      <li class="nav-item"><a class="nav-link" href="/admin/categories" data-bs-toggle="" aria-expanded="false">
+          <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Manage Categories</span></div>
+        </a><!-- more inner pages-->
+      </li>
+      <li class="nav-item"><a class="nav-link" href="/admin/categories/add" data-bs-toggle="" aria-expanded="false">
+          <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Add New</span></div>
+        </a>
+      </li>
+    </ul>    
+    <!-- Main nav link 2-->
+    <a class="nav-link dropdown-indicator" href="#reports" role="button" data-bs-toggle="collapse" aria-expanded="false" aria-controls="reports">
+        <div class="d-flex align-items-center"><span class="nav-link-icon">
+          <span class="material-symbols-outlined">article</span>
+        </span><span class="nav-link-text ps-1">Reports</span></div>
+      </a>
+      <!-- slide down sublinks -->
+      <ul class="nav collapse" id="reports">
+        <li class="nav-item"><a class="nav-link" href="/admin/reports" data-bs-toggle="" aria-expanded="false">
+            <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Manage Reports</span></div>
+          </a><!-- more inner pages-->
+        </li>
+        <li class="nav-item"><a class="nav-link" href="/admin/reports/add" data-bs-toggle="" aria-expanded="false">
+            <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Add New</span></div>
+          </a><!-- more inner pages-->
+        </li>
+      </ul>           
+  </li>   
+</ul>                  
+</div>
+</div>
+</nav>

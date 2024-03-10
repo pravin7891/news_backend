@@ -1,4 +1,5 @@
 const userService = require('../../services/users.service');
+const bcrypt = require('bcrypt');
 
 exports.loginViewHandler = async(req,res) => {
     try {
@@ -14,19 +15,25 @@ exports.loginViewHandler = async(req,res) => {
         next(error); 
     }
 } 
-exports.loginHandler = async(req,res) => {
+exports.loginHandler = async(req,res, next) => {
     try {
-        
         const user = await userService.getUserByEmail(req.body.email);
-        console.log('body user: ', user);
         if(user){
+            const isValid = await bcrypt.compare(req.body.password, user.password);
+            console.log('isValid: ', isValid);
+            if(!isValid){
+                req.session.error = 'Incorrect username or password';
+                return res.redirect('/auth/slk/secure/login');
+            }
+            delete user.password;
             req.session.user = user
-            res.redirect('/admin/dashboard');
+            return res.redirect('/admin/dashboard');
         } else {
             req.session.error = 'Incorrect username or password';
-            res.redirect('/auth/slk/secure/login');
+            return res.redirect('/auth/slk/secure/login');
         }
     } catch (error) {
+        console.log('ERrr: ', error);
         next(error); 
     }
 } 
