@@ -13,7 +13,7 @@ module.exports = (sequelize, DataTypes) => {
     static associate(models) {
       // define association here
       this.hasMany(models.Report,{
-        foreignKey: 'category_id'
+        foreignKey: 'categoryId'
       })
     }
   }

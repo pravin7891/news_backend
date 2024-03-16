@@ -9,7 +9,7 @@ module.exports = {
         primaryKey: true,
         type: Sequelize.INTEGER
       },
-      report_id: {
+      reportId: {
           type: Sequelize.INTEGER,
         references: {
           // This is a reference to another model
@@ -26,7 +26,7 @@ module.exports = {
         type: Sequelize.TEXT('long'),
         allowNull: true,
       },
-      key_players: {
+      keyPlayers: {
         type: Sequelize.TEXT('long'),
         allowNull: true,
       },

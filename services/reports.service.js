@@ -1,4 +1,4 @@
-const {Report} = require('../models');
+const {Report, ReportMeta} = require('../models');
 
 const getAll = async (id) => {
     try {
@@ -7,6 +7,19 @@ const getAll = async (id) => {
     } finally {}
 }
 
+const createReport = async (data) => {
+  try {
+    return await Report.create(data); 
+  } finally {}
+}
+const createReportMeta = async (report_id, data) => {
+  try {
+    return await ReportMeta.create({
+      report_id,
+      ...data
+    }); 
+  } finally {}
+}
 module.exports = {
-  getAll
+  getAll, createReport, createReportMeta
 }

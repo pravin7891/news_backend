@@ -1,6 +1,10 @@
 const express = require('express');
 const adminRouter = express.Router();
 const {userHomeViewHandler, logoutHandler} = require('../controllers/backend/dashboard.controller');
+const {listViewHandler, addViewHandler, editViewHandler} = require('../controllers/backend/reports.controller');
 adminRouter.get('/dashboard', userHomeViewHandler);
+adminRouter.get('/reports', listViewHandler);
+adminRouter.get('/reports/add', addViewHandler);
+adminRouter.get('/reports/edit', editViewHandler);
 adminRouter.get('/logout', logoutHandler);
 module.exports = adminRouter;

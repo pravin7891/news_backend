@@ -11,7 +11,7 @@ module.exports = {
         primaryKey: true,
         type: Sequelize.INTEGER
       },
-      user_id: {
+      userId: {
         type: Sequelize.INTEGER,
         // references: {
         //   // This is a reference to another model
@@ -20,7 +20,7 @@ module.exports = {
         //   key: 'id',
         // }   
       },
-      category_id: {
+      categoryId: {
         type: Sequelize.INTEGER,
         // references: {
         //   // This is a reference to another model
@@ -40,11 +40,59 @@ module.exports = {
         allowNull: true,
       },
       description: {
-        type: Sequelize.STRING,
+        type: Sequelize.TEXT('medium'),
         allowNull: true,
       },
       keyword: {
         type: Sequelize.STRING
+      },
+      infoTitle: {
+        type: Sequelize.TEXT('medium'),
+        allowNull: true
+      },
+      cagr: {
+        type: Sequelize.STRING,
+        allowNull: false,
+      },
+      baseYear: {
+        type: Sequelize.STRING,
+        allowNull: false,
+      },
+      forecastYear: {
+        type: Sequelize.STRING,
+        allowNull: false,
+      },
+      marketSizeBaseYear: {
+        type: Sequelize.STRING,
+        allowNull: false,
+      },
+      marketSizeForecastYear: {
+        type: Sequelize.STRING,
+        allowNull: false,
+      },
+      singleUser: {
+        type: Sequelize.INTEGER,
+        defaultValue: 0,
+      },
+      multiUser: {
+        type: Sequelize.INTEGER,
+        defaultValue: 0,
+      },
+      corporateUser: {
+        type: Sequelize.INTEGER,
+        defaultValue: 0,
+      },
+      metaTitle: {
+        type: Sequelize.STRING,
+        allowNull: true,
+      },
+      metaDescription: {
+        type: Sequelize.STRING,
+        allowNull: true,
+      },
+      metaKeywords: {
+        type: Sequelize.STRING,
+        allowNull: true,
       },
       pubDate: {
         type: Sequelize.DATE,

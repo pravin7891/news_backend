@@ -14,10 +14,10 @@ module.exports = (sequelize, DataTypes) => {
     static associate(models) {
       // define association here
       this.belongsTo(models.User, {
-        foreignKey: 'user_id'
+        foreignKey: 'userId'
       });
       this.belongsTo(models.Category, {
-        foreignKey: 'category_id'
+        foreignKey: 'categoryId'
       });
       this.hasOne(models.ReportMeta, {
         onUpdate: 'CASCADE'
@@ -30,8 +30,19 @@ module.exports = (sequelize, DataTypes) => {
     title: DataTypes.STRING,
     slug: DataTypes.STRING,
     authors: DataTypes.STRING,
-    description: DataTypes.STRING,
+    description: DataTypes.TEXT,
     keyword: DataTypes.STRING,
+    cagr: DataTypes.STRING,
+    baseYear: DataTypes.STRING,
+    forecastYear: DataTypes.STRING,
+    marketSizeBaseYear: DataTypes.STRING,
+    marketSizeForecastYear: DataTypes.STRING,
+    singleUser: DataTypes.INTEGER,
+    multiUser: DataTypes.INTEGER,
+    corporateUser: DataTypes.INTEGER,
+    metaTitle: DataTypes.STRING,
+    metaDescription: DataTypes.STRING,
+    metaKeywords: DataTypes.STRING,
     pubDate: DataTypes.DATE,
     isDraft: DataTypes.BOOLEAN
   }, {

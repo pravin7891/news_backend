@@ -1,6 +1,17 @@
+/**
+ * This file has definations of API Routes in Admin panel
+ */
+
 const express = require('express');
 const adminApiRouter = express.Router();
-const { getAllReports} = require('../controllers/backend/api/reports.controller');
+const { getAllReports, addReport} = require('../controllers/backend/api/reports.controller');
+const { getAllCategories, storeCategory} = require('../controllers/backend/api/categories.controller');
+
+//Category API Routes
+adminApiRouter.get('/categories', getAllCategories);
+adminApiRouter.post('/categories', storeCategory);
+//Report API Routes
 adminApiRouter.get('/reports', getAllReports);
+adminApiRouter.post('/reports/add', addReport);
 
 module.exports = adminApiRouter;

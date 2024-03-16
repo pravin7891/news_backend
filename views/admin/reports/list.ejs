@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%=title%></title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Zenh87qX5JnK2Jl0vWa8Ck2rdkQ2Bzep5IDxbcnCeuOxjzrPF/et3URy9Bv1WTRi" crossorigin="anonymous">
+    <!-- <link rel="stylesheet" href="css/theme.min.css"> -->
+    <link rel="stylesheet" href="/static/css/theme.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <script>
+      "use strict";
+
+/* -------------------------------------------------------------------------- */
+
+/*                              Config                                        */
+
+/* -------------------------------------------------------------------------- */
+var CONFIG = {
+  isNavbarVerticalCollapsed: false,
+  theme: 'light',
+  isFluid: false,
+  navbarStyle: 'transparent',
+  navbarPosition: 'vertical'
+};
+Object.keys(CONFIG).forEach(function (key) {
+  if (localStorage.getItem(key) === null) {
+    localStorage.setItem(key, CONFIG[key]);
+  }
+});
+
+if (JSON.parse(localStorage.getItem('isNavbarVerticalCollapsed'))) {
+  document.documentElement.classList.add('navbar-vertical-collapsed');
+}
+
+if (localStorage.getItem('theme') === 'dark') {
+  document.documentElement.classList.add('dark');
+}
+    </script>
+</head>
+<body>
+    <main class="main" id="top">
+        <div class="container" data-layout="container">
+          <script>
+            var isFluid = JSON.parse(localStorage.getItem('isFluid'));
+            if (isFluid) {
+              var container = document.querySelector('[data-layout]');
+              container.classList.remove('container');
+              container.classList.add('container-fluid');
+            }
+          </script>
+          <!-- top nav logo search and profile options-->
+          <%- include('../partials/top-nav') -%>
+          <div class="row">
+            <div class="col-xl-2">
+              <%- include('../partials/sidebar') -%>
+            </div>
+            <div class="col-xl-10">
+              <div class="content">
+                <div class="row g-3 mb-3">
+                 <div class="page-header">
+                  <h2>Manage Reports</h2>              
+                 </div>
+                 <div class="page-content">
+                  <div class="row">
+                    <div class="col-md-12">
+                      <div class="card">
+                        <!-- <div class="card-header d-flex justify-content-between">
+                          <div class="card-header-text ">Reports</div>
+                        </div> -->
+                       
+                        <div class="card-body">
+                          <div class="row ">
+                            <form id="filtersfrm" class="row row-cols-lg-auto mt-3 align-items-center">
+                              <div class="col-12">                                
+                                <div class="input-group">
+                                  <input type="text" name="s" class="form-control" id="inlineFormInputGroupUsername" placeholder="Search">
+                                </div>
+                              </div>
+                            
+                              <div class="col-12">
+                                <select class="form-select" name="category" id="inlineFormSelectPref">
+                                  <option selected>Choose...</option>
+                                  <option value="1">One</option>
+                                  <option value="2">Two</option>
+                                  <option value="3">Three</option>
+                                </select>
+                              </div>                           
+                            
+                              <div class="col-12">
+                                <button type="submit" class="btn btn-primary btn-sm">Submit</button>
+                              </div>
+                            </form>
+                          </div>
+                          <div class="row mt-3">
+                            <div class="col-md-7">
+                              <div class="actions">
+                                <select name="sort" id="sort" onChange="listSortBy(this)">
+                                  <option value="title_asc">Title A-Z</option>
+                                  <option value="title_desc">Title Z-A</option>
+                                  <option value="date_asc">Older First</option>
+                                  <option value="date_desc" selected="">Newer First</option>
+                                </select>
+                                <select name="per_Page" id="per_Page" onChange="listPerPage(this)">
+                                  <option value="20">20</option>
+                                  <option value="50">50</option>
+                                  <option value="100">100</option>
+                                  <option value="500">500</option>
+                                </select>
+                                <button class="btn btn-danger btn-xs " type="button" name="action" value="delete">Delete</button> 
+                                <button class="btn btn-warning btn-xs pull-right ml10" type="button" name="action" value="published">Mark as Published</button>
+                               <!--  <button class="btn btn-danger btn-xs pull-right ml10" type="button" name="action" value="upcoming">Upcoming</button> -->
+                                <!-- <span class="iconwrap">
+                                    <i class="fa fa-refresh" onClick="reload()" aria-hidden="true" title="Reset Filters & Reload"></i>
+                                </span>
+                                
+                                  <span class="iconwrap">
+                                      <i class="fa fa-download" onClick="exportData()" aria-hidden="true" title="Export & Download"></i>
+                                  </span> -->
+                              </div>
+                              <form class="row d-flex align-items-center">                               
+                                <div class="col-md-5">
+                                  <div class="input-group mb-3">
+                                    
+                                    <select class="input-sm" placeholder="" >
+                                      <option value="">Choose Action</option>
+                                      <option value="">Delete</option>
+                                    </select>
+                                    <button class="btn btn-primary btn-sm" type="button" id="button-addon1">Submit</button>
+                                  </div>
+                                </div>
+                              </form>
+                            </div>
+                           
+                            <div class="col-md-5">
+                              <nav aria-label="Page navigation">
+                                <ul class="pagination d-flex justify-content-end">
+                                  <li class="page-item">
+                                    <a class="page-link" href="#" aria-label="Previous">
+                                      <span aria-hidden="true">&laquo;</span>
+                                    </a>
+                                  </li>
+                                  <li class="page-item"><a class="page-link" href="#">1</a></li>
+                                  <li class="page-item"><a class="page-link" href="#">2</a></li>
+                                  <li class="page-item"><a class="page-link" href="#">3</a></li>
+                                  <li class="page-item">
+                                    <a class="page-link" href="#" aria-label="Next">
+                                      <span aria-hidden="true">&raquo;</span>
+                                    </a>
+                                  </li>
+                                </ul>
+                              </nav>
+                            </div>
+                          </div>
+                        <div class="table-responsive mt-2">
+                          <table id="listajax" class="table">
+                            <thead>
+                              <tr>
+                                <th scope="col">#</th>
+                                <th scope="col">First</th>
+                                <th scope="col">Last</th>
+                                <th scope="col">Handle</th>
+                              </tr>
+                              <tbody>
+                                
+                              </tbody>
+                            </thead>
+                          </table>
+                        </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>                  
+                 </div>
+                  <footer class="footer">
+                    <div class="row g-0 justify-content-between fs--1 mt-4 mb-3">
+                      <div class="col-12 col-sm-auto text-center">
+                        <p class="mb-0 text-600"><br class="d-sm-none"> 2022 © <a href="http://pravinmehetre.com">Pravin Mehetre</a></p>
+                      </div>
+                      <div class="col-12 col-sm-auto text-center">
+                        <p class="mb-0 text-600">v1.0.0</p>
+                      </div>
+                    </div>
+                  </footer>
+              </div>         
+            </div>
+            </div>
+          </div> 
+      </main>
+    <!-- Bootstrapping js -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-OERcA2EqjJCMA+/3y+gxIOqMEjwtxJY7qPCqsdltbNJuaOe923+mo//f6V8Qbsw3" crossorigin="anonymous"></script>
+    <script src="/static/js/theme.js"></script>
+    <script src="/static/js/jquery-3.7.min.js"></script>
+
+    <!-- <script src="/static/js/plugins/toastr/toastr.min.js"></script> -->
+<script>
+      $(document).ready(function() { 
+        getPagingList();   
+});
+var ppage = document.getElementById('per_Page');
+    function listSortBy(sort){
+     var sval = sort.value;
+     var expl = sval.split('_');
+     $sortOn = expl[0];
+     $sortBy = expl[1];
+       if($sortOn == 'date'){
+         //console.log(sort.value); 
+          $sortOn = 'pubDate';          
+       }
+       //console.log('Sort: ', $sortOn, $sortBy);
+
+       getPagingList(1, $sortOn, $sortBy);
+    }
+    function listPerPage(ppage) {
+      getPagingList(1, 'pubDate', 'desc');
+    }
+// function showErrorToaster(msg='Something went wrong!'){
+//   setTimeout(function() {
+//                 toastr.options = {
+//                   "closeButton": true,
+//                   "debug": false,
+//                   "progressBar": true,
+//                   "preventDuplicates": false,
+//                   "positionClass": "toast-top-right",
+//                   "onclick": null,
+//                   "showDuration": "400",
+//                   "hideDuration": "3000",
+//                   "timeOut": "7000",
+//                   "extendedTimeOut": "1000",
+//                   "showEasing": "swing",
+//                   "hideEasing": "linear",
+//                   "showMethod": "fadeIn",
+//                   "hideMethod": "fadeOut"
+//                 };
+//                 toastr.error(msg, 'Error');
+
+//             }, 1300);
+// }
+// function showWarningMsg(msg='Something went wrong!'){
+//   setTimeout(function() {
+//                 toastr.options = {
+//                   "closeButton": true,
+//                   "debug": false,
+//                   "progressBar": true,
+//                   "preventDuplicates": false,
+//                   "positionClass": "toast-top-right",
+//                   "onclick": null,
+//                   "showDuration": "400",
+//                   "hideDuration": "3000",
+//                   "timeOut": "7000",
+//                   "extendedTimeOut": "1000",
+//                   "showEasing": "swing",
+//                   "hideEasing": "linear",
+//                   "showMethod": "fadeIn",
+//                   "hideMethod": "fadeOut"
+//                 };
+//                 toastr.success(msg, 'Warning');
+
+//             }, 1300);
+// }
+// function showSuccessToaster(msg='Operation completed successfully.'){
+//   setTimeout(function() {
+//                 toastr.options = {
+//                   "closeButton": true,
+//                   "debug": false,
+//                   "progressBar": true,
+//                   "preventDuplicates": false,
+//                   "positionClass": "toast-top-right",
+//                   "onclick": null,
+//                   "showDuration": "1000",
+//                   "hideDuration": "3000",
+//                   "timeOut": "3000",
+//                   "extendedTimeOut": "3000",
+//                   "showEasing": "swing",
+//                   "hideEasing": "linear",
+//                   "showMethod": "fadeIn",
+//                   "hideMethod": "fadeOut"
+//                 };
+//                 toastr.success(msg, 'Success');
+
+//             }, 500);
+// }
+function showErrors(msg='Something went wrong!',messages=null){
+    if (messages) {
+      $('#apilistmsg').html(`<div class="alert alert-danger alert-dismissable">
+                                <button aria-hidden="true" data-dismiss="alert" class="close" type="button">×</button>
+                                ${messages}
+                            </div>`);
+    }else{
+    $('#apilistmsg').html(`<div class="alert alert-danger alert-dismissable">
+                                <button aria-hidden="true" data-dismiss="alert" class="close" type="button">×</button>
+                                ${msg} please contact support.
+                            </div>`);
+    }
+    return true;
+ }
+ function handleAjaxError(jqXHR,error, errorThrown){
+    console.log(jqXHR,error, errorThrown);
+    if(jqXHR.status >= 500){
+      showErrorToaster('Something went wrong! please contact support.');
+    }
+    else if(jqXHR.status >= 400 && jqXHR.status < 500){
+      showErrorToaster(jqXHR.statusText);
+    }
+    else if(errorThrown == 'timeout'){
+      showErrorToaster('Request timeout, Please check your internet connection!');
+    }
+    else{
+      showErrorToaster(jqXHR.messages.error);
+    }
+ }
+ function updateOnlineStatus(){let content = document.getElementById("onlinestatus"); let iconEle = document.getElementById("onlinestatusIcon"); let textContent = `You are ${navigator.onLine ? "Online" : "Offline"} `; content.textContent = textContent; iconEle.className = navigator.onLine ? 'green' : 'red';}
+document.addEventListener("DOMContentLoaded", function () {  updateOnlineStatus();  window.addEventListener('online',  updateOnlineStatus);  window.addEventListener('offline', updateOnlineStatus);});
+    </script>
+    <script>
+       function getPagingList(page=1,sort='pubDate',sortby='desc'){
+   let rowhtml = '';
+  if(typeof page == 'number'){
+    var params = $("#filtersfrm").serializeArray();
+     params.push({name:"page",value:page});
+  
+    if(sort.length > 0 && ["title","createdAt","pubDate"].includes(sort)){
+      params.push({name:"sortOn",value:`${sort}`});
+      params.push({name:"sortBy",value:sortby});
+    }
+    if(ppage.value != 20){
+      params.push({name:"perPage", value: ppage.value});
+    }
+    var str = jQuery.param( params );
+    //str = (params.length > 0) ? '&'+params : '';
+    //console.log('qs '+ str);
+  }else{
+
+  }
+   
+    let apiUrl = typeof page == 'number' ? '/api/reports' + '?'+str : page;
+    $.ajax({
+        url: apiUrl,
+        headers: {'X-Requested-With': 'XMLHttpRequest'},
+        method: 'GET',
+        //data: 'title=' + title,
+        beforeSend: function(){
+          $('.ibox-content').addClass('block');
+          $('.loader').css('visibility','visible');
+        },
+        success: function(resp){
+            if(resp.status = 1){
+              if(resp.data === undefined){
+                showErrorToaster('data is not available!');
+                return false;
+              }
+                if (resp.data.list != undefined && resp.data.list.length > 0) {
+                    resp.data.list.forEach(function(row,i){
+                      let actbtn = `<a href="javascript:void(0);" onClick="updateReport('${row.id}',${row.isDraft})"><span class="badge badge-${row.isDraft == 1 ? 'danger' : 'info'}">${row.isDraft == 1 ? 'Draft' : 'Active'}</span></a>`;
+                
+                      rowhtml += `<tr class="gradeC" id="reprow${row.id}">
+                                                  <td><input type="checkbox" name="chkrow[]" id="rowid_${row.id}" value="${row.id}" /></td>
+                                                  <td title="${row.title}">${row.title}</td>
+                                                  <td>${row.title}</td>   
+                                                  <td>${row.title}</td>   
+                                                  <td>${row.publishedStatusText}</td>   
+                                                  <td>${actbtn}</td>                                        
+                                                                                    
+                                              </tr>`;
+                  }); 
+                }else{
+                  rowhtml += `<tr class="gradeC">
+                                  <td colspan="9" style="text-align:center">No data to show</td>                                 
+                              </tr>`;
+                }         
+            $('#listajax tbody').html(rowhtml);
+            $('.ajpaging').html(resp.data.links);
+        }
+        else{
+          showErrorToaster(resp.message);          
+         }
+        },
+        error: function(jqXHR,error, errorThrown){
+            handleAjaxError(jqXHR,error, errorThrown);
+        },
+        complete: function(){
+          $('.ibox-content').removeClass('block');
+          $('.loader').css('visibility','hidden');
+        }
+    })
+}
+    </script>
+</body>
+</html>

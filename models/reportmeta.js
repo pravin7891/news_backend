@@ -14,7 +14,7 @@ module.exports = (sequelize, DataTypes) => {
     }
   }
   ReportMeta.init({
-    report_id: DataTypes.INTEGER,
+    reportId: DataTypes.INTEGER,
     content: DataTypes.TEXT('long'),
     toc: DataTypes.TEXT('long'),
     key_players: DataTypes.TEXT('long')

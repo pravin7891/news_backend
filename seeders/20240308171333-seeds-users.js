@@ -14,12 +14,12 @@ module.exports = {
     */
     return queryInterface.bulkInsert('users', [{
       firstName: 'Admin',
-      email: 'pravin77891@gmail.com',
+      email: 'pravin7891@gmail.com',
       password: bcrypt.hashSync('Express1234', bcrypt.genSaltSync(8)),
     },
     {
       firstName: 'Editor',
-      email: 'edit@example.com',
+      email: 'editor@example.com',
       password: bcrypt.hashSync('Express1234', bcrypt.genSaltSync(8)),
     }]);
   },
