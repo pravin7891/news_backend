@@ -8,7 +8,7 @@ const requiresAuthentication = (req,res,next) => {
                 message: "Unauthorized."
             });
         } else {
-            res.locals.err_msg = "User session expired! Login again."
+            res.app.locals.errorMessage = "User session expired! Login again."
             res.redirect('/auth/slk/secure/login');
             }
     }

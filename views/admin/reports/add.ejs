@@ -17,6 +17,11 @@
       #onlinestatusIcon{ height: 10px;  width: 10px; border-radius: 50%; margin: auto 5px;}
       #onlinestatusIcon.red{background-color: red;}
       #onlinestatusIcon.green{background-color: #1ae51a;}
+      .faqBlock{border: 1px solid gray;
+    padding: 10px; margin-top: 1.2rem;
+    position: relative;}
+      .removefaq{position: absolute; right: -10px; background: red; outline: 0; border: 0; border-radius: 10px;
+    padding: 5px; top: -10px;}
       </style>
 
    <script>
@@ -53,7 +58,7 @@ if (localStorage.getItem('theme') === 'dark') {
     
 </head>
 <body>
-    <main class="main" id="top">
+    <main class="main wrapper" id="top">
         <div class="container" data-layout="container">
           <script>
             var isFluid = JSON.parse(localStorage.getItem('isFluid'));
@@ -193,6 +198,8 @@ if (localStorage.getItem('theme') === 'dark') {
                                                     <input type="text" class="form-control" id="forecastYear" placeholder="Forecast Year" name="forecastYear" value="">
                                               </div>
                                             </div> 
+                                          </div>
+                                          <div class="row mb-4">
                                             <div class="col-md-3">
                                               <div class="form-group">
                                                     <label for="marketSizeBaseYear" class="form-label">Market Size (Base Year)</label>
@@ -315,12 +322,12 @@ if (localStorage.getItem('theme') === 'dark') {
                                       <div class="panel-body">
                                         
                                           <div class="form-group">
-                                            <button type="button" onclick="addFaq()">Add FAQ</button>
+                                            <button type="button" class="btn btn-primary btn-sm" onclick="addFaq()">Add FAQ</button>
                                             <div class="faqcontainer draggable-list" id="draggable-list"  ondragover="allowDrop(event)">
 
                                             </div>
                                           </div>  
-                                        <div class="form-group">
+                                        <div class="form-group mt-4">
                                           <button type="submit" class="btn btn-primary">Add Report</button>
                                         </div>
                                       </div>
@@ -432,9 +439,8 @@ $(document).ready(function(){
     for (instance in CKEDITOR.instances) {
         CKEDITOR.instances[instance].updateElement();
     }
-    // var currentItems = convertSerializedArrayToHash($("#addform").serializeArray());
-    // var itemsToSubmit = hashDiff( startItems, currentItems);
-    // console.log(itemsToSubmit);
+    const submitBtn = $("#addform button[type=submit]");
+    const msgDiv = $("#apimsg");
     $.ajax({
         url: '/ausr/api/reports/add',
         method: 'POST',
@@ -443,23 +449,19 @@ $(document).ready(function(){
         cache: false,
         async: true,
         beforeSend: function(){
-          $("#addform button[type=submit]").html('Adding Report ...');
-          $("#addform button[type=submit]").attr('disabled','disabled');
-          $("#apimsg").html('');
+          submitBtn.html('Adding Report ...').attr('disabled','disabled');
+          msgDiv.html('');
         },
         success: function(resp){
           if(resp.status = 200){
             showSuccessToaster(resp.message)
-            $("#apimsg").html(`<div class="alert alert-success">${resp.message} <a href="${resp.data.link}" target="_blank">Click to View</a>&nbsp;&nbsp;<a href="${resp.data.edit_link}">Click to Edit</a></div>`);
+            msgDiv.html(`<div class="alert alert-success">${resp.message} <a href="${resp.data.link}" target="_blank">Click to View</a>&nbsp;&nbsp;<a href="${resp.data.edit_link}">Click to Edit</a></div>`);
           }else{
             showErrorToaster(resp.message)
          }
         },
         error: function(jqXHR, exception){
-          console.log('ERROR: ',jqXHR,exception);
-          
           let msg = 'Something went wrong! Contact Administrator';
-
           if (jqXHR.responseJSON.status == 400) {
              msg = 'Validation Error';
              let msgs = '<ul>';
@@ -468,68 +470,22 @@ $(document).ready(function(){
               msgs += `<li>${jqXHR.responseJSON.errors[iterator]}</li>`;
              }
              msgs += '</ul>';
-             $("#apimsg").html(`<div class="alert alert-danger">${msgs}</div>`);
-             //$(".alert").hide(10000);
+             msgDiv.html(`<div class="alert alert-danger">${msgs}</div>`);
           }          
           showErrorToaster(msg)          
         },
         complete: function () {
-          $("#addform button[type=submit]").html('Add Report');
-          $("#addform button[type=submit]").attr('disabled',false);          
+          submitBtn.html('Add Report').attr('disabled',false);          
         }
     })
   });  
 });
 var faqcontainer = $('.faqcontainer');
+var wrapper = $('.wrapper');
 var max_fields     = 10;
 var x = 0; 
 var y=0;
 
-$(wrapper).on("click",".remove_datarow", function(e){ //user click on remove text
-        e.preventDefault(); 
-        $(this).parent("div").remove();
-        console.log('removed');
-        //;
-    })
-$(wrapper).on("click",".removechart", function(e){ //user click on remove text
-    e.preventDefault(); 
-    $(this).parent("div.chartBlock").remove();
-    x--;
-    reOrderIndexes();
-})
-$(wrapper).on("change", ":checkbox", function() {
-    //console.log("checked");
-    let indexVl = $(this).closest('.chartBlock').attr('data-index');
-    //console.log("checked", indexVl);
-    if ($(this).is(':checked')) {
-    $("#charts_"+indexVl+"_legend_display").attr('value', 'on');
-  } else {
-    $("#charts_"+indexVl+"_legend_display").attr('value', 'off');
-  }  
-});
-function reOrderIndexes(){
-  let chartblocks = $('.chartBlock');
-  console.log(`Total No of Charts: ${chartblocks.length}`);
-
-  chartblocks.each(function(index, elem){
-    console.log(`ChartBOX: `,index, elem);
-    let ctype = $(elem).find('.chartdata_type').val();
-    $(elem).attr('data-index',index);
-    
-    $(elem).find('.heading_title').text(`Chart ${index+1} (${ctype})`);
-
-    $(elem).find('.chartdata_type').attr('name',`charts[${index}][type]`);
-    $(elem).find('.chartdata_title').attr({'name':`charts[${index}][chart_title]`, 'placeholder': `Chart Title ${index+1}`});
-    $(elem).find('.chartdata_identifier').attr({'name':`charts[${index}][identifier]`, 'placeholder': `Element Identifier ${index+1}`});
-    $(elem).find('.chartdata_legend_display').attr('name',`charts[${index}][legend][display]`);
-    $(elem).find('.chartdata_legend_position').attr('name',`charts[${index}][legend][position]`);
-
-    $(elem).find('.chartdata_labels').attr('name',`charts[${index}][labels][]`);
-    $(elem).find('.chartdata_values').attr('name',`charts[${index}][values][]`);
-    $(elem).find('.chartdata_colors').attr('name',`charts[${index}][colors][]`);
-      
-  })
-}
 function reOrderFaqIndexes(){
   let faqblocks = $('.faqBlock');
   faqblocks.each(function(index, elem){

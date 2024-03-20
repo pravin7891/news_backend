@@ -5,7 +5,6 @@ const { getAll, createCategory } = require('../../../services/categories.service
 const {storeCategoryFormValidation} = require('../../../validations/admin/category.validation')
 const getAllCategories = async (req,res,next) => {
     try {
-       console.log('Params: ', req.params)
         const reports = await getAll();
         return res.status(200).json({
             status: 1,
@@ -15,7 +14,6 @@ const getAllCategories = async (req,res,next) => {
             }
         })
     } catch (error) {
-        console.log('Err: ', error);
         next(error)
     }
 }
@@ -45,11 +43,7 @@ const storeCategory = async (req,res,next) => {
             }
         })
     } catch (error) {
-        console.log('Err: ', error);
-        return res.status(500).json({
-            status: 500,
-            message: `Err: ${error.message}`           
-        })
+       next(error);
     }
 }
 

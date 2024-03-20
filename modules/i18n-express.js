@@ -30,7 +30,6 @@ function loadLangJSONFiles (langPath, defaultLang) {
   i18n[defaultLang] = [];
 
   var files = fs.readdirSync(langPath);
-  console.log('lanfpath: ', langPath, files, files.length);
   if (files) {
 
     for (var i = 0; i < files.length; i++) {
@@ -66,7 +65,6 @@ exports = module.exports = function (opts) {
   i18nTranslations = loadLangJSONFiles(translationsPath, defaultLang);
 
   fs.watch(translationsPath, function (event, filename) {
-    console.log('watch translationsPath ' + filename);
     if (filename) {
 
       try {
@@ -84,7 +82,10 @@ exports = module.exports = function (opts) {
     req.app.locals.textsVarName = textsVarName;
 
     while (1) {
-      if (cookieLangName && alreadyTryCookie === false) {
+      if(req.session[cookieLangName] !== undefined){
+        computedLang=req.session.ulang;
+        break;
+      } else if (cookieLangName && alreadyTryCookie === false) {
         var cLang = getLangFromCookie(req, cookieLangName);
         if (cLang) {
           computedLang = cLang;
@@ -126,8 +127,6 @@ exports = module.exports = function (opts) {
       req.app.locals.lang = defaultLang;
     }
 
-    computedLang = computedLang.toLowerCase();
-
     // setting translations to views
 
     if (computedLang in i18nTranslations) {
@@ -151,7 +150,8 @@ exports = module.exports = function (opts) {
     // req.i18n_all_texts=i18nTranslations;
     req.i18n_texts = req.app.locals[textsVarName];
     req.i18n_lang = req.app.locals.lang;
-    console.log('i18n for Express is Loaded');
+    // console.log('i18n for Express is Loaded', req.i18n_texts);
+    // console.log('i18n for Express is Loaded Lang', req.i18n_lang);
     next();
   };
 };

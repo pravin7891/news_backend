@@ -3,6 +3,7 @@ const {
   Model
 } = require('sequelize');
 const {User, Category, Reportmeta} = require('./index');
+const dayjs = require('dayjs');
 
 module.exports = (sequelize, DataTypes) => {
   class Report extends Model {
@@ -14,10 +15,12 @@ module.exports = (sequelize, DataTypes) => {
     static associate(models) {
       // define association here
       this.belongsTo(models.User, {
-        foreignKey: 'userId'
+        foreignKey: 'userId',
+        as: "user"
       });
       this.belongsTo(models.Category, {
-        foreignKey: 'categoryId'
+        foreignKey: 'categoryId',
+        as: "category"
       });
       this.hasOne(models.ReportMeta, {
         onUpdate: 'CASCADE'
@@ -25,8 +28,8 @@ module.exports = (sequelize, DataTypes) => {
     }
   }
   Report.init({
-    user_id: DataTypes.INTEGER,
-    category_id: DataTypes.INTEGER,
+    userId: DataTypes.INTEGER,
+    categoryId: DataTypes.INTEGER,
     title: DataTypes.STRING,
     slug: DataTypes.STRING,
     authors: DataTypes.STRING,
@@ -44,7 +47,19 @@ module.exports = (sequelize, DataTypes) => {
     metaDescription: DataTypes.STRING,
     metaKeywords: DataTypes.STRING,
     pubDate: DataTypes.DATE,
-    isDraft: DataTypes.BOOLEAN
+    isDraft: DataTypes.BOOLEAN,
+    pubDateStr: {
+      type: DataTypes.VIRTUAL,
+      get(){
+          return `${dayjs(this.pubDate).format('ddd, MMM DD, YYYY  hh:mm A')}`
+      }
+    },
+    titleWithLink: {
+      type: DataTypes.VIRTUAL,
+      get(){
+          return `<a href="/report/${this.slug}" target="_blank" class="replink">${this.title}</a>`
+      }
+    }
   }, {
     sequelize,
     timestamps: true,

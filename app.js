@@ -36,7 +36,7 @@ const loggerFormat = printf(({level, message, timestamp, ...metadata}) =>{
   }
 });
 
-app.locals.logger = createLogger({
+global.logger = createLogger({
   format: combine(timestamp(),loggerFormat),
   transports: [
     new transports.Console({
@@ -57,7 +57,7 @@ app.use(session({
   store: seqSessionStore,
   resave: false,  // don't save session if unmodified
   saveUninitialized: false,  // don't create session until something stored
-  cookie: { maxAge: 600000 }
+  cookie: { maxAge: Date.now() + (30 * 86400 * 1000) }
 }));
 seqSessionStore.sync(); 
 //expose url to view
@@ -66,12 +66,6 @@ app.use ((req, res, next) => {
   res.app.locals.urlSegments = req.originalUrl.replace(/^\/+|\/+$/g, '');
   res.app.locals.baseUrl = `${req.get('host')}`;
   res.app.locals.adminBaseUrl = `${req.get('host')}/admin/`;
-  //set locale
-  if(res.locals?.locale !== undefined){ next();}
-  else if(req.query?.lang !== undefined){
-    res.locals.locale = req.query.lang;
-  } else {res.locals.locale = 'en';}
-  console.log('LOCALE3: ', res.locals?.locale)
   next();
 });
 // add localization here
@@ -84,16 +78,16 @@ app.use(i18n({
   translationsPath: path.join(__dirname, 'resources/locales'), // <--- use here. Specify translations files path.
   siteLangs: ["en","fr"],
   textsVarName: 'translation',
-  paramLangName: 'lang1'
+  paramLangName: 'lang'
 }));
 app.locals.utils = helper;
 app.locals.routes = staticRoutes;
 app.set('views', __dirname + '/views')
 app.set('view engine', 'ejs');
-
 //Register your routes
 app.use('/', siteRouter);
-
+app.locals.errorMessage = '';
+app.locals.successMessage = '';
 app.use('/auth/',requiresNoAuthentication, authRouter);
 
 app.use('/admin/', requiresAuthentication, adminRouter);
@@ -105,9 +99,12 @@ function logErrors (err, req, res, next) {
   next(err)
 }
 function errorHandler (err, req, res, next) {
-  //res.status(500);
-  res.write(JSON.stringify(err)  )
-  //res.render('error', { error: err })
+  if(req.xhr){
+    return res.status(500).json({ message: 'Something went wrong!'});
+  } else {
+    res.write(JSON.stringify(err)  )
+    //res.render('error', { error: err })  
+  }
 }
 app.use(logErrors)
 app.use(errorHandler)

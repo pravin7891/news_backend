@@ -9,13 +9,12 @@ exports.reportView = async (req, res) => {
         const data = {name: 'Trups'};
        // const {info, preview} = 
         //sendEmail('pravin720.2@gmail.com', subject, templateString, data);
-       // console.log('INSIDE POLICY ROUTE', req.params); res.end()
         return res.status(201).json({
             msg: "Email sent",
             // info: info.messageId,
             // preview
         });
     } catch (error) {
-        return res.status(500).json({ msg: error });
+        next(error);
     }
 }

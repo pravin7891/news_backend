@@ -1,25 +1,40 @@
 /**
  * Handle API for Backend for Reports module
  */
+const ejs = require('ejs');
+const dayjs = require('dayjs');
+const { Report } = require('../../../models/');
 const { baseUrl, adminBaseUrl } = require('../../../resources/utils');
-const { getAll, createReport, createReportMeta } = require('../../../services/reports.service');
+const { getAll, createReport, createReportMeta, bulkDeleteByIds, bulkUpdateByIds } = require('../../../services/reports.service');
 const {addReportFormValidation} = require('../../../validations/admin/report.validation')
 const getAllReports = async (req,res,next) => {
     try {
-       console.log('Params: ', req.params)
-        const reports = await getAll();
+       const { s, categoryId, page, perPage=15, sortBy, sortOn} = req.query;
+        const {list, totalCount } = await getAll(s, categoryId, page, perPage, sortOn, sortBy );
+        const totalPages = Math.ceil(totalCount / perPage);
+        const pagin = await ejs.renderFile(__dirname + '../../../../views/admin/partials/api-pagination-link.ejs', {
+            current: page, totalPages, totalCount, perPage
+        });
+                
         return res.status(200).json({
             status: 1,
             data: {
-                list: reports,
-                links: []
+                list,
+                links: pagin
             }
         })
     } catch (error) {
-        console.log('Err: ', error);
         next(error)
     }
 }
+
+/**
+ * Add Report API
+ * @param {*} req 
+ * @param {*} res 
+ * @param {*} next 
+ * @returns null
+ */
 const addReport = async (req,res,next) => {
     try {
         const {title, slug, categoryId, description, keyword, authors, cagr, pages, pubDate, infoTitle, baseYear, forecastYear, marketSizeBaseYear,
@@ -39,24 +54,45 @@ const addReport = async (req,res,next) => {
             });
         }
         
-        const reportId = await createReport(reportData);
-        await createReportMeta(reportId, reportMetaData);
+        const report = await createReport(reportData);
+        await createReportMeta(report.id, reportMetaData);
         return res.status(200).json({
             status: 200,
             data: {
                 view_link: res.app.locals.baseUrl + 'report/'+slug,
-                edit_link: res.app.locals.adminBaseUrl + 'reports/edit?id=' + reportId
+                edit_link: res.app.locals.adminBaseUrl + 'reports/edit?id=' + report.id
             }
         })
     } catch (error) {
-        console.log('Err: ', error);
-        return res.status(500).json({
-            status: 500,
-            message: `Err: ${error.message}`           
-        })
+        next(error);
     }
 }
 
+/**
+ * Apply bulk actions reports
+ */
+const applyBulkActions = async (req,res,next) => {
+    try {
+        const {chkrow, action} = req.body;
+        switch (action) {
+            case 'delete':
+                    await bulkDeleteByIds(chkrow);
+                break;
+            case 'make_draft':
+                    await bulkUpdateByIds(chkrow, { isDraft: 1 });
+                break;
+            case 'make_active':
+                    await bulkUpdateByIds(chkrow, { isDraft: 0 });
+                break;
+        
+            default:
+                break;
+        }
+        return res.status(200).json({ status: 1 })
+    } catch (error) {
+       next(error);
+    }
+}
 module.exports = {
-    getAllReports, addReport
+    getAllReports, addReport, applyBulkActions
 }

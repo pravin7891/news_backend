@@ -4,13 +4,13 @@ const bcrypt = require('bcrypt');
 exports.loginViewHandler = async(req,res) => {
     try {
         let data={
-            error: req.session?.error ?? "",
-            success: req.session?.success ?? "",
+            // error: req.session?.error ?? "",
+            // success: req.session?.success ?? "",
             title: `Login to ${process.env.APP_NAME}`
         }
         res.render('admin/login', data);
-        delete req.session?.error;
-        delete res.session?.success;
+        res.app.locals.errorMessage = '';
+        res.app.locals.successMessage = '';
     } catch (error) {
         next(error); 
     }
@@ -20,20 +20,18 @@ exports.loginHandler = async(req,res, next) => {
         const user = await userService.getUserByEmail(req.body.email);
         if(user){
             const isValid = await bcrypt.compare(req.body.password, user.password);
-            console.log('isValid: ', isValid);
             if(!isValid){
-                req.session.error = 'Incorrect username or password';
+                res.app.locals.errorMessage = 'Incorrect username or password';
                 return res.redirect('/auth/slk/secure/login');
             }
             delete user.password;
             req.session.user = user
             return res.redirect('/admin/dashboard');
         } else {
-            req.session.error = 'Incorrect username or password';
+            res.app.locals.errorMessage = 'Incorrect username or password';
             return res.redirect('/auth/slk/secure/login');
         }
     } catch (error) {
-        console.log('ERrr: ', error);
         next(error); 
     }
 } 

@@ -1,9 +1,6 @@
 <!-- Toastr -->
 <script src="/static/js/plugins/toastr.min.js"></script>
 <script>
-  $(document).ready(function() {    
-});
-
 function showErrorToaster(msg='Something went wrong!'){
 setTimeout(function() {
             toastr.options = {
@@ -85,7 +82,6 @@ $('#apilistmsg').html(`<div class="alert alert-danger alert-dismissable">
 return true;
 }
 function handleAjaxError(jqXHR,error, errorThrown){
-console.log(jqXHR,error, errorThrown);
 if(jqXHR.status >= 500){
   showErrorToaster('Something went wrong! please contact support.');
 }

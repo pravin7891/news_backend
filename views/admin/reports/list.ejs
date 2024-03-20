@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="<%= locals.lang%>">
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -38,6 +38,12 @@ if (localStorage.getItem('theme') === 'dark') {
   document.documentElement.classList.add('dark');
 }
     </script>
+    <style>
+      .block{ background-color: aliceblue; pointer-events: none;}
+      a.icon{ cursor: pointer;}
+      a.icon span{font-size: 1.25rem}
+      ul.moreinfo .dropdown-item{display: flex; align-items: center; gap: 0.2rem;}
+    </style>
 </head>
 <body>
     <main class="main" id="top">
@@ -60,7 +66,7 @@ if (localStorage.getItem('theme') === 'dark') {
               <div class="content">
                 <div class="row g-3 mb-3">
                  <div class="page-header">
-                  <h2>Manage Reports</h2>              
+                  <h2>Manage Reports <%= translation.welcome%></h2>              
                  </div>
                  <div class="page-content">
                   <div class="row">
@@ -80,11 +86,7 @@ if (localStorage.getItem('theme') === 'dark') {
                               </div>
                             
                               <div class="col-12">
-                                <select class="form-select" name="category" id="inlineFormSelectPref">
-                                  <option selected>Choose...</option>
-                                  <option value="1">One</option>
-                                  <option value="2">Two</option>
-                                  <option value="3">Three</option>
+                                <select class="form-select" name="categoryId" id="categoryId">                                 
                                 </select>
                               </div>                           
                             
@@ -96,77 +98,77 @@ if (localStorage.getItem('theme') === 'dark') {
                           <div class="row mt-3">
                             <div class="col-md-7">
                               <div class="actions">
-                                <select name="sort" id="sort" onChange="listSortBy(this)">
+                                <select class="form-control w-auto" name="sort" id="sort" onChange="listSortBy(this)">
                                   <option value="title_asc">Title A-Z</option>
                                   <option value="title_desc">Title Z-A</option>
-                                  <option value="date_asc">Older First</option>
-                                  <option value="date_desc" selected="">Newer First</option>
+                                  <option value="createdAt_asc">Older First</option>
+                                  <option value="createdAt_desc">Newer First</option>
+                                  <option value="pubDate_desc" selected>Latest Published</option>
+                                  <option value="pubDate_asc">Older Published</option>
                                 </select>
-                                <select name="per_Page" id="per_Page" onChange="listPerPage(this)">
+                                <select class="form-control w-auto" name="per_Page" id="per_Page" onChange="listPerPage(this)">
                                   <option value="20">20</option>
                                   <option value="50">50</option>
                                   <option value="100">100</option>
                                   <option value="500">500</option>
-                                </select>
-                                <button class="btn btn-danger btn-xs " type="button" name="action" value="delete">Delete</button> 
-                                <button class="btn btn-warning btn-xs pull-right ml10" type="button" name="action" value="published">Mark as Published</button>
-                               <!--  <button class="btn btn-danger btn-xs pull-right ml10" type="button" name="action" value="upcoming">Upcoming</button> -->
-                                <!-- <span class="iconwrap">
-                                    <i class="fa fa-refresh" onClick="reload()" aria-hidden="true" title="Reset Filters & Reload"></i>
-                                </span>
-                                
-                                  <span class="iconwrap">
-                                      <i class="fa fa-download" onClick="exportData()" aria-hidden="true" title="Export & Download"></i>
-                                  </span> -->
-                              </div>
-                              <form class="row d-flex align-items-center">                               
-                                <div class="col-md-5">
-                                  <div class="input-group mb-3">
-                                    
-                                    <select class="input-sm" placeholder="" >
+                                </select>                              
+                               
+                                <span class="iconwrap material-symbols-outlined" onClick="reload()" aria-hidden="true" title="Reset Filters & Reload">
+                                  refresh
+                                  </span>                                
+                                  <span class="iconwrap material-symbols-outlined" onClick="exportData()" aria-hidden="true" title="Export & Download">
+                                    download
+                                    </span>
+                                <form id="bulkactions">
+                                  <div class="input-group">                                    
+                                    <select class="input-sm form-control w-auto" placeholder="" name="action" >
                                       <option value="">Choose Action</option>
-                                      <option value="">Delete</option>
+                                      <option value="delete">Delete</option>
+                                      <option value="make_draft">Make Draft</option>
+                                      <option value="make_active">Make Active</option>
                                     </select>
-                                    <button class="btn btn-primary btn-sm" type="button" id="button-addon1">Submit</button>
+                                    <button class="btn btn-primary btn-sm" type="submit" id="button-addon1">Submit</button>
                                   </div>
-                                </div>
-                              </form>
+                                </form>  
+                              </div>
                             </div>
                            
-                            <div class="col-md-5">
-                              <nav aria-label="Page navigation">
-                                <ul class="pagination d-flex justify-content-end">
-                                  <li class="page-item">
-                                    <a class="page-link" href="#" aria-label="Previous">
-                                      <span aria-hidden="true">&laquo;</span>
-                                    </a>
-                                  </li>
-                                  <li class="page-item"><a class="page-link" href="#">1</a></li>
-                                  <li class="page-item"><a class="page-link" href="#">2</a></li>
-                                  <li class="page-item"><a class="page-link" href="#">3</a></li>
-                                  <li class="page-item">
-                                    <a class="page-link" href="#" aria-label="Next">
-                                      <span aria-hidden="true">&raquo;</span>
-                                    </a>
-                                  </li>
-                                </ul>
-                              </nav>
+                            <div class="col-md-5 ajpaging">
+                              
                             </div>
                           </div>
                         <div class="table-responsive mt-2">
-                          <table id="listajax" class="table">
+                          <form name="list" id="bulkaction_form">
+                          <table id="listajax" class="table table-striped">
                             <thead>
                               <tr>
-                                <th scope="col">#</th>
-                                <th scope="col">First</th>
-                                <th scope="col">Last</th>
-                                <th scope="col">Handle</th>
+                                <th><input type="checkbox" name="checkall" id="checkall" onClick="check_uncheck_checkbox(this.checked);" /></th>
+                                <th scope="col">ID #</th>
+                                <th scope="col">Title</th>
+                                <th scope="col">User</th>
+                                <th scope="col">Category</th>
+                                <th scope="col">Published On</th>
+                                <th scope="col">Active</th>
+                                <th scope="col">Actions</th>
                               </tr>
+                            </thead>
                               <tbody>
                                 
                               </tbody>
-                            </thead>
+                              <tfoot>
+                                <tr>
+                                  <th><input type="checkbox" name="checkall" id="checkall" onClick="check_uncheck_checkbox(this.checked);" /></th>
+                                  <th scope="col">ID #</th>
+                                  <th scope="col">Title</th>
+                                  <th scope="col">User</th>
+                                  <th scope="col">Category</th>
+                                  <th scope="col">Published On</th>
+                                  <th scope="col">Active</th>
+                                  <th scope="col">Actions</th>
+                                </tr>
+                              </tfoot>
                           </table>
+                        </form>
                         </div>
                         </div>
                       </div>
@@ -188,135 +190,156 @@ if (localStorage.getItem('theme') === 'dark') {
             </div>
           </div> 
       </main>
+<!-- Modal -->
+<div class="modal fade" id="viewMoreModal" tabindex="-1" aria-labelledby="viewMoreModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="viewMoreModalLabel">Modal title</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row">
+          <div class="col-md-12 text-left">
+            <div><strong>Base Year:</strong> <span id="vm_by"></span></div>
+            <div><strong>Forecast Year:</strong> <span id="vm_fy"></span></div>
+            <div><strong>Authors:</strong> <span id="vm_authors"></span></div>
+            <div><strong>Market Size(Base Year):</strong> <span id="vm_msby"></span></div>
+            <div><strong>Market Size(Forecast Year):</strong> <span id="vm_msfy"></span></div>
+            <div><strong>Created At:</strong> <span id="vm_created"></span></div>
+            <div><strong>Updated At:</strong> <span id="vm_updated"></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
     <!-- Bootstrapping js -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-OERcA2EqjJCMA+/3y+gxIOqMEjwtxJY7qPCqsdltbNJuaOe923+mo//f6V8Qbsw3" crossorigin="anonymous"></script>
     <script src="/static/js/theme.js"></script>
     <script src="/static/js/jquery-3.7.min.js"></script>
-
+    <%- include('../partials/scripts') -%>
     <!-- <script src="/static/js/plugins/toastr/toastr.min.js"></script> -->
 <script>
-      $(document).ready(function() { 
-        getPagingList();   
+  var lang = '<%= locals.lang %>';
+   var $lisForm = $("#bulkaction_form");
+  var $sortAsc = '<i class="fa fa-sort-alpha-asc"></i>';
+  var $sortDesc = '<i class="fa fa-sort-alpha-desc"></i>';
+  var $sortOn = '';
+  var $sortBy = '';
+  var $sortSelect = $("#sort");
+  function check_uncheck_checkbox(isChecked) {
+        if(isChecked) {
+            $('input[name="chkrow[]"]').each(function() {this.checked = true;});
+        } else {
+            $('input[name="chkrow[]"]').each(function() {this.checked = false;});
+        }
+        $('input[name="checkall"]').each(function() {this.checked = isChecked;});
+    }
+  function loadCategories(){
+  $.ajax({
+        url: '/ausr/api/categories',
+        headers: {'X-Requested-With': 'XMLHttpRequest', 'Accept-Language': lang },
+        method: 'GET',
+        dataType : 'json',
+        cache: false,
+        async: true,        
+        success: function(resp){
+          let opts = `<option value="">Select Category</option>`;
+          if (resp?.data?.list && resp?.data?.list.length > 0) {
+            resp?.data?.list.forEach((item) => {
+              opts += `<option value="${item.id}">${item.name}</option>`
+            })
+          }
+          $("#categoryId").html(opts);
+        },
+        error: function(jqXHR, exception){
+                    
+        },
+  })
+}
+$(document).ready(function() { 
+  getPagingList();   
+  loadCategories();
 });
+function reload(){
+  clearFilter();
+  getPagingList(1);
+ }
+ function resetSorting(va = 'pubDate_desc'){
+  $sortSelect.val(va);
+  return;
+}
+ function clearFilter(){
+    
+          event.preventDefault();
+          $("#filtersfrm")[0].reset();
+          // $('#filtersfrm select').select2("val", "");
+          $('#filtersfrm select').val(null).trigger('change');
+          resetSorting();
+ }
 var ppage = document.getElementById('per_Page');
     function listSortBy(sort){
      var sval = sort.value;
      var expl = sval.split('_');
      $sortOn = expl[0];
      $sortBy = expl[1];
-       if($sortOn == 'date'){
-         //console.log(sort.value); 
-          $sortOn = 'pubDate';          
-       }
-       //console.log('Sort: ', $sortOn, $sortBy);
-
-       getPagingList(1, $sortOn, $sortBy);
+      getPagingList(1, $sortOn, $sortBy);
     }
     function listPerPage(ppage) {
       getPagingList(1, 'pubDate', 'desc');
     }
-// function showErrorToaster(msg='Something went wrong!'){
-//   setTimeout(function() {
-//                 toastr.options = {
-//                   "closeButton": true,
-//                   "debug": false,
-//                   "progressBar": true,
-//                   "preventDuplicates": false,
-//                   "positionClass": "toast-top-right",
-//                   "onclick": null,
-//                   "showDuration": "400",
-//                   "hideDuration": "3000",
-//                   "timeOut": "7000",
-//                   "extendedTimeOut": "1000",
-//                   "showEasing": "swing",
-//                   "hideEasing": "linear",
-//                   "showMethod": "fadeIn",
-//                   "hideMethod": "fadeOut"
-//                 };
-//                 toastr.error(msg, 'Error');
-
-//             }, 1300);
-// }
-// function showWarningMsg(msg='Something went wrong!'){
-//   setTimeout(function() {
-//                 toastr.options = {
-//                   "closeButton": true,
-//                   "debug": false,
-//                   "progressBar": true,
-//                   "preventDuplicates": false,
-//                   "positionClass": "toast-top-right",
-//                   "onclick": null,
-//                   "showDuration": "400",
-//                   "hideDuration": "3000",
-//                   "timeOut": "7000",
-//                   "extendedTimeOut": "1000",
-//                   "showEasing": "swing",
-//                   "hideEasing": "linear",
-//                   "showMethod": "fadeIn",
-//                   "hideMethod": "fadeOut"
-//                 };
-//                 toastr.success(msg, 'Warning');
-
-//             }, 1300);
-// }
-// function showSuccessToaster(msg='Operation completed successfully.'){
-//   setTimeout(function() {
-//                 toastr.options = {
-//                   "closeButton": true,
-//                   "debug": false,
-//                   "progressBar": true,
-//                   "preventDuplicates": false,
-//                   "positionClass": "toast-top-right",
-//                   "onclick": null,
-//                   "showDuration": "1000",
-//                   "hideDuration": "3000",
-//                   "timeOut": "3000",
-//                   "extendedTimeOut": "3000",
-//                   "showEasing": "swing",
-//                   "hideEasing": "linear",
-//                   "showMethod": "fadeIn",
-//                   "hideMethod": "fadeOut"
-//                 };
-//                 toastr.success(msg, 'Success');
-
-//             }, 500);
-// }
-function showErrors(msg='Something went wrong!',messages=null){
-    if (messages) {
-      $('#apilistmsg').html(`<div class="alert alert-danger alert-dismissable">
-                                <button aria-hidden="true" data-dismiss="alert" class="close" type="button">×</button>
-                                ${messages}
-                            </div>`);
-    }else{
-    $('#apilistmsg').html(`<div class="alert alert-danger alert-dismissable">
-                                <button aria-hidden="true" data-dismiss="alert" class="close" type="button">×</button>
-                                ${msg} please contact support.
-                            </div>`);
-    }
-    return true;
- }
- function handleAjaxError(jqXHR,error, errorThrown){
-    console.log(jqXHR,error, errorThrown);
-    if(jqXHR.status >= 500){
-      showErrorToaster('Something went wrong! please contact support.');
-    }
-    else if(jqXHR.status >= 400 && jqXHR.status < 500){
-      showErrorToaster(jqXHR.statusText);
-    }
-    else if(errorThrown == 'timeout'){
-      showErrorToaster('Request timeout, Please check your internet connection!');
-    }
-    else{
-      showErrorToaster(jqXHR.messages.error);
-    }
- }
- function updateOnlineStatus(){let content = document.getElementById("onlinestatus"); let iconEle = document.getElementById("onlinestatusIcon"); let textContent = `You are ${navigator.onLine ? "Online" : "Offline"} `; content.textContent = textContent; iconEle.className = navigator.onLine ? 'green' : 'red';}
-document.addEventListener("DOMContentLoaded", function () {  updateOnlineStatus();  window.addEventListener('online',  updateOnlineStatus);  window.addEventListener('offline', updateOnlineStatus);});
-    </script>
-    <script>
-       function getPagingList(page=1,sort='pubDate',sortby='desc'){
+</script>
+<script>
+$("#filtersfrm").on('submit',function(event){
+  event.preventDefault();
+  getPagingList(page=1);
+});
+$("#bulkactions").on('submit',function(event){
+      event.preventDefault();
+      var $checkedCheckboxes = $('input[name="chkrow[]"]:checked');
+      const $submitBtn = $(this).find('button[type=submit]');
+      const btnText = $submitBtn.text();
+      var countChecked = $checkedCheckboxes.length;
+      
+      if(countChecked == 0){ 
+        showErrorToaster('Please select atleast one row.');
+        return false;
+      };
+      if (!confirm('Are you sure?')) return false;
+      $.ajax({
+      url: `/ausr/api/reports/bulkActions`,
+      headers: {'X-Requested-With': 'XMLHttpRequest', 'Accept-Language': lang },
+      data: $lisForm.serialize() + "&" + $(this).serialize(),
+      method: 'PUT',
+      beforeSend: function(){
+        
+         $submitBtn.text('Applying').attr('disabled', true);
+        //button.attr('disabled','disabled');
+      },
+      success : function(resp){
+        getPagingList();
+        showSuccessToaster(resp.message) 
+      },
+      error: function(jqXHR,error1, errorThrown){
+        handleAjaxError(jqXHR,error1, errorThrown); 
+        // showErrors(mstext);
+        // showErrorToaster(errorThrown,mstext);
+      },
+      complete: function(){
+        $submitBtn.text(btnText).attr('disabled', false);
+      }
+      
+    })     
+      
+});
+var list= [];
+function getPagingList(page=1,sort='pubDate',sortby='desc'){
    let rowhtml = '';
-  if(typeof page == 'number'){
+  if(typeof Number(page) == 'number'){
     var params = $("#filtersfrm").serializeArray();
      params.push({name:"page",value:page});
   
@@ -328,20 +351,18 @@ document.addEventListener("DOMContentLoaded", function () {  updateOnlineStatus(
       params.push({name:"perPage", value: ppage.value});
     }
     var str = jQuery.param( params );
-    //str = (params.length > 0) ? '&'+params : '';
-    //console.log('qs '+ str);
   }else{
 
   }
    
-    let apiUrl = typeof page == 'number' ? '/api/reports' + '?'+str : page;
+    let apiUrl = typeof Number(page) == 'number' ? '/ausr/api/reports' + '?'+str : page;
     $.ajax({
         url: apiUrl,
-        headers: {'X-Requested-With': 'XMLHttpRequest'},
+        headers: {'X-Requested-With': 'XMLHttpRequest', 'Accept-Language': lang },
         method: 'GET',
         //data: 'title=' + title,
         beforeSend: function(){
-          $('.ibox-content').addClass('block');
+          $('.page-content').addClass('block');
           $('.loader').css('visibility','visible');
         },
         success: function(resp){
@@ -351,18 +372,26 @@ document.addEventListener("DOMContentLoaded", function () {  updateOnlineStatus(
                 return false;
               }
                 if (resp.data.list != undefined && resp.data.list.length > 0) {
+                  list = resp.data.list;
                     resp.data.list.forEach(function(row,i){
-                      let actbtn = `<a href="javascript:void(0);" onClick="updateReport('${row.id}',${row.isDraft})"><span class="badge badge-${row.isDraft == 1 ? 'danger' : 'info'}">${row.isDraft == 1 ? 'Draft' : 'Active'}</span></a>`;
+                      let actbtn = `<a href="javascript:void(0);" onClick="updateReport('${row.id}',${row.isDraft})"><span class="badge bg-${row.isDraft == 1 ? 'danger' : 'info'}">${row.isDraft == 1 ? 'Draft' : 'Active'}</span></a>`;
                 
                       rowhtml += `<tr class="gradeC" id="reprow${row.id}">
-                                                  <td><input type="checkbox" name="chkrow[]" id="rowid_${row.id}" value="${row.id}" /></td>
-                                                  <td title="${row.title}">${row.title}</td>
-                                                  <td>${row.title}</td>   
-                                                  <td>${row.title}</td>   
-                                                  <td>${row.publishedStatusText}</td>   
-                                                  <td>${actbtn}</td>                                        
-                                                                                    
-                                              </tr>`;
+                                    <td><input type="checkbox" name="chkrow[]" id="rowid_${row.id}" value="${row.id}" /></td>
+                                    <td>${row.id}</td>  
+                                    <td title="${row.title}">${row.titleWithLink}</td>
+                                    <td>${row.user.fullName}</td>   
+                                    <td>${row.category.name}</td>   
+                                    <td>${row.pubDateStr}</td>   
+                                    <td>${actbtn}</td> 
+                                    <td>
+                                      <a href="javascript:void(0)" data-bs-toggle="dropdown" aria-expanded="false"><span class="material-symbols-outlined">more_horiz</span></a>
+                                      <ul class="moreinfo dropdown-menu">
+                                        <li><a class="dropdown-item" href="#" onclick="onClickViewMore(${row.id})"><span class="material-symbols-outlined">visibility</span> View More</a></li>
+                                        <li><a class="dropdown-item" href="#" target="_blank"><span class="material-symbols-outlined">edit_square</span> Edit</a></li>
+                                      </ul>
+                                      </td>              
+                                </tr>`;
                   }); 
                 }else{
                   rowhtml += `<tr class="gradeC">
@@ -380,11 +409,26 @@ document.addEventListener("DOMContentLoaded", function () {  updateOnlineStatus(
             handleAjaxError(jqXHR,error, errorThrown);
         },
         complete: function(){
-          $('.ibox-content').removeClass('block');
+          $('.page-content').removeClass('block');
           $('.loader').css('visibility','hidden');
         }
     })
 }
-    </script>
+const myModalAlternative = new bootstrap.Modal('#viewMoreModal', { backdrop: false});
+
+function onClickViewMore(repId){
+  const idata = list.find(i => i.id == repId)
+  if(!repId || !idata){ return false;}
+  $("#viewMoreModalLabel").text(idata.title);
+  $("#vm_by").text(idata.baseYear);
+  $("#vm_fy").text(idata.forecastYear);
+  $("#vm_msby").text(idata.marketSizeBaseYear);
+  $("#vm_msfy").text(idata.marketSizeForecastYear);
+  $("#vm_authors").text(idata.authors);
+  $("#vm_created").text(idata.createdAt);
+  $("#vm_updated").text(idata.updatedAt);
+  myModalAlternative.show();
+}
+</script>
 </body>
 </html>

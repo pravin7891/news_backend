@@ -2,6 +2,7 @@
 const {
   Model
 } = require('sequelize');
+const { trim } = require('validator');
 module.exports = (sequelize, DataTypes) => {
   class User extends Model {
     /**
@@ -12,13 +13,23 @@ module.exports = (sequelize, DataTypes) => {
     static associate(models) {
       // define association here
       this.hasMany(models.Report,{
-        foreignKey: 'user_id'
+        foreignKey: 'userId',
+        as: "reports"
       })
     }
   }
   User.init({
     firstName: DataTypes.STRING,
     lastName: DataTypes.STRING,
+    fullName: {
+      type: DataTypes.VIRTUAL,
+      get() {
+        return trim(`${this.firstName} ${this.lastName ?? ''}`);
+      },
+      set(value) {
+        throw new Error('Do not try to set the `fullName` value!');
+      }
+    },
     email: DataTypes.STRING,
     password: DataTypes.STRING,
     isEmailVerified: DataTypes.BOOLEAN,
