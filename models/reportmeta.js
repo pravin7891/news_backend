@@ -17,7 +17,7 @@ module.exports = (sequelize, DataTypes) => {
     reportId: DataTypes.INTEGER,
     content: DataTypes.TEXT('long'),
     toc: DataTypes.TEXT('long'),
-    key_players: DataTypes.TEXT('long')
+    keyPlayers: DataTypes.TEXT('long')
   }, {
     sequelize,
     timestamps:false,

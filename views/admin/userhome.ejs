@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="<%= locals.lang%>">
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -60,7 +60,7 @@ if (localStorage.getItem('theme') === 'dark') {
               <div class="content">
                 <div class="row g-3 mb-3">
                  <div class="page-header">
-                  <h2>Dashboard</h2>              
+                  <h2><%= translation.admin.dashboard%></h2>              
                  </div>
                  <div class="page-content">
                   

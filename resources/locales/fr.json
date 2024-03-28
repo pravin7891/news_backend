@@ -1,3 +1,34 @@
 {
-    "welcome": "Bienvenue à ExpressJS"
+    "welcome": "Bienvenue à ExpressJS",
+    "admin": {
+        "dashboard": "Tableau de bord",
+        "logout": "Se déconnecter",
+        "search": "Recherche",
+        "manage":"Gérer",
+        "submit": "Soumettre",
+        "showing": "Montrant",
+        "actions": "Actions",
+        "categories":"Catégories",
+        "reports":"Rapports",
+        "resetAndReload": "Réinitialiser les filtres et recharger",
+        "exportDownload": "Exporter et télécharger",
+        "makeDraft": "Créer un brouillon",
+        "makeActive": "Rendre actif",
+        "addNew":"Ajouter un nouveau",
+        "edit": "Modifier",
+        "update": "Mise à jour",
+        "viewMore":"Voir plus",
+        "title": "Title",
+        "user": "User",
+        "category": "Category",
+        "publishedOn": "Published On",
+        "first": "First",
+        "last": "Last",
+        "basicData": "Basic Data",
+        "pricingData": "Pricing Data",
+        "content": "Content",
+        "toc": "TOC",
+        "addReport": "Ajouter un rapport",
+        "editReport": "Mise à jour un rapport"
+    }
 }

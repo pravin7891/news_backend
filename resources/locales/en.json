@@ -1,7 +1,7 @@
 {
     "welcome": "Welcome to ExpressJS",
     "admin": {
-        "dashboard": "dashboard",
+        "dashboard": "Dashboard",
         "logout": "Logout",
         "search": "Search",
         "manage":"Manage",
@@ -14,6 +14,7 @@
         "exportDownload": "Export and Download",
         "makeDraft": "Make Draft",
         "makeActive": "Make Active",
+        "addNew":"Add New",
         "addNew":"Add New",
         "edit": "Edit",
         "update": "Update",
@@ -28,6 +29,7 @@
         "pricingData": "pricingData",
         "content": "Content",
         "toc": "TOC",
-        "addReport": "Add Report"
+        "addReport": "Add Report",
+        "editReport": "Edit Report"
     }
 }

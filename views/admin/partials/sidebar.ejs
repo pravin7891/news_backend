@@ -9,9 +9,9 @@
     <div class="navbar-vertical-content scrollbar">
       <ul class="navbar-nav flex-column mb-3" id="navbarVerticalNav">
         <li class="nav-item">
-          <!-- parent pages--><a class="nav-link dropdown-indicator" href="#dashboard" role="button" data-bs-toggle="collapse" aria-expanded="true" aria-controls="dashboard">
+          <!-- parent pages--><a class="nav-link" href="/admin/dashboard">
             <div class="d-flex align-items-center"><span class="nav-link-icon">
-              </span><span class="nav-link-text ps-1">Dashboard</span></div>
+              </span><span class="nav-link-text ps-1"><%= translation.admin.dashboard%></span></div>
           </a>                  
         </li>
 <li class="nav-item">
@@ -28,34 +28,30 @@
     <a class="nav-link dropdown-indicator" href="#categories" role="button" data-bs-toggle="collapse" aria-expanded="false" aria-controls="categories">
       <div class="d-flex align-items-center"><span class="nav-link-icon">
         <span class="material-symbols-outlined">article</span>
-      </span><span class="nav-link-text ps-1">Categories</span></div>
+      </span><span class="nav-link-text ps-1"><%= translation.admin.categories%></span></div>
     </a>
     <!-- slide down sublinks -->
     <ul class="nav collapse <% if(originalUrl.indexOf('/categories') >= 0){%>show<%}%>" id="categories">
       <li class="nav-item"><a class="nav-link" href="/admin/categories" data-bs-toggle="" aria-expanded="false">
-          <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Manage Categories</span></div>
+          <div class="d-flex align-items-center"><span class="nav-link-text ps-1 <% if(originalUrl.endsWith('/categories')){%>sidebar-link-active<%}%>"><%= translation.admin.manage%> <%= translation.admin.categories%></span></div>
         </a><!-- more inner pages-->
-      </li>
-      <li class="nav-item"><a class="nav-link" href="/admin/categories/add" data-bs-toggle="" aria-expanded="false">
-          <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Add New</span></div>
-        </a>
-      </li>
+      </li>      
     </ul>   
 
     <!-- Main nav link 2-->
     <a class="nav-link dropdown-indicator" href="#reports" role="button" data-bs-toggle="collapse" aria-expanded="<% if(originalUrl.indexOf('/reports') >= 0){%>true<%}else{%>false<%}%>" aria-controls="reports">
         <div class="d-flex align-items-center"><span class="nav-link-icon">
           <span class="material-symbols-outlined">article</span>
-        </span><span class="nav-link-text ps-1">Reports</span></div>
+        </span><span class="nav-link-text ps-1"><%= translation.admin.reports%></span></div>
       </a>
       <!-- slide down sublinks -->
       <ul class="nav collapse <% if(originalUrl.indexOf('/reports') >= 0){%>show<%}%>" id="reports">
         <li class="nav-item"><a class="nav-link" href="/admin/reports" data-bs-toggle="" aria-expanded="false">
-            <div class="d-flex align-items-center"><span class="nav-link-text ps-1 <% if(originalUrl.endsWith('/reports')){%>sidebar-link-active<%}%>">Manage Reports</span></div>
+            <div class="d-flex align-items-center"><span class="nav-link-text ps-1 <% if(originalUrl.endsWith('/reports')){%>sidebar-link-active<%}%>"><%= translation.admin.manage%> <%= translation.admin.reports%></span></div>
           </a><!-- more inner pages-->
         </li>
         <li class="nav-item"><a class="nav-link" href="/admin/reports/add" data-bs-toggle="" aria-expanded="false">
-            <div class="d-flex align-items-center"><span class="nav-link-text ps-1 <% if(originalUrl.endsWith('/reports/add')){%>sidebar-link-active<%}%>">Add New</span></div>
+            <div class="d-flex align-items-center"><span class="nav-link-text ps-1 <% if(originalUrl.endsWith('/reports/add')){%>sidebar-link-active<%}%>"><%= translation.admin.addNew%></span></div>
           </a><!-- more inner pages-->
         </li>
       </ul>           

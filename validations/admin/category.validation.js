@@ -1,9 +1,9 @@
 const isEmpty = require('../isEmpty');
 
 const storeCategoryFormValidation = (data) => {
-    const { title, slug, description } = data;
+    const { name, slug, description } = data;
     const errors = {};
-    if(isEmpty(title)){ errors['title'] = 'Title is Required';}
+    if(isEmpty(name)){ errors['name'] = 'Name is Required';}
     if(isEmpty(slug)){ errors['slug'] = 'Slug is Required';}
     if(isEmpty(description)){ errors['description'] = 'Description is Required';}
 

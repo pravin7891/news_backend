@@ -1,6 +1,30 @@
 const {Report, Category, User, ReportMeta} = require('../models');
 const { Op } = require("sequelize");
 const isEmpty = require('../validations/isEmpty');
+
+const getReport = async (id) => {
+  try {
+    const report = await Report.findByPk(id); 
+    return report;
+  } finally {}
+}
+const getReportMeta = async (reportId) => {
+  try {
+    const report = await ReportMeta.findOne({
+      where: { reportId }
+    }); 
+    return report;
+  } finally {}
+}
+const getReportBySlug = async (slug) => {
+try {
+  const report = await Report.findOne({ 
+    attributes: ['email', 'password', 'isActive', 'isEmailVerified'],
+    where: { slug } }); 
+  return report;
+} finally {}
+}
+
 const getAll = async (s='', categoryId='', page=1, perPage=15, sortOn='pubDate', sortBy='DESC') => {
     try {
       const where = {};
@@ -43,10 +67,10 @@ const createReport = async (data) => {
     return await Report.create(data); 
   } finally {}
 }
-const createReportMeta = async (report_id, data) => {
+const createReportMeta = async (reportId, data) => {
   try {
     return await ReportMeta.create({
-      report_id,
+      reportId,
       ...data
     }); 
   } finally {}
@@ -76,5 +100,12 @@ const bulkUpdateByIds = async (ids, updateObj) => {
   } finally {}
 }
 module.exports = {
-  getAll, createReport, createReportMeta, bulkDeleteByIds, bulkUpdateByIds
+  getReport,
+  getReportMeta,
+  getReportBySlug,
+  getAll, 
+  createReport, 
+  createReportMeta, 
+  bulkDeleteByIds, 
+  bulkUpdateByIds
 }

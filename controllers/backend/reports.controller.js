@@ -1,4 +1,4 @@
-const userService = require('../../services/users.service');
+const reportService = require('../../services/reports.service');
 
 exports.listViewHandler = async(req, res, next) => {
     try {
@@ -27,9 +27,11 @@ exports.addViewHandler = (req, res, next) => {
  * @param {*} res 
  * @param {*} next 
  */
-exports.editViewHandler = (req, res, next) => {
+exports.editViewHandler = async (req, res, next) => {
     try {
-        res.render('admin/reports/add', { title: `Add Report`})
+        const report = await reportService.getReport(req.query.id);
+        const reportMeta = await reportService.getReportMeta(report.id);
+        res.render('admin/reports/edit', { title: `Edit Report`, report, reportMeta})
     } catch (error) {
         next(error); 
     }

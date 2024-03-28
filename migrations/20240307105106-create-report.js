@@ -54,6 +54,15 @@ module.exports = {
         type: Sequelize.STRING,
         allowNull: false,
       },
+      region: {
+        type: Sequelize.STRING,
+        allowNull: false,
+      },
+      pages: {
+        type: Sequelize.INTEGER,
+        allowNull: false,
+        defaultValue: 0
+      },
       baseYear: {
         type: Sequelize.STRING,
         allowNull: false,

@@ -62,10 +62,15 @@ app.use(session({
 seqSessionStore.sync(); 
 //expose url to view
 app.use ((req, res, next) => {
+  let baseUrl = '';
   res.app.locals.originalUrl = req.originalUrl;
+  res.app.locals.url = req.url;
   res.app.locals.urlSegments = req.originalUrl.replace(/^\/+|\/+$/g, '');
-  res.app.locals.baseUrl = `${req.get('host')}`;
-  res.app.locals.adminBaseUrl = `${req.get('host')}/admin/`;
+  if(res.app.locals.originalUrl.indexOf('?') > 0) {
+    res.app.locals.originalUrl = res.app.locals.originalUrl.split('?')[0];
+  }
+  res.app.locals.baseUrl = baseUrl = `${req.protocol}://${req.get('host')}`;
+  res.app.locals.adminBaseUrl = `${baseUrl}/admin/`;
   next();
 });
 // add localization here
