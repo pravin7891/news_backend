@@ -5,7 +5,7 @@ const ejs = require('ejs');
 const dayjs = require('dayjs');
 const { Report } = require('../../../models/');
 const { baseUrl, adminBaseUrl } = require('../../../resources/utils');
-const { getAll, createReport, createReportMeta, bulkDeleteByIds, bulkUpdateByIds } = require('../../../services/reports.service');
+const { getAll, createReport, createReportMeta, bulkDeleteByIds, bulkUpdateByIds, updateReportById, updateReportMetaByReportId } = require('../../../services/reports.service');
 const {addReportFormValidation} = require('../../../validations/admin/report.validation')
 const getAllReports = async (req,res,next) => {
     try {
@@ -67,7 +67,19 @@ const addReport = async (req,res,next) => {
         next(error);
     }
 }
-
+const updateReport = async (req,res,next) => {
+    try {
+        const { for:for1, ...formData } = req.body;
+        console.log(req.params.id, formData);
+        await updateReportById(req.params.id, formData);
+        return res.status(200).json({
+            status: 200,
+            data: {}
+        })
+    } catch (error) {
+        next(error);
+    }
+}
 /**
  * Apply bulk actions reports
  */
@@ -94,5 +106,5 @@ const applyBulkActions = async (req,res,next) => {
     }
 }
 module.exports = {
-    getAllReports, addReport, applyBulkActions
+    getAllReports, addReport, applyBulkActions, updateReport
 }

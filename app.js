@@ -65,12 +65,14 @@ app.use ((req, res, next) => {
   let baseUrl = '';
   res.app.locals.originalUrl = req.originalUrl;
   res.app.locals.url = req.url;
+  res.app.locals.query = req.query;
   res.app.locals.urlSegments = req.originalUrl.replace(/^\/+|\/+$/g, '');
   if(res.app.locals.originalUrl.indexOf('?') > 0) {
     res.app.locals.originalUrl = res.app.locals.originalUrl.split('?')[0];
   }
   res.app.locals.baseUrl = baseUrl = `${req.protocol}://${req.get('host')}`;
   res.app.locals.adminBaseUrl = `${baseUrl}/admin/`;
+  console.log('q',res.app.locals.query );
   next();
 });
 // add localization here

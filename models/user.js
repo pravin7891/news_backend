@@ -15,7 +15,13 @@ module.exports = (sequelize, DataTypes) => {
       this.hasMany(models.Report,{
         foreignKey: 'userId',
         as: "reports"
-      })
+      });
+
+      this.belongsToMany(models.Role, {
+        through: 'users_roles',
+        foreignKey: 'userId',
+        as: "roles"
+      });
     }
   }
   User.init({

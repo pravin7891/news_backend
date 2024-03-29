@@ -29,6 +29,7 @@
         "content": "Content",
         "toc": "TOC",
         "addReport": "Ajouter un rapport",
-        "editReport": "Mise à jour un rapport"
+        "editReport": "Mise à jour un rapport",
+        "aclLabel": "Access Control"
     }
 }

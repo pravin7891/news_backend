@@ -30,6 +30,7 @@
         "content": "Content",
         "toc": "TOC",
         "addReport": "Add Report",
-        "editReport": "Edit Report"
+        "editReport": "Edit Report",
+        "aclLabel": "Access Control"
     }
 }

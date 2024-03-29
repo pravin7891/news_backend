@@ -9,6 +9,8 @@
     <script src="https://cdn.ckeditor.com/4.15.0/full/ckeditor.js"></script>
     <script>
       //  var translation = JSON.parse('<%- JSON.stringify(translation.admin)%>');
+      //var report = JSON.parse('<%- JSON.stringify(report)%>');
+      var reportId = '<%= report.id%>';
   </script>
     <style>
       #toast-container > .toast-success {
@@ -57,7 +59,6 @@
                         </div> -->
                         <div class="card-body">
                           <div id="apimsg"></div>
-                        <form name="addform" id="addform">
                             <div class="tabs-container">
                               <ul class="nav nav-tabs" role="tablist">
                                 <li class="nav-item active" role="presentation">
@@ -76,7 +77,9 @@
                               </ul>
                               <div class="tab-content">
                                   <div id="basic" class="tab-pane fade show active">
-                                      <div class="panel-body">                                  
+                                      <div class="panel-body">   
+                                        <form id="basicdata-form" > 
+                                          <input type="hidden" name="for" value="Basic Data">                             
                                           <div class="row mb-4">
                                             <div class="col-md-4">
                                                 <div class="form-group">
@@ -201,11 +204,20 @@
                                                     <input type="text" class="form-control" id="authors" placeholder="Authors" name="authors" value="<%= report.authors %>" />
                                               </div>
                                             </div>
-                                          </div>                                        
+                                          </div>
+                                          <div class="row mb-4">
+                                            <div class="form-group">
+                                              <button type="submit" class="btn btn-primary">Update Basic Data</button>
+                                            </div>
+                                          </div> 
+                                        </form>                                        
                                       </div>
                                   </div>
                                   <!-- Tab -->
                                   <div id="pricing" class="tab-pane fade">
+                                    <div class="panel-body">   
+                                      <form id="pricing-form">
+                                        <input type="hidden" name="for" value="Pricing Details">
                                     <div class="row">
                                       <div class="col-md-12">
                                       <h5>Pricing Details</h5>
@@ -231,7 +243,16 @@
                                         </div>
                                       </div>
                                     </div>
+                                    <div class="row my-4">
+                                      <div class="form-group">
+                                        <button type="submit" class="btn btn-primary">Update Pricing Details</button>
+                                      </div>
+                                    </div>
+                                    </form>
+
                                     <hr>
+                                      <form id="seodetails-form">
+                                        <input type="hidden" name="for" value="SEO Details">
                                     <div class="row">
                                       <div class="col-md-12">
                                       <h5>SEO Details</h5>
@@ -257,23 +278,34 @@
                                         </div>
                                       </div>
                                     </div>
+                                    <div class="row my-4">
+                                      <div class="form-group">
+                                        <button type="submit" class="btn btn-primary">Update SEO Details</button>
+                                      </div>
+                                    </div>
+                                    </form>
+                                  </div>
                                   </div>
                                   <!-- Tab -->
                                   <div id="content" class="tab-pane fade">
-                                      <div class="panel-body">                                    
+                                      <div class="panel-body">  
+                                        <form id="content-form">
+                                          <input type="hidden" name="for" value="Content">                                  
                                           <div class="form-group">
                                               <label for="Content" class="form-label">Content</label>
                                               <textarea class="ckeditor" id="content" name="content"><%= reportMeta?.content %></textarea>
                                           </div>                                         
                                           <div class="form-group">
-                                            <button type="submit" class="btn btn-primary">Add Report</button>
+                                            <button type="submit" class="btn btn-primary">Update Content</button>
                                           </div>
+                                        </form>
                                       </div>
                                   </div>
                                   <!-- Tab -->                                  
                                   <div id="toc" class="tab-pane fade">
                                       <div class="panel-body">
-                                          
+                                        <form id="toc-form">  
+                                          <input type="hidden" name="for" value="TOC"> 
                                           <div class="form-group">
                                               <label for="toc" class="form-label">TOC</label>
                                               
@@ -281,8 +313,9 @@
                                         </div>  
                                          
                                         <div class="form-group">
-                                          <button type="submit" class="btn btn-primary">Add Report</button>
+                                          <button type="submit" class="btn btn-primary">Update TOC</button>
                                         </div>
+                                        </form>
                                       </div>
                                   </div>                                 
                                   <!-- TAb FAQs -->
@@ -303,7 +336,6 @@
                                   <!-- tab pane -->
                               </div>                              
                             </div>                            
-                        </form>
                         </div>
                       </div>
                     </div>
@@ -391,28 +423,18 @@ function loadCategories(){
 }
 $(document).ready(function(){
   loadCategories();
-  function slugify(str){
-    if (str) {
-      return str.toLowerCase().trim().replace(/[^\w\s-]/g, '').replace(/[\s_-]+/g, '-').replace(/^-+|-+$/g, '');
-    }
-    return '';
-  }
-  $("#title").focusout(function(){
-    var str = $("#title").val();
-    $("#slug").val(slugify(str));
-  })
-  var startItems = convertSerializedArrayToHash($("#addform").serializeArray()); 
-  $("#addform").on('submit', function(e){
+  $("#basicdata-form, #pricing-form, #seodetails-form").on('submit', function(e){
     e.preventDefault();
-    for (instance in CKEDITOR.instances) {
-        CKEDITOR.instances[instance].updateElement();
-    }
-    const submitBtn = $("#addform button[type=submit]");
+    // for (instance in CKEDITOR.instances) {
+    //     CKEDITOR.instances[instance].updateElement();
+    // }
+    const submitBtn = $(this).find("button[type=submit]");
+    console.log('Btn: ', submitBtn.text());
     const msgDiv = $("#apimsg");
     $.ajax({
-        url: '/ausr/api/reports/add',
+        url: '/ausr/api/reports/edit/'+reportId,
         method: 'POST',
-        data: $("#addform").serializeArray(),
+        data: $(this).serializeArray(),
         dataType : 'json',
         cache: false,
         async: true,

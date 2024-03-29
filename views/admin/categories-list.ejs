@@ -66,20 +66,8 @@
                             </div>
                           </div>
                           <form name="list" id="bulkaction_form">
-                          <table id="listajax" class="table table-striped">
-                            <thead>
-                              <tr>
-                                <th><input type="checkbox" name="checkall" id="checkall" onClick="check_uncheck_checkbox(this.checked);" /></th>
-                                <th scope="col">ID #</th>
-                                <th scope="col">Name</th>
-                                <th scope="col">Description</th>
-                                <th scope="col">Created On</th>
-                              </tr>
-                            </thead>
-                              <tbody>
-                                
-                              </tbody>
-                              <tfoot>
+                            <table id="listajax" class="table table-striped">
+                              <thead>
                                 <tr>
                                   <th><input type="checkbox" name="checkall" id="checkall" onClick="check_uncheck_checkbox(this.checked);" /></th>
                                   <th scope="col">ID #</th>
@@ -87,9 +75,21 @@
                                   <th scope="col">Description</th>
                                   <th scope="col">Created On</th>
                                 </tr>
-                              </tfoot>
-                          </table>
-                        </form>
+                              </thead>
+                                <tbody>
+                                  
+                                </tbody>
+                                <tfoot>
+                                  <tr>
+                                    <th><input type="checkbox" name="checkall" id="checkall" onClick="check_uncheck_checkbox(this.checked);" /></th>
+                                    <th scope="col">ID #</th>
+                                    <th scope="col">Name</th>
+                                    <th scope="col">Description</th>
+                                    <th scope="col">Created On</th>
+                                  </tr>
+                                </tfoot>
+                            </table>
+                          </form>
                         </div>
                         </div>
                       </div>
@@ -254,7 +254,7 @@ function getPagingList(page=1,sort='createdAt',sortby='desc'){
   }
    
     let apiUrl = typeof Number(page) == 'number' ? '/ausr/api/categories' + '?'+str : page;
-    $.ajax({
+  $.ajax({
         url: apiUrl,
         headers: {'X-Requested-With': 'XMLHttpRequest', 'Accept-Language': lang },
         method: 'GET',
@@ -299,7 +299,7 @@ function getPagingList(page=1,sort='createdAt',sortby='desc'){
         complete: function(){
           $('.loader').css('visibility','hidden');
         }
-    })
+  })
 }
 $("#addNewForm").on('submit',function(event){
       event.preventDefault();

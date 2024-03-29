@@ -12,8 +12,12 @@
           <span id="onlinestatusIcon"></span>
         </form>
         <form action="" method="get">
+          <% for (var q in query ) { if(q != 'lang'){ %>
+            <input type="hidden" name="<%=q%>" value="<%=query[q]%>">
+          <% }} %>
           <label for="lang">Viewing in </label>
           <select name="lang" id="lang" onchange="this.form.submit();">
+            
             <option value="en" <% if(locals.lang == 'en'){%> selected<%}%> >English</option>
             <option value="fr" <% if(locals.lang == 'fr'){%> selected<%}%> >French</option>
           </select>

@@ -75,7 +75,24 @@ const createReportMeta = async (reportId, data) => {
     }); 
   } finally {}
 }
-
+const updateReportById = async (id, updateObj) => {
+  try {
+    return await Report.update(updateObj, {
+      where: {
+        id
+      }
+    });
+  } finally {}
+}
+const updateReportMetaByReportId = async (reportId, updateObj) => {
+  try {
+    return await Report.update(updateObj, {
+      where: {
+        reportId
+      }
+    });
+  } finally {}
+}
 const bulkDeleteByIds = async (ids=[]) => {
   try {
     return await Report.destroy({
@@ -107,5 +124,7 @@ module.exports = {
   createReport, 
   createReportMeta, 
   bulkDeleteByIds, 
-  bulkUpdateByIds
+  bulkUpdateByIds,
+  updateReportMetaByReportId,
+  updateReportById
 }
