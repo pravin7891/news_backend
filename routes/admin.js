@@ -4,17 +4,31 @@ const {userHomeViewHandler, logoutHandler} = require('../controllers/backend/das
 const {categoriesListViewHandler} = require('../controllers/backend/categories.controller');
 const { listViewHandler, addViewHandler, editViewHandler } = require('../controllers/backend/reports.controller');
 const { aclViewHandler } = require('../controllers/backend/acl.controller');
+const { usersViewHandler } = require('../controllers/backend/users.controller');
+const prController = require('../controllers/backend/pr.controller');
+const sitemapController = require('../controllers/backend/sitemap.controller');
+
+adminRouter.get('/dashboard', userHomeViewHandler);
 
 //Categories
 adminRouter.get('/categories', categoriesListViewHandler);
 adminRouter.get('/acl', aclViewHandler);
 
+//Users Management
+adminRouter.get('/users', usersViewHandler);
+
 //Reports
-adminRouter.get('/dashboard', userHomeViewHandler);
 adminRouter.get('/reports', listViewHandler);
 adminRouter.get('/reports/add', addViewHandler);
 adminRouter.get('/reports/edit', editViewHandler);
 
+//Press Releases
+adminRouter.get('/pressreleases', prController.listViewHandler);
+adminRouter.get('/pressreleases/add', prController.addViewHandler);
+adminRouter.get('/pressreleases/edit', prController.editViewHandler);
+
+adminRouter.get('/sitemaps', sitemapController.listViewHandler);
+
 // Others
-adminRouter.get('/logout', logoutHandler);
+adminRouter.get('/logout', logoutHandler);  
 module.exports = adminRouter;

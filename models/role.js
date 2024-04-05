@@ -10,11 +10,12 @@ module.exports = (sequelize, DataTypes) => {
      * The `models/index` file will call this method automatically.
      */
     static associate(models) {
-      // define association here
+      // define association here      
       this.belongsToMany(models.Permission, {
         through: 'roles_permissions',
+        as: 'permissions',
         foreignKey: 'roleId',
-        as: "perms"
+        otherKey: 'permissionId'
       });
     }
   }

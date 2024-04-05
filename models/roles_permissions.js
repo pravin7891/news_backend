@@ -18,6 +18,7 @@ module.exports = (sequelize, DataTypes) => {
     permissionId: DataTypes.INTEGER
   }, {
     sequelize,
+    timestamps: true,
     modelName: 'RolesPermissions',
     tableName: "roles_permissions"
   });

@@ -1,4 +1,12 @@
 const {User} = require('../models');
+const { Op } = require("sequelize");
+
+const getAllUsers = async () => {
+  try {
+    const list = await User.findAll(); 
+    return list;
+  } finally {}
+}
 
 const getUserByPk = async (id) => {
     try {
@@ -14,6 +22,23 @@ const getUserByEmail = async (email) => {
     return user;
   } finally {}
 }
+const storeUser = async (createObj) => {
+  try {
+    return await User.create(createObj); 
+  } finally {}
+}
+
+const bulkDeleteByIds = async (ids=[]) => {
+  try {
+    return await User.destroy({
+      where: {
+        id: {
+          [Op.in]: ids
+        }
+      }
+    });
+  } finally {}
+}
 module.exports = {
-    getUserByPk, getUserByEmail
+  getAllUsers, storeUser, getUserByPk, getUserByEmail, bulkDeleteByIds
 }

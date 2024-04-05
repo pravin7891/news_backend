@@ -7,7 +7,24 @@ const url = (rname, params={}) => {
     const routname = staticRoutes[rname];
     return;
 }
-
+const ucfirst = (str) => {
+    return str.charAt(0).toUpperCase() + str.slice(1);
+}
+function singularize(word) {
+    const endings = {
+        ves: 'fe',
+        ies: 'y',
+        i: 'us',
+        zes: 'ze',
+        ses: 's',
+        es: 'e',
+        s: ''
+    };
+    return word.replace(
+        new RegExp(`(${Object.keys(endings).join('|')})$`), 
+        r => endings[r]
+    );
+}
 const getDateString = (dt) => {
     const dtt = new Date(dt);
     const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -24,5 +41,5 @@ const m = (months[dtt.getMonth()]);
     return `${dtt.getDay()} ${m}, ${yr} ${strTime}`;
 }
 module.exports = {
-    stripTags, getDateString
+    stripTags, getDateString, ucfirst, singularize
 }

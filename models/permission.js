@@ -11,6 +11,12 @@ module.exports = (sequelize, DataTypes) => {
      */
     static associate(models) {
       // define association here
+      Permission.belongsToMany(models.Role, {
+        through: 'roles_permissions',
+        as: 'roles',
+        foreignKey: 'permissionId',
+        otherKey: 'roleId'
+      });
     }
   }
   Permission.init({

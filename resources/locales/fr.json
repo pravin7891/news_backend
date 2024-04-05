@@ -30,6 +30,18 @@
         "toc": "TOC",
         "addReport": "Ajouter un rapport",
         "editReport": "Mise à jour un rapport",
-        "aclLabel": "Access Control"
+        "aclLabel": "Access Control",
+        "role": "Rôle",
+        "permission": "Permission",
+        "users": "Utilisatrices",
+        "acl": "Contrôle d'accès",
+        "name": "Nom",
+        "email": "E-mail",
+        "description": "Description",
+        "createdAt": "Créé à",
+        "password": "Mot de passe",
+        "roles": "Les rôles",
+        "pressreleases": "Communiqués de presse",
+        "sitemaps": "Plans du site"
     }
 }

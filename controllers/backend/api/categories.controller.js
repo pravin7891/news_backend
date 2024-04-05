@@ -1,7 +1,7 @@
 /**
  * Handle API for Backend for Reports module
  */
-const { getAll, createCategory } = require('../../../services/categories.service');
+const { getAll, createCategory, bulkDeleteByIds } = require('../../../services/categories.service');
 const {storeCategoryFormValidation} = require('../../../validations/admin/category.validation')
 const getAllCategories = async (req,res,next) => {
     try {
@@ -38,6 +38,21 @@ const storeCategory = async (req, res, next) => {
     }
 }
 
+const applyBulkActionsCategories = async (req, res, next) => {
+    try {
+        const {chkrow, action} = req.body;
+        switch (action) {
+            case 'delete':
+                    await bulkDeleteByIds(chkrow);
+                break;            
+            default:
+                break;
+        }
+        return res.status(200).json({ status: 1 }) 
+    } catch (error) {
+        next(error); 
+    }
+}
 module.exports = {
-    getAllCategories, storeCategory
+    getAllCategories, storeCategory, applyBulkActionsCategories
 }

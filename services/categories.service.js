@@ -1,4 +1,6 @@
 const { Sequelize, Category, Report } = require('../models');
+const { Op } = require("sequelize");
+
 const getAll = async (page=1, perPage=15, sortOn='createdAt', sortBy='DESC') => {
     try {
       const offset = (page - 1) * perPage;
@@ -34,6 +36,18 @@ const createCategory = async (data) => {
   } finally {}
 }
 
+const bulkDeleteByIds = async (ids=[]) => {
+  try {
+    return await Category.destroy({
+      where: {
+        id: {
+          [Op.in]: ids
+        }
+      }
+    });
+  } finally {}
+}
+
 module.exports = {
-  getAll, createCategory
+  getAll, createCategory, bulkDeleteByIds
 }

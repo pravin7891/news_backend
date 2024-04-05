@@ -4,7 +4,16 @@
     if (navbarStyle && navbarStyle !== 'transparent') {
       document.querySelector('.navbar-vertical').classList.add(`navbar-${navbarStyle}`);
     }
-  </script>            
+  </script>  
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings:
+      'FILL' 1,
+      'wght' 400,
+      'GRAD' 0,
+      'opsz' 24
+    }
+    </style>          
   <div class="collapse navbar-collapse" id="navbarVerticalCollapse">
     <div class="navbar-vertical-content scrollbar">
       <ul class="navbar-nav flex-column mb-3" id="navbarVerticalNav">
@@ -22,24 +31,28 @@
         <hr class="mb-0 navbar-vertical-divider">
       </div>
     </div>
-    <a class="nav-link" href="/admin/acl" aria-controls="acl">
-      <div class="d-flex align-items-center"><span class="nav-link-icon"><svg class="svg-inline--fa fa-lock fa-w-14" aria-hidden="true" focusable="false" data-prefix="fas" data-icon="lock" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" data-fa-i2svg=""><path fill="currentColor" d="M400 224h-24v-72C376 68.2 307.8 0 224 0S72 68.2 72 152v72H48c-26.5 0-48 21.5-48 48v192c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48V272c0-26.5-21.5-48-48-48zm-104 0H152v-72c0-39.7 32.3-72 72-72s72 32.3 72 72v72z"></path></svg><!-- <span class="fas fa-lock"></span> Font Awesome fontawesome.com --></span><span class="nav-link-text ps-1">Acl</span></div>
+    <a class="nav-link <% if(originalUrl.endsWith('/acl')){%>sidebar-link-active<%}%>" href="/admin/acl" aria-controls="acl">
+      <div class="d-flex align-items-center">
+        <span class="material-symbols-outlined">
+          lock
+          </span>
+          <span class="nav-link-text ps-1"><%= translation.admin.acl%></span></div>
     </a>
-    <!-- Main nav link 1-->
-    <a class="nav-link dropdown-indicator" href="#categories" role="button" data-bs-toggle="collapse" aria-expanded="false" aria-controls="categories">
-      <div class="d-flex align-items-center"><span class="nav-link-icon">
-        <span class="material-symbols-outlined">article</span>
-      </span><span class="nav-link-text ps-1"><%= translation.admin.categories%></span></div>
+    <a class="nav-link <% if(originalUrl.endsWith('/users')){%>sidebar-link-active<%}%>" href="/admin/users"  aria-controls="acl">
+      <div class="d-flex align-items-center">
+        <span class="material-symbols-outlined">
+          group
+          </span>
+          <span class="nav-link-text ps-1"><%= translation.admin.users%></span></div>
     </a>
-    <!-- slide down sublinks -->
-    <ul class="nav collapse <% if(originalUrl.indexOf('/categories') >= 0){%>show<%}%>" id="categories">
-      <li class="nav-item"><a class="nav-link" href="/admin/categories" data-bs-toggle="" aria-expanded="false">
-          <div class="d-flex align-items-center"><span class="nav-link-text ps-1 <% if(originalUrl.endsWith('/categories')){%>sidebar-link-active<%}%>"><%= translation.admin.manage%> <%= translation.admin.categories%></span></div>
-        </a><!-- more inner pages-->
-      </li>      
-    </ul>   
-
-    <!-- Main nav link 2-->
+    <a class="nav-link <% if(originalUrl.endsWith('/categories')){%>sidebar-link-active<%}%>" href="/admin/categories"  aria-controls="acl">
+      <div class="d-flex align-items-center">
+        <span class="material-symbols-outlined">
+          category
+          </span>
+          <span class="nav-link-text ps-1"><%= translation.admin.categories%></span></div>
+    </a>
+    <!-- Main nav link 1-->     
     <a class="nav-link dropdown-indicator" href="#reports" role="button" data-bs-toggle="collapse" aria-expanded="<% if(originalUrl.indexOf('/reports') >= 0){%>true<%}else{%>false<%}%>" aria-controls="reports">
         <div class="d-flex align-items-center"><span class="nav-link-icon">
           <span class="material-symbols-outlined">article</span>
@@ -55,7 +68,19 @@
             <div class="d-flex align-items-center"><span class="nav-link-text ps-1 <% if(originalUrl.endsWith('/reports/add')){%>sidebar-link-active<%}%>"><%= translation.admin.addNew%></span></div>
           </a><!-- more inner pages-->
         </li>
-      </ul>           
+      </ul>   
+      <!-- Main nav link 2--> 
+      <a class="nav-link <% if(originalUrl.endsWith('/pressreleases')){%>sidebar-link-active<%}%>" href="/admin/pressreleases"  aria-controls="pressreleases">
+        <div class="d-flex align-items-center">
+          <span class="material-symbols-outlined">article</span>
+            <span class="nav-link-text ps-1"><%= translation.admin.pressreleases%></span></div>
+      </a>    
+      <!-- Main nav link 3--> 
+      <a class="nav-link <% if(originalUrl.endsWith('/sitemaps')){%>sidebar-link-active<%}%>" href="/admin/sitemaps"  aria-controls="sitemaps">
+        <div class="d-flex align-items-center">
+          <span class="material-symbols-outlined">account_tree</span>
+            <span class="nav-link-text ps-1"><%= translation.admin.sitemaps%></span></div>
+      </a>       
   </li>   
 </ul>                  
 </div>

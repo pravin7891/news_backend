@@ -78,8 +78,8 @@ function showErrorToaster(msg='Something went wrong!'){
     }
     return true;
     }
-    function handleAjaxError(jqXHR,error, errorThrown, msgDiv=null){
-      console.log('AJX ERROR: ', jqXHR,error, errorThrown)
+    function handleAjaxError(jqXHR, errorThrown, formId, msgDiv=null){
+      console.log('AJX ERROR: ', jqXHR, errorThrown)
       msg = ''
     if(jqXHR.status >= 500){
       msg = 'Something went wrong! please contact support.';
@@ -94,7 +94,7 @@ function showErrorToaster(msg='Something went wrong!'){
         
         for (const iterator in jqXHR.responseJSON.errors) {
         msgs += `<li>${jqXHR.responseJSON.errors[iterator]}</li>`;
-        showFieldError(iterator, jqXHR.responseJSON.errors[iterator]);
+        showFieldError(formId, iterator, jqXHR.responseJSON.errors[iterator]);
         }
         msgs += '</ul>';
         if(msgDiv){
@@ -106,7 +106,7 @@ function showErrorToaster(msg='Something went wrong!'){
       msg ='Request timeout, Please check your internet connection!';
     }
     else{
-      msg = jqXHR.messages.error;
+      msg = 'An error occured!';
     }
     showErrorToaster(msg);
     

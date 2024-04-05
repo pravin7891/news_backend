@@ -23,8 +23,8 @@ function field_check(name, label, required=false){
   $(field).addClass('is-valid');   
   $(feedbackBlock).remove();   
 }
-function showFieldError(name, error) {
-  const field = $(`*[name=${name}]`);
+function showFieldError(formId, name, error) {
+  const field = $(`#${formId} *[name=${name}]`);
   var feedbackBlock = field.siblings('p.feedback');
   if(feedbackBlock.length == 0){ field.after('<p class="feedback"></p>'); feedbackBlock = field.siblings('p.feedback');}
   $(feedbackBlock).addClass('error').html(`${error}`);

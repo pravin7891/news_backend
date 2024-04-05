@@ -1,6 +1,7 @@
-const {Role, Permission } = require('../models');
+const {Role, Permission, RolesPermissions } = require('../models');
 const { Op } = require("sequelize");
 const isEmpty = require('../validations/isEmpty');
+const { getUserByPk } = require('./users.service');
 
 const getRole = async (id) => {
   try {
@@ -22,7 +23,10 @@ const getAllRoles = async (page=1, perPage=15, sortOn='createdAt', sortBy='DESC'
       const where = {};
      
       const offset = (page - 1) * perPage;
-      const options = {        
+      const options = { 
+        include: [
+          { model: Permission, as: "permissions", attributes: ['name']}
+        ],       
         order: [
           [sortOn, sortBy.toUpperCase()]
         ]
@@ -32,6 +36,7 @@ const getAllRoles = async (page=1, perPage=15, sortOn='createdAt', sortBy='DESC'
       });
       options.where = where; 
       const reports = await Role.findAll(options); 
+      
       return { list: reports, totalCount: resultCount};
     } finally {}
 }
@@ -42,15 +47,26 @@ const createRole = async (data) => {
   } finally {}
 }
 
-const bulkDeleteByIds = async (ids=[]) => {
+const bulkDeleteByIds = async (ids=[], resource='') => {
   try {
-    return await Report.destroy({
-      where: {
-        id: {
-          [Op.in]: ids
+    if(resource == 'role'){
+      return await Role.destroy({
+        where: {
+          id: {
+            [Op.in]: ids
+          }
         }
-      }
-    });
+      });
+    } else if(resource == 'permission'){
+      return await Permission.destroy({
+        where: {
+          id: {
+            [Op.in]: ids
+          }
+        }
+      });
+    }
+   return false;
   } finally {}
 }
 // Permissions
@@ -79,6 +95,38 @@ const createPermission = async (data) => {
   } finally {}
 }
 
+const assignPermissionsToRole = async (roleId, permissions=[]) => {
+  try {
+    const role = await getRole(roleId);
+   // permissions.forEach(async (p) => {
+      await role.setPermissions([]);
+      // await RolesPermissions.create({
+      //   roleId, permissionId: p
+      // }); 
+      await role.addPermissions(permissions);
+   // })
+    
+  } finally {}
+}
+/**
+ * 
+ * @param {*} userId 
+ * @param {*} roles 
+ * 
+ */
+const assignRolesToUser = async (userId, roles=[]) => {
+  try {
+    const user = await getUserByPk(userId);
+   // permissions.forEach(async (p) => {
+      await user.setRoles([]);
+      // await RolesPermissions.create({
+      //   userId, permissionId: p
+      // }); 
+      await user.addRoles(roles);
+   // })
+    
+  } finally {}
+}
 module.exports = {
   getRole,
   getRoleByName,
@@ -86,5 +134,7 @@ module.exports = {
   createRole, 
   bulkDeleteByIds, 
   getAllPermissions,
-  createPermission
+  createPermission,
+  assignPermissionsToRole,
+  assignRolesToUser
 }

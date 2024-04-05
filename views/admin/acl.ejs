@@ -46,7 +46,7 @@
               <div class="content">
                 <div class="row g-3 mb-3">
                  <div class="page-header">
-                  <h2><%= translation.admin.aclLabel%></h2>   
+                  <h2><%= translation.admin.acl%></h2>   
                  </div>
                  <div class="page-content">
                   <div class="row">
@@ -56,8 +56,6 @@
                           <div class="card-header-text "></div>
                         </div> -->
                         <div class="card-body">
-                          <div id="apimsg"></div>
-                        <form name="addform" id="addform">
                             <div class="tabs-container">
                               <ul class="nav nav-tabs" role="tablist">
                                 <li class="nav-item active" role="presentation">
@@ -71,12 +69,20 @@
                               </ul>
                               <div class="tab-content">
                                   <div id="acl" class="tab-pane fade show active">
-                                      <div class="panel-body">                                  
-                                           Mange ACL TBD                                     
+                                      <div class="panel-body">   
+                                        <form id="aclRolePerm">                              
+                                           <table id="aclTable"  class="table table-striped">
+                                            
+                                           </table>  
+                                           <div class="inpu-group">
+                                             <button type="submit" class="btn btn-primary btn-sm">Apply</button>
+                                           </div>
+                                          </form>                                  
                                       </div>
                                   </div>
-                                  <!-- Tab -->
+                                  <!-- Tab roles-->
                                   <div id="roles" class="tab-pane fade">
+                                    <div class="panel-body"> 
                                     <div class="row">
                                       <div class="col-md-12">
                                       <h5>Roles</h5>
@@ -87,9 +93,10 @@
                                           <div class="card">
                                             <div class="card-body">                          
                                               <div class="row">
-                                                <div class="col-md-7">
-                                                  <div class="actions"> 
-                                                    <form id="bulkactions">
+                                                <div class="col-md-6">
+                                                  <div class="actions">                                                     
+                                                    <form id="bulkactionsRoles">
+                                                      <input type="hidden" name="resource" value="role" />
                                                       <div class="input-group">                                    
                                                         <select class="input-sm form-control w-auto" placeholder="" name="action" >
                                                           <option value="">Choose Action</option>
@@ -101,7 +108,7 @@
                                                   </div>
                                                 </div>
                                                
-                                                <div class="col-md-5 ajpaging">
+                                                <div class="col-md-6 ajpaging">
                                                   
                                                 </div>
                                               </div>
@@ -113,8 +120,8 @@
                                                   </div>
                                                 </div>
                                               </div>
-                                              <form name="list" id="bulkaction_form">
-                                                <table id="listajax" class="table table-striped">
+                                              <form name="list" id="bulkaction_form_role">
+                                                <table id="listajaxRoles" class="table table-striped">
                                                   <thead>
                                                     <tr>
                                                       <th><input type="checkbox" name="checkall" id="checkall" onClick="check_uncheck_checkbox(this.checked);" /></th>
@@ -146,20 +153,14 @@
                                           <!-- <h2><%= translation.admin.addNew%></h2> -->
                                           <div class="card">
                                             <div class="card-body">
-                                              <form id="addNewForm" name="addNewForm">
+                                              <form id="roleAddForm" name="roleAddFrm" data-for="roles">
                                                 <div id="apimsg"></div>
                                               <div class="row mb-4">
-                                                <div class="col-md-6">
+                                                <div class="col-md-12">
                                                     <div class="form-group">
                                                     <label for="name" class="form-label">Name</label>
                                                     <input type="text" class="form-control" id="inp_name" data-label="Name" data-required="true" placeholder="Name" name="name" value="">
                                                   </div>
-                                                </div>   
-                                                <div class="col-md-6">
-                                                    <div class="form-group">
-                                                    <label for="slug" class="form-label">URL/Slug</label>
-                                                    <input type="text" class="form-control" id="inp_slug" data-label="Slug" data-required="true" placeholder="Slug" name="slug" value="">
-                                                  </div>   
                                                 </div>                                
                                               </div>
                                               <!-- Row2 -->
@@ -175,7 +176,7 @@
                                               <div class="row mb-4">
                                                 <div class="col-md-12">
                                                     <div class="form-group">
-                                                      <button type="submit" class="btn btn-primary"><%= translation.admin.addNew%></button>
+                                                      <button type="submit" class="btn btn-primary"><%= translation.admin.addNew%> <%= translation.admin.role%></button>
                                                   </div>
                                                 </div>                        
                                               </div>
@@ -185,7 +186,8 @@
                                         </div>
                                       </div> 
                                   </div>
-                                  <!-- Tab -->
+                                  </div>
+                                  <!-- Tab permissions-->
                                   <div id="permissions" class="tab-pane fade">
                                       <div class="panel-body">                                    
                                         <div class="row">
@@ -200,13 +202,14 @@
                                                     <div class="row">
                                                       <div class="col-md-7">
                                                         <div class="actions"> 
-                                                          <form id="bulkactions">
+                                                          <form id="bulkactionsPerms">
+                                                            <input type="hidden" name="resource" value="permission" />
                                                             <div class="input-group">                                    
                                                               <select class="input-sm form-control w-auto" placeholder="" name="action" >
                                                                 <option value="">Choose Action</option>
                                                                 <option value="delete">Delete</option>                                      
                                                               </select>
-                                                              <button class="btn btn-primary btn-sm" type="submit" id="button-addon1">Submit</button>
+                                                              <button class="btn btn-primary btn-sm" type="submit" id="button-addon2">Submit</button>
                                                             </div>
                                                           </form>
                                                         </div>
@@ -224,8 +227,8 @@
                                                         </div>
                                                       </div>
                                                     </div>
-                                                    <form name="list" id="bulkaction_form">
-                                                      <table id="listajax" class="table table-striped">
+                                                    <form name="listPerms" id="bulkaction_form_permission">
+                                                      <table id="listajaxPerms" class="table table-striped">
                                                         <thead>
                                                           <tr>
                                                             <th><input type="checkbox" name="checkall" id="checkall" onClick="check_uncheck_checkbox(this.checked);" /></th>
@@ -257,21 +260,15 @@
                                                 <!-- <h2><%= translation.admin.addNew%></h2> -->
                                                 <div class="card">
                                                   <div class="card-body">
-                                                    <form id="addNewForm" name="addNewForm">
+                                                    <form id="permissionAddForm" name="permissionAddNewForm" data-for="permissions">
                                                       <div id="apimsg"></div>
                                                     <div class="row mb-4">
-                                                      <div class="col-md-6">
+                                                      <div class="col-md-12">
                                                           <div class="form-group">
                                                           <label for="name" class="form-label">Name</label>
                                                           <input type="text" class="form-control" id="inp_name" data-label="Name" data-required="true" placeholder="Name" name="name" value="">
                                                         </div>
-                                                      </div>   
-                                                      <div class="col-md-6">
-                                                          <div class="form-group">
-                                                          <label for="slug" class="form-label">URL/Slug</label>
-                                                          <input type="text" class="form-control" id="inp_slug" data-label="Slug" data-required="true" placeholder="Slug" name="slug" value="">
-                                                        </div>   
-                                                      </div>                                
+                                                      </div>                               
                                                     </div>
                                                     <!-- Row2 -->
                                                     <div class="row mb-4">
@@ -286,7 +283,7 @@
                                                     <div class="row mb-4">
                                                       <div class="col-md-12">
                                                           <div class="form-group">
-                                                            <button type="submit" class="btn btn-primary"><%= translation.admin.addNew%></button>
+                                                            <button type="submit" class="btn btn-primary"><%= translation.admin.addNew%> <%= translation.admin.permission%></button>
                                                         </div>
                                                       </div>                        
                                                     </div>
@@ -297,26 +294,9 @@
                                             </div> 
                                       </div>
                                   </div>
-                                  <!-- Tab -->                                  
-                                  <div id="permissions" class="tab-pane fade">
-                                      <div class="panel-body">
-                                          
-                                          <div class="form-group">
-                                              <label for="permissions" class="form-label">TOC</label>
-                                              
-                                              <textarea class="ckeditor" id="toc" name="toc"></textarea>
-                                        </div>  
-                                         
-                                        <div class="form-group">
-                                          <button type="submit" class="btn btn-primary">Add Report</button>
-                                        </div>
-                                      </div>
-                                  </div>                                 
-                                 
                                   <!-- tab pane -->
                               </div>                              
                             </div>                            
-                        </form>
                         </div>
                       </div>
                     </div>
@@ -346,12 +326,10 @@
     <script src="/static/js/plugins/bootstrap-datepicker.js"></script>
     <!-- <script src="<?php echo base_url();?>/assets/js/plugins/datapicker/bootstrap-datepicker.js"></script> -->
 <%- include('partials/scripts') -%>
+<script src="/static/js/validateform.js"></script>
 <script>
-$(document).ready(function(){
-  getRolesPagingList();
-  getPermissionsPagingList();
-})
-var list= [];
+
+var rolesList= [];
 function getRolesPagingList(page=1,sort='createdAt',sortby='desc'){
   let rowhtml = '';
   if(typeof Number(page) == 'number'){
@@ -381,7 +359,7 @@ function getRolesPagingList(page=1,sort='createdAt',sortby='desc'){
                 return false;
               }
                 if (resp.data.list != undefined && resp.data.list.length > 0) {
-                  list = resp.data.list;
+                  rolesList = resp.data.list;
                     resp.data.list.forEach(function(row,i){
                       let actbtn = `<a href="javascript:void(0);" onClick=""><span class="badge bg-${row.isDraft == 1 ? 'danger' : 'info'}">${row.isDraft == 1 ? 'Draft' : 'Active'}</span></a>`;
                 
@@ -398,7 +376,7 @@ function getRolesPagingList(page=1,sort='createdAt',sortby='desc'){
                                   <td colspan="9" style="text-align:center">No data to show</td>                                 
                               </tr>`;
                 }         
-            $('#listajax tbody').html(rowhtml);
+            $('#listajaxRoles tbody').html(rowhtml);
             $('.ajpaging').html(resp.data.links);
         }
         else{
@@ -413,7 +391,7 @@ function getRolesPagingList(page=1,sort='createdAt',sortby='desc'){
         }
   })
 }
-var list= [];
+var permsList= [];
 function getPermissionsPagingList(page=1,sort='createdAt',sortby='desc'){
   let rowhtml = '';
   if(typeof Number(page) == 'number'){
@@ -443,7 +421,7 @@ function getPermissionsPagingList(page=1,sort='createdAt',sortby='desc'){
                 return false;
               }
                 if (resp.data.list != undefined && resp.data.list.length > 0) {
-                  list = resp.data.list;
+                  permsList = resp.data.list;
                     resp.data.list.forEach(function(row,i){
                       let actbtn = `<a href="javascript:void(0);" onClick=""><span class="badge bg-${row.isDraft == 1 ? 'danger' : 'info'}">${row.isDraft == 1 ? 'Draft' : 'Active'}</span></a>`;
                 
@@ -460,8 +438,7 @@ function getPermissionsPagingList(page=1,sort='createdAt',sortby='desc'){
                                   <td colspan="9" style="text-align:center">No data to show</td>                                 
                               </tr>`;
                 }         
-            $('#listajax tbody').html(rowhtml);
-            $('.ajpaging').html(resp.data.links);
+            $('#listajaxPerms tbody').html(rowhtml);
         }
         else{
           showErrorToaster(resp.message);          
@@ -475,6 +452,123 @@ function getPermissionsPagingList(page=1,sort='createdAt',sortby='desc'){
         }
   })
 }
+
+/**
+ * Create Role
+ * 
+*/
+$("#roleAddForm, #permissionAddForm").on('submit', function(e){
+  e.preventDefault();
+  const form = $(this);
+  const submitBtn = form.find('button[type=submit]');
+  const msgBox = form.find('#apimsg');
+  const apiEndpt = form.attr('data-for')
+
+  if(!apiEndpt){
+    return false;
+  }
+  $.ajax({
+    url: '/ausr/api/' + apiEndpt,
+    method: 'post',
+    data: form.serializeArray(),
+    beforeSend: function(){
+      msgBox.text('');
+    },
+    success: function(resp){
+      if (apiEndpt == 'roles') {
+        getRolesPagingList()
+      } else {
+        getPermissionsPagingList()
+      }
+    },
+    error: function(jq, error){
+      handleAjaxError(jq, null, form.attr('id'), msgBox);
+    }
+  })
+});
+$("#bulkactionsRoles, #bulkactionsPerms").on('submit',function(event){
+      event.preventDefault();
+      const $submitBtn = $(this).find('button[type=submit]');
+      const forResource = $(this).find('input[name=resource]');
+      const listFormId = `bulkaction_form_${forResource.val()}`;
+      const $listForm = $(`#${listFormId}`);
+      const btnText = $submitBtn.text();
+      var $checkedCheckboxes = $(`#${listFormId} input[name="chkrow[]"]:checked`);
+      var countChecked = $checkedCheckboxes.length;
+  console.log('Lits: ', $checkedCheckboxes, $listForm )
+      if(countChecked == 0){ 
+        showErrorToaster('Please select atleast one row.');
+        return false;
+      };
+      if (!confirm('Are you sure?')) return false;
+      $.ajax({
+      url: `/ausr/api/acl/bulkActions`,
+      headers: {'X-Requested-With': 'XMLHttpRequest', 'Accept-Language': lang },
+      data: $listForm.serialize() + "&" + $(this).serialize(),
+      method: 'PUT',
+      beforeSend: function(){        
+         $submitBtn.text('Applying').attr('disabled', true);
+      },
+      success : function(resp){
+        showSuccessToaster(resp.message);
+        if (forResource.val() == 'role') {
+          getRolesPagingList()
+        } else if(forResource.val() == 'permission') {
+          getPermissionsPagingList()
+        }
+      },
+      error: function(jqXHR,error1, errorThrown){
+        handleAjaxError(jqXHR,error1, errorThrown); 
+      },
+      complete: function(){
+        $submitBtn.text(btnText).attr('disabled', false);
+      }
+    })     
+});
+
+$(document).ready(function(){
+  getRolesPagingList();
+  getPermissionsPagingList();
+  setTimeout(() => {
+    let tableHtml =  `<thead><tr><th>#</th>`;
+    rolesList.forEach(function(role,i){
+      tableHtml += `<th>${role.name}</th>`
+    });
+    tableHtml += `</tr></thead><tbody>` ;
+    permsList.forEach(function(perm,i){
+      tableHtml += `<tr><td>${perm.name}</td>`;
+        rolesList.forEach(function(role1,i){
+          let isExists = role1.permissions.findIndex(el => el.name == perm.name);
+          tableHtml += `<td><input type="checkbox" name="aclInp_${role1.id}" value="${perm.id}" ${isExists >= 0 ? 'checked' : ''}  /></td>`
+        }); 
+        tableHtml += `</tr>`
+    });
+  //   console.log('roles: ', rolesList);
+  // console.log('perms: ', permsList);
+  tableHtml += `</tbody>` ;
+  $("#aclTable").html(tableHtml);
+  }, 500)
+})
+
+// Role Perm ACL FORM
+$("#aclRolePerm").on('submit', function(e){
+  e.preventDefault();
+  $.ajax({
+    url: '/ausr/api/acl/assign-permissions',
+    headers: {
+
+    },
+    method: 'post',
+    cache: false,
+    data: $(this).serializeArray(),
+    success: function(resp){
+      console.log('RESP: ', resp)
+    },
+    error: function(jqXHR, error, errorThrown){
+      handleAjaxError(jqXHR, errorThrown, $(this).attr('id'))
+    }
+  })
+})
 </script>
 </body>
 </html>

@@ -1,15 +1,19 @@
 /**
  * Handle API for Backend for Reports module
  */
-const { getAllRoles, getAllPermissions, createRole, createPermission } = require('../../../services/acl.service');
-const {storeCategoryFormValidation} = require('../../../validations/admin/category.validation')
+const { getAllRoles, getAllPermissions, createRole, createPermission, bulkDeleteByIds, assignPermissionsToRole } = require('../../../services/acl.service');
+const {storeRoleFormValidation, storePermissionFormValidation} = require('../../../validations/admin/acl.validation')
 const getRoles = async (req,res,next) => {
     try {
         const {list} = await getAllRoles();
+        newList = [ ...list ];
+        newList.forEach(r => {
+            r.permissions.map(e => e.name);
+        });
         return res.status(200).json({
             status: 1,
             data: {
-                list,
+                list: newList,
                 links: []
             }
         })
@@ -71,6 +75,45 @@ const storePermission = async (req, res, next) => {
        next(error);
     }
 }
+/**
+ * Apply bulk actions ACL
+ */
+const applyBulkActions = async (req,res,next) => {
+    try {
+        const {chkrow, action, resource} = req.body;
+        switch (action) {
+            case 'delete':
+                    await bulkDeleteByIds(chkrow, resource);
+                break;           
+            default:
+                break;
+        }
+        return res.status(200).json({ status: 1 })
+    } catch (error) {
+       next(error);
+    }
+}
+/**
+ * Apply bulk actions ACL
+ */
+const assignPermissionsToRoles = async (req,res,next) => {
+    try {
+       ;
+        console.log('body: ',  req.body);
+        for (const key in req.body) {
+            const keyArray = key.split('_');
+            if(keyArray.length == 2){
+                console.log('keyArray', keyArray[1], req.body[key] )
+                const permsArray = typeof req.body[key] == 'string' ? [req.body[key]] : req.body[key];
+                assignPermissionsToRole(keyArray[1], permsArray)
+            }
+        }
+        return res.status(200).json({ status: 1 })
+    } catch (error) {
+       next(error);
+    }
+}
+
 module.exports = {
-    getRoles, getPermissions, storeRole, storePermission
+    getRoles, getPermissions, storeRole, storePermission, applyBulkActions, assignPermissionsToRoles
 }

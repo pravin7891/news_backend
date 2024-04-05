@@ -672,7 +672,7 @@ h6, .h6, h5, .h5, h4, .h4, h3, .h3, h2, .h2, h1, .h1 {
 /* .navbar-vertical .dropdown-indicator {
     padding-right: 1rem !important;
 } */
-.sidebar-link-active{ font-weight: 700; color: var(--falcon-badge-soft-dark-color);}
+.sidebar-link-active{ font-weight: 700; color: var(--falcon-badge-soft-dark-color) !important;}
 .navbar .nav-link { outline: none;}
 .dropdown-indicator { position: relative;}
 .dropdown-indicator[aria-expanded=true]:after { -webkit-transform: translateY(-50%) rotate(225deg);

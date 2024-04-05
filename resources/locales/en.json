@@ -15,7 +15,6 @@
         "makeDraft": "Make Draft",
         "makeActive": "Make Active",
         "addNew":"Add New",
-        "addNew":"Add New",
         "edit": "Edit",
         "update": "Update",
         "viewMore":"View More",
@@ -31,6 +30,17 @@
         "toc": "TOC",
         "addReport": "Add Report",
         "editReport": "Edit Report",
-        "aclLabel": "Access Control"
+        "role": "Role",
+        "permission": "Permission",
+        "users": "Users",
+        "acl": "Access Control",
+        "name": "Name",
+        "email": "Email",
+        "description": "Description",
+        "createdAt": "Created At",
+        "password": "Password",
+        "roles": "Roles",
+        "pressreleases": "Press Releases",
+        "sitemaps": "Sitemaps"
     }
 }

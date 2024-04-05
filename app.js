@@ -1,5 +1,6 @@
 const express = require('express');
 const app = express();
+const bodyParser = require('body-parser');
 const siteRouter = require('./routes/site');
 const adminRouter = require('./routes/admin');
 const adminApiRouter = require('./routes/api.admin');
@@ -47,8 +48,8 @@ global.logger = createLogger({
 //app.use(express.static('public'));
 app.use('/static/', express.static( __dirname + '/public/static' ));
 app.use('/assets/', express.static( __dirname + '/public/assets' ));
-
-app.use(express.urlencoded({ extended: true }));
+app.use(bodyParser.json());
+app.use(bodyParser.urlencoded({ extended: true }));
 const seqSessionStore = new SequelizeStore({
   db: sequelize,
 });
