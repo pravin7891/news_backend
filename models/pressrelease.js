@@ -20,7 +20,13 @@ module.exports = (sequelize, DataTypes) => {
     title: DataTypes.STRING,
     slug: DataTypes.STRING,
     featuredImage: DataTypes.STRING,
-    content: DataTypes.STRING
+    content: DataTypes.STRING,
+    fullSlug: {
+      type: DataTypes.VIRTUAL,
+      get(){
+          return `/pressrelease/${this.slug}`
+      }
+    }
   }, {
     sequelize,
     modelName: 'Pressrelease',

@@ -29,7 +29,8 @@
     "nodemon": "^3.1.0",
     "sequelize": "^6.37.1",
     "validator": "^13.11.0",
-    "winston": "^3.12.0"
+    "winston": "^3.12.0",
+    "xmlbuilder": "^15.1.1"
   },
   "devDependencies": {
     "sequelize-cli": "^6.6.2"

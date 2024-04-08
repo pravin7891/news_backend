@@ -8,6 +8,7 @@
     <%- include('partials/header') -%>
     <script>
       //  var translation = JSON.parse('<%- JSON.stringify(translation.admin)%>');
+      const baseUrl = '<%= process.env.APP_BASE_URL%>';
   </script>
   <style>
     .page-header{ display: flex; align-items: center; justify-content: space-between;}
@@ -35,55 +36,18 @@
                 <div class="row g-3 mb-3">
                  <div class="page-header">
                   <h2><%= translation.admin.manage%> <%= translation.admin.sitemaps%></h2>     
-                  <!-- <div><a href="/admin/sitemaps/add" class="btn btn-primary btn-sm"><%= translation.admin.addNew%></a></div>          -->
+                  <div>
+                    <!-- <a href="/admin/sitemaps/add" class="btn btn-primary btn-sm"><%= translation.admin.addNew%></a> -->
+                    <button class="btn btn-primary btn-sm"  onclick="generateSitemap();">Generate</button></div>         
                  </div>
                  <div class="page-content">
                   <div class="row">
                     <div class="col-md-12">
                       <div class="card">                        
-                        <div class="card-body">
-                          <div class="row ">
-                            <form id="filtersfrm" class="row row-cols-lg-auto mt-3 align-items-center">
-                              <div class="col-12">                                
-                                <div class="input-group">
-                                  <input type="text" name="s" class="form-control" id="inlineFormInputGroupUsername" placeholder="Search">
-                                </div>
-                              </div>
-                            
-                              <div class="col-12">
-                                <select class="form-select" name="categoryId" id="categoryId">                                 
-                                </select>
-                              </div>                           
-                            
-                              <div class="col-12">
-                                <button type="submit" class="btn btn-primary btn-sm">Submit</button>
-                              </div>
-                            </form>
-                          </div>
-                          <div class="row mt-3">
-                            <div class="col-md-7">
-                              <div class="actions">
-                                <select class="form-control w-auto" name="sort" id="sort" onChange="listSortBy(this)">
-                                  <option value="title_asc">Title A-Z</option>
-                                  <option value="title_desc">Title Z-A</option>
-                                  <option value="createdAt_asc">Older First</option>
-                                  <option value="createdAt_desc">Newer First</option>
-                                  <option value="pubDate_desc" selected>Latest Published</option>
-                                  <option value="pubDate_asc">Older Published</option>
-                                </select>
-                                <select class="form-control w-auto" name="per_Page" id="per_Page" onChange="listPerPage(this)">
-                                  <option value="20">20</option>
-                                  <option value="50">50</option>
-                                  <option value="100">100</option>
-                                  <option value="500">500</option>
-                                </select>                              
-                               
-                                <span class="iconwrap material-symbols-outlined" onClick="reload()" aria-hidden="true" title="Reset Filters & Reload">
-                                  refresh
-                                  </span>                                
-                                  <span class="iconwrap material-symbols-outlined" onClick="exportData()" aria-hidden="true" title="Export & Download">
-                                    download
-                                    </span>
+                        <div class="card-body">                         
+                          <div class="row">
+                            <div class="col-md-7">                              
+                              <div class="actions" style="min-height: 40px;">                              
                                 <form id="bulkactions">
                                   <div class="input-group">                                    
                                     <select class="input-sm form-control w-auto" placeholder="" name="action" >
@@ -108,13 +72,11 @@
                             <thead>
                               <tr>
                                 <th><input type="checkbox" name="checkall" id="checkall" onClick="check_uncheck_checkbox(this.checked);" /></th>
-                                <th scope="col">ID #</th>
-                                <th scope="col">Title</th>
-                                <th scope="col">User</th>
-                                <th scope="col">Category</th>
-                                <th scope="col">Published On</th>
-                                <th scope="col">Active</th>
-                                <th scope="col">Actions</th>
+                                <th scope="col">Name</th>
+                                <th scope="col">Path</th>
+                                <th scope="col">Size</th>
+                                <th scope="col">Modified Date</th>
+                                <th scope="col">Created Date</th>
                               </tr>
                             </thead>
                               <tbody>
@@ -123,13 +85,11 @@
                               <tfoot>
                                 <tr>
                                   <th><input type="checkbox" name="checkall" id="checkall" onClick="check_uncheck_checkbox(this.checked);" /></th>
-                                  <th scope="col">ID #</th>
-                                  <th scope="col">Title</th>
-                                  <th scope="col">User</th>
-                                  <th scope="col">Category</th>
-                                  <th scope="col">Published On</th>
-                                  <th scope="col">Active</th>
-                                  <th scope="col">Actions</th>
+                                  <th scope="col">Name</th>
+                                  <th scope="col">Path</th>
+                                  <th scope="col">Size</th>
+                                  <th scope="col">Modified Date</th>
+                                  <th scope="col">Created Date</th>
                                 </tr>
                               </tfoot>
                           </table>
@@ -141,47 +101,13 @@
                   </div>                  
                  </div>
                   <footer class="footer">
-                    <div class="row g-0 justify-content-between fs--1 mt-4 mb-3">
-                      <div class="col-12 col-sm-auto text-center">
-                        <p class="mb-0 text-600"><br class="d-sm-none"> 2022 © <a href="http://pravinmehetre.com">Pravin Mehetre</a></p>
-                      </div>
-                      <div class="col-12 col-sm-auto text-center">
-                        <p class="mb-0 text-600">v1.0.0</p>
-                      </div>
-                    </div>
+                    <%- include('partials/footer')-%>
                   </footer>
               </div>         
             </div>
             </div>
           </div> 
       </main>
-<!-- Modal -->
-<div class="modal fade" id="viewMoreModal" tabindex="-1" aria-labelledby="viewMoreModalLabel" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h1 class="modal-title fs-5" id="viewMoreModalLabel">Modal title</h1>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-      </div>
-      <div class="modal-body">
-        <div class="row">
-          <div class="col-md-12 text-left">
-            <div><strong>Base Year:</strong> <span id="vm_by"></span></div>
-            <div><strong>Forecast Year:</strong> <span id="vm_fy"></span></div>
-            <div><strong>Authors:</strong> <span id="vm_authors"></span></div>
-            <div><strong>Market Size(Base Year):</strong> <span id="vm_msby"></span></div>
-            <div><strong>Market Size(Forecast Year):</strong> <span id="vm_msfy"></span></div>
-            <div><strong>Created At:</strong> <span id="vm_created"></span></div>
-            <div><strong>Updated At:</strong> <span id="vm_updated"></span></div>
-          </div>
-        </div>
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-      </div>
-    </div>
-  </div>
-</div>
     <!-- Bootstrapping js -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-OERcA2EqjJCMA+/3y+gxIOqMEjwtxJY7qPCqsdltbNJuaOe923+mo//f6V8Qbsw3" crossorigin="anonymous"></script>
     <script src="/static/js/theme.js"></script>
@@ -204,65 +130,26 @@
         }
         $('input[name="checkall"]').each(function() {this.checked = isChecked;});
     }
-  function loadCategories(){
-  $.ajax({
-        url: '/ausr/api/categories',
-        headers: {'X-Requested-With': 'XMLHttpRequest', 'Accept-Language': lang },
-        method: 'GET',
-        dataType : 'json',
-        cache: false,
-        async: true,        
-        success: function(resp){
-          let opts = `<option value="">Select Category</option>`;
-          if (resp?.data?.list && resp?.data?.list.length > 0) {
-            resp?.data?.list.forEach((item) => {
-              opts += `<option value="${item.id}">${item.name}</option>`
-            })
-          }
-          $("#categoryId").html(opts);
-        },
-        error: function(jqXHR, exception){
-                    
-        },
-  })
-}
-$(document).ready(function() { 
-  getPagingList();   
-  loadCategories();
-});
-function reload(){
-  clearFilter();
-  getPagingList(1);
- }
- function resetSorting(va = 'pubDate_desc'){
-  $sortSelect.val(va);
-  return;
-}
- function clearFilter(){
-    
-          event.preventDefault();
-          $("#filtersfrm")[0].reset();
-          // $('#filtersfrm select').select2("val", "");
-          $('#filtersfrm select').val(null).trigger('change');
-          resetSorting();
- }
-var ppage = document.getElementById('per_Page');
-    function listSortBy(sort){
-     var sval = sort.value;
-     var expl = sval.split('_');
-     $sortOn = expl[0];
-     $sortBy = expl[1];
-      getPagingList(1, $sortOn, $sortBy);
-    }
-    function listPerPage(ppage) {
-      getPagingList(1, 'pubDate', 'desc');
-    }
 </script>
 <script>
-$("#filtersfrm").on('submit',function(event){
-  event.preventDefault();
-  getPagingList(page=1);
+$(document).ready(function(e){
+  getPagingList();
+  $("#bulkactions").hide();
+})
+
+$(document).on('change', 'input[name="checkall"], input[name="chkrow[]"]', function() {
+  var $checkedCheckboxes = $('input[name="chkrow[]"]:checked');
+      // const $submitBtn = $(this).find('button[type=submit]');
+      // const btnText = $submitBtn.text();
+      var countChecked = $checkedCheckboxes.length;
+      console.log('countChecked: ', countChecked);
+      if(countChecked > 0){
+        $("#bulkactions").show();
+      } else {
+        $("#bulkactions").hide();
+      }
 });
+
 $("#bulkactions").on('submit',function(event){
       event.preventDefault();
       var $checkedCheckboxes = $('input[name="chkrow[]"]:checked');
@@ -276,7 +163,7 @@ $("#bulkactions").on('submit',function(event){
       };
       if (!confirm('Are you sure?')) return false;
       $.ajax({
-      url: `/ausr/api/reports/bulkActions`,
+      url: `/ausr/api/sitemaps/bulkActions`,
       headers: {'X-Requested-With': 'XMLHttpRequest', 'Accept-Language': lang },
       data: $lisForm.serialize() + "&" + $(this).serialize(),
       method: 'PUT',
@@ -296,36 +183,36 @@ $("#bulkactions").on('submit',function(event){
       },
       complete: function(){
         $submitBtn.text(btnText).attr('disabled', false);
+        getPagingList();
       }
       
     })     
       
 });
 var list= [];
-function getPagingList(page=1,sort='pubDate',sortby='desc'){
+function getPagingList(page=1,sort='id',sortby='desc'){
    let rowhtml = '';
-  if(typeof Number(page) == 'number'){
+if(typeof Number(page) == 'number'){
     var params = $("#filtersfrm").serializeArray();
      params.push({name:"page",value:page});
   
-    if(sort.length > 0 && ["title","createdAt","pubDate"].includes(sort)){
+    if(sort.length > 0 && ["title","createdAt","id"].includes(sort)){
       params.push({name:"sortOn",value:`${sort}`});
       params.push({name:"sortBy",value:sortby});
     }
-    if(ppage.value != 20){
-      params.push({name:"perPage", value: ppage.value});
-    }
+    // if(ppage.value != 20){
+      // params.push({name:"perPage", value: ppage.value});
+    // }
     var str = jQuery.param( params );
   }else{
 
   }
    
-    let apiUrl = typeof Number(page) == 'number' ? '/ausr/api/reports' + '?'+str : page;
+    let apiUrl = typeof Number(page) == 'number' ? '/ausr/api/sitemaps' : page;
     $.ajax({
         url: apiUrl,
         headers: {'X-Requested-With': 'XMLHttpRequest', 'Accept-Language': lang },
         method: 'GET',
-        //data: 'title=' + title,
         beforeSend: function(){
           $('.page-content').addClass('block');
           $('.loader').css('visibility','visible');
@@ -342,21 +229,13 @@ function getPagingList(page=1,sort='pubDate',sortby='desc'){
                       let actbtn = `<a href="javascript:void(0);" onClick="updateReport('${row.id}',${row.isDraft})"><span class="badge bg-${row.isDraft == 1 ? 'danger' : 'info'}">${row.isDraft == 1 ? 'Draft' : 'Active'}</span></a>`
                       let editBtn = `<a class="dropdown-item" href="/admin/reports/edit?id=${row.id}" target="_blank"><span class="material-symbols-outlined">edit_square</span> Edit</a>`;
                 
-                      rowhtml += `<tr class="gradeC" id="reprow${row.id}">
-                                    <td><input type="checkbox" name="chkrow[]" id="rowid_${row.id}" value="${row.id}" /></td>
-                                    <td>${row.id}</td>  
-                                    <td title="${row.title}">${row.titleWithLink}</td>
-                                    <td>${row.user.fullName}</td>   
-                                    <td>${row.category.name}</td>   
-                                    <td>${row.pubDateStr}</td>   
-                                    <td>${actbtn}</td> 
-                                    <td>
-                                      <a href="javascript:void(0)" data-bs-toggle="dropdown" aria-expanded="false"><span class="material-symbols-outlined">more_horiz</span></a>
-                                      <ul class="moreinfo dropdown-menu">
-                                        <li><a class="dropdown-item" href="#" onclick="onClickViewMore(${row.id})"><span class="material-symbols-outlined">visibility</span> View More</a></li>
-                                        <li>${editBtn}</li>
-                                      </ul>
-                                      </td>              
+                      rowhtml += `<tr class="gradeC" id="reprow${row.mtime}">
+                                    <td><input type="checkbox" name="chkrow[]" id="rowid_${row.mtime}" value="${row.path}" /></td>
+                                    <td>${row.name}</td>
+                                    <td class="d-flex" style="gap: 1rem;">${row.path} <a href="${baseUrl}${row.path}" target="_blank"><span class="material-symbols-outlined">link</span></a></td>   
+                                    <td>${row.size}</td>   
+                                    <td>${row.modifiedDate}</td>   
+                                    <td>${row.createdDate}</td>
                                 </tr>`;
                   }); 
                 }else{
@@ -380,20 +259,25 @@ function getPagingList(page=1,sort='pubDate',sortby='desc'){
         }
     })
 }
-const myModalAlternative = new bootstrap.Modal('#viewMoreModal', { backdrop: false});
-
-function onClickViewMore(repId){
-  const idata = list.find(i => i.id == repId)
-  if(!repId || !idata){ return false;}
-  $("#viewMoreModalLabel").text(idata.title);
-  $("#vm_by").text(idata.baseYear);
-  $("#vm_fy").text(idata.forecastYear);
-  $("#vm_msby").text(idata.marketSizeBaseYear);
-  $("#vm_msfy").text(idata.marketSizeForecastYear);
-  $("#vm_authors").text(idata.authors);
-  $("#vm_created").text(idata.createdAt);
-  $("#vm_updated").text(idata.updatedAt);
-  myModalAlternative.show();
+function generateSitemap(){
+    $.ajax({
+      url: '/ausr/api/sitemaps',
+      headers: {'X-Requested-With': 'XMLHttpRequest', 'Accept-Language': lang },
+      method: 'post',
+      beforeSend: function(){
+          
+      },
+      success: function(resp){
+        console.log('resp', resp);
+        if(resp.status = 1){}
+      },
+      error: function(jqXHR,error, errorThrown){
+            handleAjaxError(jqXHR,error, errorThrown);
+      },
+      complete: function(){
+        getPagingList();
+      }
+    })
 }
 </script>
 </body>

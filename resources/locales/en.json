@@ -41,6 +41,7 @@
         "password": "Password",
         "roles": "Roles",
         "pressreleases": "Press Releases",
+        "add": "Add",
         "sitemaps": "Sitemaps"
     }
 }

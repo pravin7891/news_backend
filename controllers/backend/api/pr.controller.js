@@ -4,12 +4,12 @@
 const ejs = require('ejs');
 const dayjs = require('dayjs');
 const prService = require('../../../services/pr.service');
-const {addPrFormValidation} = require('../../../validations/admin/report.validation');
+const {addPrFormValidation} = require('../../../validations/admin/cms.validation');
 
 const getAllPressreleases = async (req,res,next) => {
     try {
        const { s, page, perPage=15, sortBy, sortOn} = req.query;
-        const {list, totalCount } = await prService.getAllPressreleases(s, page, perPage, sortOn, sortBy );
+        const { list, totalCount } = await prService.getAllPressreleases(s, page, perPage, sortOn, sortBy );
         const totalPages = Math.ceil(totalCount / perPage);
         const pagin = await ejs.renderFile(__dirname + '../../../../views/admin/partials/api-pagination-link.ejs', {
             current: page, totalPages, totalCount, perPage
@@ -51,8 +51,9 @@ const addPressrelease = async (req,res,next) => {
         });
         return res.status(200).json({
             status: 200,
+            message: "Press release added successfully.",
             data: {
-                view_link: res.app.locals.baseUrl + 'report/'+slug,
+                view_link: res.app.locals.baseUrl + '/pressrelease/'+slug,
                 edit_link: res.app.locals.adminBaseUrl + 'pressreleases/edit?id=' + pr.id
             }
         })
@@ -60,6 +61,19 @@ const addPressrelease = async (req,res,next) => {
         next(error);
     }
 }
+
+const getPressrelease = async (req,res,next) => {
+    try {
+        const resource = await prService.getPressrelease(req.params.id);
+        return res.status(200).json({
+            status: 200,
+            data: { ...resource }
+        })
+    } catch (error) {
+        next(error);
+    }
+}
+
 const updatePressrelease = async (req,res,next) => {
     try {
         const { for:for1, ...formData } = req.body;
@@ -99,5 +113,5 @@ const applyBulkActions = async (req,res,next) => {
     }
 }
 module.exports = {
-    getAllPressreleases, addPressrelease, applyBulkActions, updatePressrelease
+    getAllPressreleases, addPressrelease, getPressrelease, applyBulkActions, updatePressrelease
 }

@@ -62,6 +62,26 @@ const getAll = async (s='', categoryId='', page=1, perPage=15, sortOn='pubDate',
     } finally {}
 }
 
+// Get reports for Sitemap
+const getReports = async (offset=0, limit=1000) => {
+  try {
+    const list = await Report.findAll({ 
+      order: [
+        ['id', 'DESC']
+      ],
+      offset,
+      limit
+    }); 
+    return list;
+  } finally {}
+}
+
+const getReportsCount = async (where={}) => {
+  const count = await Report.count({
+    where
+  });
+  return count;
+}
 const createReport = async (data) => {
   try {
     return await Report.create(data); 
@@ -121,6 +141,8 @@ module.exports = {
   getReportMeta,
   getReportBySlug,
   getAll, 
+  getReports,
+  getReportsCount,
   createReport, 
   createReportMeta, 
   bulkDeleteByIds, 

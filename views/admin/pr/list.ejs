@@ -8,6 +8,7 @@
     <%- include('../partials/header') -%>
     <script>
       //  var translation = JSON.parse('<%- JSON.stringify(translation.admin)%>');
+      var baseUrl = '<%= process.env.APP_BASE_URL%>';
   </script>
   <style>
     .page-header{ display: flex; align-items: center; justify-content: space-between;}
@@ -48,12 +49,7 @@
                                 <div class="input-group">
                                   <input type="text" name="s" class="form-control" id="inlineFormInputGroupUsername" placeholder="Search">
                                 </div>
-                              </div>
-                            
-                              <div class="col-12">
-                                <select class="form-select" name="categoryId" id="categoryId">                                 
-                                </select>
-                              </div>                           
+                              </div>                         
                             
                               <div class="col-12">
                                 <button type="submit" class="btn btn-primary btn-sm">Submit</button>
@@ -204,31 +200,8 @@
         }
         $('input[name="checkall"]').each(function() {this.checked = isChecked;});
     }
-  function loadCategories(){
-  $.ajax({
-        url: '/ausr/api/categories',
-        headers: {'X-Requested-With': 'XMLHttpRequest', 'Accept-Language': lang },
-        method: 'GET',
-        dataType : 'json',
-        cache: false,
-        async: true,        
-        success: function(resp){
-          let opts = `<option value="">Select Category</option>`;
-          if (resp?.data?.list && resp?.data?.list.length > 0) {
-            resp?.data?.list.forEach((item) => {
-              opts += `<option value="${item.id}">${item.name}</option>`
-            })
-          }
-          $("#categoryId").html(opts);
-        },
-        error: function(jqXHR, exception){
-                    
-        },
-  })
-}
 $(document).ready(function() { 
   getPagingList();   
-  loadCategories();
 });
 function reload(){
   clearFilter();
@@ -243,7 +216,7 @@ function reload(){
           event.preventDefault();
           $("#filtersfrm")[0].reset();
           // $('#filtersfrm select').select2("val", "");
-          $('#filtersfrm select').val(null).trigger('change');
+          // $('#filtersfrm select').val(null).trigger('change');
           resetSorting();
  }
 var ppage = document.getElementById('per_Page');
@@ -302,13 +275,13 @@ $("#bulkactions").on('submit',function(event){
       
 });
 var list= [];
-function getPagingList(page=1,sort='pubDate',sortby='desc'){
+function getPagingList(page=1,sort='createdAt',sortby='desc'){
    let rowhtml = '';
   if(typeof Number(page) == 'number'){
     var params = $("#filtersfrm").serializeArray();
      params.push({name:"page",value:page});
   
-    if(sort.length > 0 && ["title","createdAt","pubDate"].includes(sort)){
+    if(sort.length > 0 && ["title","createdAt"].includes(sort)){
       params.push({name:"sortOn",value:`${sort}`});
       params.push({name:"sortBy",value:sortby});
     }
@@ -320,7 +293,7 @@ function getPagingList(page=1,sort='pubDate',sortby='desc'){
 
   }
    
-    let apiUrl = typeof Number(page) == 'number' ? '/ausr/api/reports' + '?'+str : page;
+    let apiUrl = typeof Number(page) == 'number' ? '/ausr/api/pressreleases' + '?'+str : page;
     $.ajax({
         url: apiUrl,
         headers: {'X-Requested-With': 'XMLHttpRequest', 'Accept-Language': lang },
@@ -339,21 +312,20 @@ function getPagingList(page=1,sort='pubDate',sortby='desc'){
                 if (resp.data.list != undefined && resp.data.list.length > 0) {
                   list = resp.data.list;
                     resp.data.list.forEach(function(row,i){
-                      let actbtn = `<a href="javascript:void(0);" onClick="updateReport('${row.id}',${row.isDraft})"><span class="badge bg-${row.isDraft == 1 ? 'danger' : 'info'}">${row.isDraft == 1 ? 'Draft' : 'Active'}</span></a>`
-                      let editBtn = `<a class="dropdown-item" href="/admin/reports/edit?id=${row.id}" target="_blank"><span class="material-symbols-outlined">edit_square</span> Edit</a>`;
+                      let editBtn = `<a class="dropdown-item" href="/admin/pressreleases/edit?id=${row.id}" target="_blank"><span class="material-symbols-outlined">edit_square</span> Edit</a>`;
                 
                       rowhtml += `<tr class="gradeC" id="reprow${row.id}">
                                     <td><input type="checkbox" name="chkrow[]" id="rowid_${row.id}" value="${row.id}" /></td>
                                     <td>${row.id}</td>  
-                                    <td title="${row.title}">${row.titleWithLink}</td>
-                                    <td>${row.user.fullName}</td>   
-                                    <td>${row.category.name}</td>   
-                                    <td>${row.pubDateStr}</td>   
-                                    <td>${actbtn}</td> 
+                                    <td title="${row.title}"><a href="${baseUrl}${row.fullSlug}" target="_blank">${row.title}</a></td>
+                                    <td> fzdf</td>   
+                                    <td>trhs trh</td>   
+                                    <td>j tyjsrt</td>   
+                                    <td>tjrts</td> 
                                     <td>
                                       <a href="javascript:void(0)" data-bs-toggle="dropdown" aria-expanded="false"><span class="material-symbols-outlined">more_horiz</span></a>
                                       <ul class="moreinfo dropdown-menu">
-                                        <li><a class="dropdown-item" href="#" onclick="onClickViewMore(${row.id})"><span class="material-symbols-outlined">visibility</span> View More</a></li>
+                                        <li><a class="dropdown-item" href="${baseUrl}${row.fullSlug}" ><span class="material-symbols-outlined">visibility</span> View More</a></li>
                                         <li>${editBtn}</li>
                                       </ul>
                                       </td>              

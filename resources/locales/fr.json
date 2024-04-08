@@ -42,6 +42,7 @@
         "password": "Mot de passe",
         "roles": "Les rôles",
         "pressreleases": "Communiqués de presse",
+        "add": "Add",
         "sitemaps": "Plans du site"
     }
 }

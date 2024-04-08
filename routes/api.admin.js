@@ -7,6 +7,8 @@ const adminApiRouter = express.Router();
 const { getAllReports, addReport, updateReport, applyBulkActions} = require('../controllers/backend/api/reports.controller');
 const { getAllCategories, applyBulkActionsCategories, storeCategory} = require('../controllers/backend/api/categories.controller');
 const { getUsers, createUser, applyBulkActionsUsers } = require('../controllers/backend/api/users.controller');
+const prApiController = require('../controllers/backend/api/pr.controller');
+const sitemapApiController = require('../controllers/backend/api/sitemap.controller');
 const { getRoles, storeRole, storePermission, getPermissions, assignPermissionsToRoles, applyBulkActions:applyBulkActionsAcl} = require('../controllers/backend/api/acl.controller');
 
 //Category API Routes
@@ -22,6 +24,17 @@ adminApiRouter.route('/permissions').get(getPermissions).post(storePermission);
 adminApiRouter.route('/users').get(getUsers).post(createUser);
 adminApiRouter.put('/users/bulkActions', applyBulkActionsUsers);
 
+//Pressreleases
+adminApiRouter.route('/pressreleases')
+                .get(prApiController.getAllPressreleases)
+                .post(prApiController.addPressrelease);
+adminApiRouter.route('/pressreleases/:id').get(prApiController.getPressrelease)
+                .put(prApiController.updatePressrelease);
+
+// Sitemaps
+adminApiRouter.get('/sitemaps', sitemapApiController.getAllSitemaps);
+adminApiRouter.post('/sitemaps', sitemapApiController.generateSitemap);
+adminApiRouter.put('/sitemaps/bulkActions', sitemapApiController.applyBulkActions);
 
 //Report API Routes
 adminApiRouter.get('/reports', getAllReports);

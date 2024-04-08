@@ -48,6 +48,7 @@ global.logger = createLogger({
 //app.use(express.static('public'));
 app.use('/static/', express.static( __dirname + '/public/static' ));
 app.use('/assets/', express.static( __dirname + '/public/assets' ));
+app.use('/sitemaps/', express.static( __dirname + '/public/sitemaps' ));
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
 const seqSessionStore = new SequelizeStore({
