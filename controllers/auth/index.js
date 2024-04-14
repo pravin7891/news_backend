@@ -24,8 +24,18 @@ exports.loginHandler = async(req,res, next) => {
                 res.app.locals.errorMessage = 'Incorrect username or password';
                 return res.redirect('/auth/slk/secure/login');
             }
-            delete user.password;
-            req.session.user = user
+            const { password, ...rest } = user.dataValues;
+            //delete user.password;
+            const userPermissions1 = await userService.getUserACLPermissions(req.body.email);
+            let perms = []
+            userPermissions1.roles.forEach((role) => {
+                perms = [ ...perms, ...role.permissions];
+            })
+            const userPermissions = perms.map(p => p.name);
+            console.log('userPermissions1: ', userPermissions);
+
+            req.session.user = { ...rest, userPermissions }
+            // req.session.userPermissions = perms;
             return res.redirect('/admin/dashboard');
         } else {
             res.app.locals.errorMessage = 'Incorrect username or password';

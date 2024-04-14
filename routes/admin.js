@@ -7,6 +7,7 @@ const { aclViewHandler } = require('../controllers/backend/acl.controller');
 const { usersViewHandler } = require('../controllers/backend/users.controller');
 const prController = require('../controllers/backend/pr.controller');
 const sitemapController = require('../controllers/backend/sitemap.controller');
+const commonController = require('../controllers/backend/common.controller');
 
 adminRouter.get('/dashboard', userHomeViewHandler);
 
@@ -28,6 +29,7 @@ adminRouter.get('/pressreleases/add', prController.addViewHandler);
 adminRouter.get('/pressreleases/edit', prController.editViewHandler);
 
 adminRouter.get('/sitemaps', sitemapController.listViewHandler);
+adminRouter.get('/uploads', commonController.viewAssetsHandler);
 
 // Others
 adminRouter.get('/logout', logoutHandler);  

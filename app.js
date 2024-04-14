@@ -74,7 +74,9 @@ app.use ((req, res, next) => {
   }
   res.app.locals.baseUrl = baseUrl = `${req.protocol}://${req.get('host')}`;
   res.app.locals.adminBaseUrl = `${baseUrl}/admin/`;
-  console.log('q',res.app.locals.query );
+  // res.app.locals.userPermissions = req.session.userPermissions ?? []
+  req.app.locals.userPermissions = req.session?.user?.userPermissions ?? []
+  //console.log('q',res.app.locals.query, req.session?.user?.userPermissions );
   next();
 });
 // add localization here

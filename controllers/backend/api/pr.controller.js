@@ -45,10 +45,16 @@ const addPressrelease = async (req,res,next) => {
                 errors
             });
         }
-        
+        console.log(req.file);
         const pr = await prService.storePressrelease({
             title, slug, reportId, content
         });
+        pr.createUploadedFile({
+            name: req.file.originalname,
+            path: req.file.path,
+            filesize: req.file.size,
+            filetype: req.file.mimetype
+        })
         return res.status(200).json({
             status: 200,
             message: "Press release added successfully.",

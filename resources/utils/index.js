@@ -1,4 +1,4 @@
-const {staticRoutes} = require('../../routes/customRoutes');
+const { Routes } = require('../../routes/customRoutes');
 
 const stripTags = (input, allowed=[]) => {
     return input.replace( new RegExp( `\\s*<(?!\/?\\b(${allowed.join('|')})\\b)[^>]+>\\s*`, 'gmi' ), '');
@@ -52,7 +52,15 @@ function formatBytes(bytes, decimals = 2) {
 
     return `${parseFloat((bytes / Math.pow(k, i)).toFixed(dm))} ${sizes[i]}`
 }
-
+function reverse(name, obj) { 
+    let routeObj = Routes.find(r => r.name == name);
+    if(!routeObj){ return ''}
+    return routeObj.route.replace(/(\/:\w+\??)/g, function (m, c) { 
+        c=c.replace(/[/:?]/g, ''); 
+        console.log(c, obj[c]);
+        return obj[c] ? '/' + obj[c] : ""; 
+    }); 
+}
 module.exports = {
-    stripTags, getDateString, ucfirst, singularize, formatBytes
+    stripTags, getDateString, reverse, ucfirst, singularize, formatBytes
 }

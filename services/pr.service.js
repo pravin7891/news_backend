@@ -1,4 +1,4 @@
-const { Pressrelease } = require('../models');
+const { Pressrelease, UploadedFile } = require('../models');
 const { Op } = require("sequelize");
 const isEmpty = require('../validations/isEmpty');
 
@@ -17,10 +17,9 @@ const getAllPressreleases = async (s='', page=1, perPage=15, sortOn='pubDate', s
     }
     const offset = (page - 1) * perPage;
     const options = {
-      // include: [
-      //   { model: User, as: "user", attributes: ['firstName', 'lastName', 'fullName']},
-      //   {model: Category, as: "category", attributes: ['name', 'slug']}
-      // ],
+      include: [
+        { model: UploadedFile, as: "files"},
+      ],
       order: [
         [sortOn, sortBy.toUpperCase()]
       ],

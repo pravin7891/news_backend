@@ -4,6 +4,8 @@
     if (navbarStyle && navbarStyle !== 'transparent') {
       document.querySelector('.navbar-vertical').classList.add(`navbar-${navbarStyle}`);
     }
+    // var userPermissions = '<%= userPermissions%>';
+    // console.log('userPermissions', userPermissions);
   </script>  
   <style>
     .material-symbols-outlined {
@@ -45,7 +47,7 @@
           </span>
           <span class="nav-link-text ps-1"><%= translation.admin.users%></span></div>
     </a>
-    <a class="nav-link <% if(originalUrl.endsWith('/categories')){%>sidebar-link-active<%}%>" href="/admin/categories"  aria-controls="acl">
+    <a class="nav-link <% if(!userPermissions.includes('manage_categories')){%>disabled<%}%> <% if(originalUrl.endsWith('/categories')){%>sidebar-link-active<%}%>" href="/admin/categories"  aria-controls="acl">
       <div class="d-flex align-items-center">
         <span class="material-symbols-outlined">
           category
@@ -53,22 +55,34 @@
           <span class="nav-link-text ps-1"><%= translation.admin.categories%></span></div>
     </a>
     <!-- Main nav link 1-->     
-    <a class="nav-link dropdown-indicator" href="#reports" role="button" data-bs-toggle="collapse" aria-expanded="<% if(originalUrl.indexOf('/reports') >= 0){%>true<%}else{%>false<%}%>" aria-controls="reports">
+    <!-- <a class="nav-link dropdown-indicator" href="#reports" role="button" data-bs-toggle="collapse" aria-expanded="<% if(originalUrl.indexOf('/reports') >= 0){%>true<%}else{%>false<%}%>" aria-controls="reports">
         <div class="d-flex align-items-center"><span class="nav-link-icon">
           <span class="material-symbols-outlined">article</span>
         </span><span class="nav-link-text ps-1"><%= translation.admin.reports%></span></div>
-      </a>
+      </a> -->
       <!-- slide down sublinks -->
-      <ul class="nav collapse <% if(originalUrl.indexOf('/reports') >= 0){%>show<%}%>" id="reports">
+      <!-- <ul class="nav collapse <% if(originalUrl.indexOf('/reports') >= 0){%>show<%}%>" id="reports">
         <li class="nav-item"><a class="nav-link" href="/admin/reports" data-bs-toggle="" aria-expanded="false">
             <div class="d-flex align-items-center"><span class="nav-link-text ps-1 <% if(originalUrl.endsWith('/reports')){%>sidebar-link-active<%}%>"><%= translation.admin.manage%> <%= translation.admin.reports%></span></div>
-          </a><!-- more inner pages-->
+          </a>
         </li>
         <li class="nav-item"><a class="nav-link" href="/admin/reports/add" data-bs-toggle="" aria-expanded="false">
             <div class="d-flex align-items-center"><span class="nav-link-text ps-1 <% if(originalUrl.endsWith('/reports/add')){%>sidebar-link-active<%}%>"><%= translation.admin.addNew%></span></div>
-          </a><!-- more inner pages-->
+          </a>
         </li>
-      </ul>   
+      </ul>    -->
+      <!-- Main nav link 2--> 
+      <a class="nav-link  <% if(originalUrl.endsWith('/reports')){%>sidebar-link-active<%}%>" href="/admin/reports"  aria-controls="reports">
+        <div class="d-flex align-items-center">
+          <span class="material-symbols-outlined">article</span>
+            <span class="nav-link-text ps-1"><%= translation.admin.reports%></span></div>
+      </a> 
+      <!-- Main nav link 2--> 
+      <a class="nav-link <% if(originalUrl.endsWith('/uploads')){%>sidebar-link-active<%}%>" href="/admin/uploads"  aria-controls="uploads">
+        <div class="d-flex align-items-center">
+          <span class="material-symbols-outlined">article</span>
+            <span class="nav-link-text ps-1"><%= translation.admin.uploads%></span></div>
+      </a> 
       <!-- Main nav link 2--> 
       <a class="nav-link <% if(originalUrl.endsWith('/pressreleases')){%>sidebar-link-active<%}%>" href="/admin/pressreleases"  aria-controls="pressreleases">
         <div class="d-flex align-items-center">

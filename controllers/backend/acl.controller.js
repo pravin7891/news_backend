@@ -2,7 +2,8 @@ const reportService = require('../../services/reports.service');
 
 exports.aclViewHandler = async(req, res, next) => {
     try {
-        res.render('admin/acl', { title: `Manage ACL`})
+        const { manage, acl, ...rest} = req.i18n_texts.admin;
+        res.render('admin/acl', { title: `${manage} ${acl}`})
     } catch (error) {
         next(error); 
     }

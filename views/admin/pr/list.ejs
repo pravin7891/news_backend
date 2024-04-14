@@ -201,7 +201,20 @@
         $('input[name="checkall"]').each(function() {this.checked = isChecked;});
     }
 $(document).ready(function() { 
-  getPagingList();   
+  getPagingList();
+  $("#bulkactions").hide();   
+});
+$(document).on('change', 'input[name="checkall"], input[name="chkrow[]"]', function() {
+  var $checkedCheckboxes = $('input[name="chkrow[]"]:checked');
+      // const $submitBtn = $(this).find('button[type=submit]');
+      // const btnText = $submitBtn.text();
+      var countChecked = $checkedCheckboxes.length;
+      console.log('countChecked: ', countChecked);
+      if(countChecked > 0){
+        $("#bulkactions").show();
+      } else {
+        $("#bulkactions").hide();
+      }
 });
 function reload(){
   clearFilter();

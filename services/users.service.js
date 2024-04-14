@@ -1,4 +1,4 @@
-const {User} = require('../models');
+const { User, Role, Permission } = require('../models');
 const { Op } = require("sequelize");
 
 const getAllUsers = async () => {
@@ -22,6 +22,23 @@ const getUserByEmail = async (email) => {
     return user;
   } finally {}
 }
+const getUserACLPermissions = async (email) => {
+  try {
+    const user = await User.findOne({ 
+      include: [
+        { 
+          model: Role, 
+          as: "roles", 
+          include: {
+            model: Permission,
+            as: 'permissions'
+          } 
+        },
+      ],      
+      where: { email } }); 
+    return user;
+  } finally {}
+}
 const storeUser = async (createObj) => {
   try {
     return await User.create(createObj); 
@@ -40,5 +57,5 @@ const bulkDeleteByIds = async (ids=[]) => {
   } finally {}
 }
 module.exports = {
-  getAllUsers, storeUser, getUserByPk, getUserByEmail, bulkDeleteByIds
+  getAllUsers, storeUser, getUserByPk, getUserByEmail, bulkDeleteByIds, getUserACLPermissions
 }

@@ -2,7 +2,6 @@
 const {
   Model
 } = require('sequelize');
-const {User, Category, Reportmeta} = require('./index');
 const dayjs = require('dayjs');
 
 module.exports = (sequelize, DataTypes) => {

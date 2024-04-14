@@ -153,6 +153,7 @@
     <!-- <script src="<?php echo base_url();?>/assets/js/plugins/datapicker/bootstrap-datepicker.js"></script> -->
 <%- include('../partials/scripts') -%>
 <script type="text/javascript">
+  var lang = '<%= locals.lang %>';
     $('#data_1 .input-group.date').datepicker({
       format: 'yyyy-mm-dd',
         todayBtn: "linked",
@@ -232,11 +233,12 @@ $(document).ready(function(){
     const msgDiv = $("#apimsg");
     $.ajax({
         url: '/ausr/api/pressreleases',
+        headers: {'X-Requested-With': 'XMLHttpRequest', 'Accept-Language': lang },
         method: 'POST',
-        data: $("#addform").serializeArray(),
-        dataType : 'json',
+        data: new FormData(this), //("#addform").serializeArray(),
+        processData: false,
+        contentType: false,
         cache: false,
-        async: true,
         beforeSend: function(){
           submitBtn.html('Adding...').attr('disabled','disabled');
           msgDiv.html('');

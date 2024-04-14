@@ -1,7 +1,8 @@
 /**
  * This file has definations of API Routes in Admin panel
  */
-
+const multer  = require('multer')
+const upload = multer({ dest: 'public/assets/' })
 const express = require('express');
 const adminApiRouter = express.Router();
 const { getAllReports, addReport, updateReport, applyBulkActions} = require('../controllers/backend/api/reports.controller');
@@ -9,7 +10,9 @@ const { getAllCategories, applyBulkActionsCategories, storeCategory} = require('
 const { getUsers, createUser, applyBulkActionsUsers } = require('../controllers/backend/api/users.controller');
 const prApiController = require('../controllers/backend/api/pr.controller');
 const sitemapApiController = require('../controllers/backend/api/sitemap.controller');
+const uploadsApiController = require('../controllers/backend/api/uploads.controller');
 const { getRoles, storeRole, storePermission, getPermissions, assignPermissionsToRoles, applyBulkActions:applyBulkActionsAcl} = require('../controllers/backend/api/acl.controller');
+
 
 //Category API Routes
 adminApiRouter.get('/categories', getAllCategories);
@@ -27,7 +30,7 @@ adminApiRouter.put('/users/bulkActions', applyBulkActionsUsers);
 //Pressreleases
 adminApiRouter.route('/pressreleases')
                 .get(prApiController.getAllPressreleases)
-                .post(prApiController.addPressrelease);
+                .post(upload.single('featuredImage'), prApiController.addPressrelease);
 adminApiRouter.route('/pressreleases/:id').get(prApiController.getPressrelease)
                 .put(prApiController.updatePressrelease);
 
@@ -41,5 +44,9 @@ adminApiRouter.get('/reports', getAllReports);
 adminApiRouter.put('/reports/bulkActions', applyBulkActions);
 adminApiRouter.post('/reports/add', addReport);
 adminApiRouter.post('/reports/edit/:id', updateReport);
+
+//Uploads
+
+adminApiRouter.post('/uploads', upload.array('assets', 10), uploadsApiController.uploadAssets);
 
 module.exports = adminApiRouter;

@@ -14,6 +14,15 @@ module.exports = (sequelize, DataTypes) => {
       this.belongsTo(models.Report, {
         foreignKey: 'reportId'
       })
+
+      this.hasMany(models.UploadedFile, {
+        foreignKey: 'uploadableId',
+        constraints: false,
+        as: "files",
+        scope: {
+          uploadableType: 'pressrelease'
+        }
+      });
     }
   }
   Pressrelease.init({
