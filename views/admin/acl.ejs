@@ -9,21 +9,8 @@
     <script src="https://cdn.ckeditor.com/4.15.0/full/ckeditor.js"></script>
     <script>
       //  var translation = JSON.parse('<%- JSON.stringify(translation.admin)%>');
-  </script>
-    <style>
-      #toast-container > .toast-success {
-          background-image: none !important;
-      }
-      #onlinestatusIcon{ height: 10px;  width: 10px; border-radius: 50%; margin: auto 5px;}
-      #onlinestatusIcon.red{background-color: red;}
-      #onlinestatusIcon.green{background-color: #1ae51a;}
-      .faqBlock{border: 1px solid gray;
-    padding: 10px; margin-top: 1.2rem;
-    position: relative;}
-      .removefaq{position: absolute; right: -10px; background: red; outline: 0; border: 0; border-radius: 10px;
-    padding: 5px; top: -10px;}
-      </style>
-      <link rel="stylesheet" href="/static/css/plugins/datepicker3.css"></link>    
+  </script>   
+<link rel="stylesheet" href="/static/css/plugins/datepicker3.css"></link>    
 </head>
 <body>
     <main class="main wrapper" id="top">
@@ -89,7 +76,7 @@
                                       </div>
                                     </div>
                                     <div class="row">
-                                        <div class="col-md-6">
+                                        <div class="col-md-8">
                                           <div class="card">
                                             <div class="card-body">                          
                                               <div class="row">
@@ -149,7 +136,7 @@
                                             </div>
                                           </div>
                                         </div>
-                                        <div class="col-md-6">
+                                        <div class="col-md-4">
                                           <!-- <h2><%= translation.admin.addNew%></h2> -->
                                           <div class="card">
                                             <div class="card-body">
@@ -196,7 +183,7 @@
                                             </div>
                                           </div>
                                           <div class="row">
-                                              <div class="col-md-6">
+                                              <div class="col-md-12">
                                                 <div class="card">
                                                   <div class="card-body">                          
                                                     <div class="row">
@@ -256,41 +243,7 @@
                                                   </div>
                                                 </div>
                                               </div>
-                                              <div class="col-md-6">
-                                                <!-- <h2><%= translation.admin.addNew%></h2> -->
-                                                <div class="card">
-                                                  <div class="card-body">
-                                                    <form id="permissionAddForm" name="permissionAddNewForm" data-for="permissions">
-                                                      <div id="apimsg"></div>
-                                                    <div class="row mb-4">
-                                                      <div class="col-md-12">
-                                                          <div class="form-group">
-                                                          <label for="name" class="form-label">Name</label>
-                                                          <input type="text" class="form-control" id="inp_name" data-label="Name" data-required="true" placeholder="Name" name="name" value="">
-                                                        </div>
-                                                      </div>                               
-                                                    </div>
-                                                    <!-- Row2 -->
-                                                    <div class="row mb-4">
-                                                      <div class="col-md-12">
-                                                          <div class="form-group">
-                                                          <label for="description" class="form-label">Description</label>
-                                                          <textarea class="form-control" id="inp_description" data-label="Description" data-required="true" placeholder="Description" name="description" value=""></textarea>
-                                                        </div>
-                                                      </div>   
-                                                                                     
-                                                    </div>
-                                                    <div class="row mb-4">
-                                                      <div class="col-md-12">
-                                                          <div class="form-group">
-                                                            <button type="submit" class="btn btn-primary"><%= translation.admin.addNew%> <%= translation.admin.permission%></button>
-                                                        </div>
-                                                      </div>                        
-                                                    </div>
-                                                  </form>
-                                                  </div>
-                                                </div>
-                                              </div>
+                                             
                                             </div> 
                                       </div>
                                   </div>
@@ -304,14 +257,7 @@
                   
                  </div>
                   <footer class="footer">
-                    <div class="row g-0 justify-content-between fs--1 mt-4 mb-3">
-                      <div class="col-12 col-sm-auto text-center">
-                        <p class="mb-0 text-600"><br class="d-sm-none"> 2022 © <a href="http://pravinmehetre.com">Pravin Mehetre</a></p>
-                      </div>
-                      <div class="col-12 col-sm-auto text-center">
-                        <p class="mb-0 text-600">v1.0.0</p>
-                      </div>
-                    </div>
+                    <%- include('partials/footer') -%>
                   </footer>
               </div>         
             </div>
@@ -562,7 +508,7 @@ $("#aclRolePerm").on('submit', function(e){
     cache: false,
     data: $(this).serializeArray(),
     success: function(resp){
-      console.log('RESP: ', resp)
+      showSuccessToaster();
     },
     error: function(jqXHR, error, errorThrown){
       handleAjaxError(jqXHR, errorThrown, $(this).attr('id'))

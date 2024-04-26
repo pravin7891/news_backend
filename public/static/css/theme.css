@@ -641,13 +641,12 @@ h6, .h6, h5, .h5, h4, .h4, h3, .h3, h2, .h2, h1, .h1 {
 .navbar-glass-shadow { -webkit-box-shadow: 0 0.5rem 0.5rem -0.5rem rgb(0 0 0 / 20%) !important; box-shadow: 0 0.5rem 0.5rem -0.5rem rgb(0 0 0 / 20%) !important;}
 @media (min-width: 1200px)
 {.navbar-vertical.navbar-expand-xl+.content {    margin-left: 15.625rem;}}
-@media (min-width: 576px)
-{.content {padding-bottom: 3.9875rem;}}
-.content { min-height: 100vh; position: relative; padding-bottom: 6.375rem;}
+/* @media (min-width: 576px){.content {padding-bottom: 3.9875rem;}} */
+.content { min-height: 100vh; position: relative; }
+/* padding-bottom: 6.375rem; */
 
 @media (min-width: 1200px)
-{.navbar-vertical.navbar-expand-xl+.content .navbar-top { position: -webkit-sticky;position: sticky; top: 0;
-}}
+{.navbar-vertical.navbar-expand-xl+.content .navbar-top { position: -webkit-sticky;position: sticky; top: 0;}}
 .navbar-top { position: -webkit-sticky; position: sticky; top: 0;font-size: .8333333333rem;font-weight: 600;
     z-index: 1020; background-image: none; min-height: 4.3125rem;}
 .navbar-glass-shadow {-webkit-box-shadow: 0 0.5rem 0.5rem -0.5rem rgb(0 0 0 / 20%) !important;
@@ -728,6 +727,17 @@ ul.pagination{ margin-bottom: 0 !important;}
 thead th, tfoot th{font-weight: 500;
     font-size: 0.8rem;}
 tbody tr {font-size: 0.9rem;}
+#toast-container > .toast-success {
+    background-image: none !important;
+}
+#onlinestatusIcon{ height: 10px;  width: 10px; border-radius: 50%; margin: auto 5px; display: inline-block;}
+#onlinestatusIcon.red{background-color: red;}
+#onlinestatusIcon.green{background-color: #1ae51a;}
+.footer{
+    position: fixed;
+    bottom: 0;
+    background: var(--falcon-navbar-vertical-bg-color);
+}
 /* tbody tr:nth-child(even) {background-color: #f2f2f2;} */
 .navbar-toggle-icon {
     position: relative;
