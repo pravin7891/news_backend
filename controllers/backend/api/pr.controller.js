@@ -2,8 +2,9 @@
  * Handle API for Backend for Pressreleases module
  */
 const ejs = require('ejs');
-const dayjs = require('dayjs');
-const prService = require('../../../services/pr.service');
+const {unlink} = require('node:fs')
+const prService = require('../../../models/pr.repository');
+const uploadedFilesService = require('../../../models/uploadedfile.repository');
 const {addPrFormValidation} = require('../../../validations/admin/cms.validation');
 
 const getAllPressreleases = async (req,res,next) => {
@@ -45,16 +46,18 @@ const addPressrelease = async (req,res,next) => {
                 errors
             });
         }
-        console.log(req.file);
         const pr = await prService.storePressrelease({
             title, slug, reportId, content
         });
-        pr.createUploadedFile({
-            name: req.file.originalname,
-            path: req.file.path,
-            filesize: req.file.size,
-            filetype: req.file.mimetype
-        })
+        if (req.file) {
+            pr.createUploadedFile({
+                name: req.file.originalname,
+                path: req.file.path.replace('public\\', ''), // remove public from path string
+                filesize: req.file.size,
+                filetype: req.file.mimetype
+            })  
+        }
+        
         return res.status(200).json({
             status: 200,
             message: "Press release added successfully.",
@@ -84,10 +87,38 @@ const updatePressrelease = async (req,res,next) => {
     try {
         const { for:for1, ...formData } = req.body;
         console.log(req.params.id, formData);
-        await prService.updatePressrelease(req.params.id, formData);
+        //clear uploaded Files
+        const pr = await prService.getPressrelease(req.params.id, true);
+        
+        await prService.updatePressrelease(pr.id, formData, true);
+        if (req.file) {
+            if(pr.files){
+                pr.files.forEach(file => {
+                    unlink('public/'+file.path, (err) => {
+                        if (err) throw err;
+                        console.log('path/file.txt was deleted');
+                      });
+                });
+            }
+            await uploadedFilesService.storeUploadedFile({
+                uploadableId: pr.id,
+                uploadableType: 'pressrelease',
+                name: req.file.originalname,
+                path: req.file.path.replace("public\\", ''), // remove public from path string
+                filesize: req.file.size,
+                filetype: req.file.mimetype
+            })
+        }
+        const pr1 = await prService.getPressrelease(pr.id, true);
+        const pressrelease = { ...pr1.dataValues } 
+
+        pressrelease.featured_image = pressrelease.files.length > 0 ? pressrelease.files[0].path : "";
+        pressrelease.link = `/pressrelease/${pressrelease.slug}`;
+        pressrelease.edit_link = `/admin/pressreleases/edit/${pressrelease.id}`;
+
         return res.status(200).json({
             status: 200,
-            data: {}
+            data: pressrelease
         })
     } catch (error) {
         next(error);

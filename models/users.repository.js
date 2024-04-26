@@ -1,4 +1,5 @@
-const { User, Role, Permission } = require('../models');
+const { isEmail, isNumeric } = require('validator');
+const { User, Role, Permission } = require('.');
 const { Op } = require("sequelize");
 
 const getAllUsers = async () => {
@@ -17,13 +18,36 @@ const getUserByPk = async (id) => {
 const getUserByEmail = async (email) => {
   try {
     const user = await User.findOne({ 
-      attributes: ['email', 'password', 'isActive', 'isEmailVerified'],
+      attributes: ['id','email', 'password', 'isActive', 'isEmailVerified'],
+      where: { email } }); 
+    return user;
+  } finally {}
+}
+const getUserProfile = async (email) => {
+  try {
+    const user = await User.findOne({ 
+      attributes: [ 'firstName', 'lastName', 'email'],
+      include: [
+        { 
+          model: Role, 
+          as: "roles", 
+          attributes: ['id', 'name']        
+        },
+      ], 
       where: { email } }); 
     return user;
   } finally {}
 }
 const getUserACLPermissions = async (email) => {
   try {
+    const where = {};
+    //console.log('email: ', email, isNumeric(email));
+    if (typeof email == 'string') {
+      where.email = email
+    } else {
+      where.id = email
+    }
+    console.log('WHERE', where);
     const user = await User.findOne({ 
       include: [
         { 
@@ -35,7 +59,8 @@ const getUserACLPermissions = async (email) => {
           } 
         },
       ],      
-      where: { email } }); 
+      where
+    }); 
     return user;
   } finally {}
 }
@@ -57,5 +82,5 @@ const bulkDeleteByIds = async (ids=[]) => {
   } finally {}
 }
 module.exports = {
-  getAllUsers, storeUser, getUserByPk, getUserByEmail, bulkDeleteByIds, getUserACLPermissions
+  getAllUsers, storeUser, getUserByPk, getUserByEmail, bulkDeleteByIds, getUserACLPermissions, getUserProfile
 }

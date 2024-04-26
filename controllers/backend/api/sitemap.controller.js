@@ -10,7 +10,7 @@ dayjs.extend(timezone)
 const fs = require('fs');
 const utils = require('../../../resources/utils');
 const builder = require('xmlbuilder');
-const userService = require('../../../services/reports.service')
+const userService = require('../../../models/reports.repository')
 
 const getAllSitemaps = async (req,res,next) => {
     try {

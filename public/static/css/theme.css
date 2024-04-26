@@ -789,7 +789,7 @@ tbody tr {font-size: 0.9rem;}
 /* Tables */
 .dark .table-striped>tbody>tr:nth-of-type(odd)>* {--bs-table-accent-bg: rgb(0 0 0 / 18%); color: #b3b0b0;}
 .dark .table-striped>tbody>tr:nth-of-type(even)>* {--bs-table-accent-bg: rgb(30 30 30 / 18%);color: #878787;}
-
+.dark .form-control:disabled { background-color: #ababab;}
 
 /* Media queries */
 @media (max-width: 991px)

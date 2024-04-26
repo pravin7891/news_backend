@@ -1,4 +1,4 @@
-const reportService = require('../../services/reports.service');
+const reportService = require('../../models/reports.repository');
 
 exports.aclViewHandler = async(req, res, next) => {
     try {

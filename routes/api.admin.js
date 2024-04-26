@@ -8,6 +8,7 @@ const adminApiRouter = express.Router();
 const { getAllReports, addReport, updateReport, applyBulkActions} = require('../controllers/backend/api/reports.controller');
 const { getAllCategories, applyBulkActionsCategories, storeCategory} = require('../controllers/backend/api/categories.controller');
 const { getUsers, createUser, applyBulkActionsUsers } = require('../controllers/backend/api/users.controller');
+const profileController = require('../controllers/backend/api/profile.controller');
 const prApiController = require('../controllers/backend/api/pr.controller');
 const sitemapApiController = require('../controllers/backend/api/sitemap.controller');
 const uploadsApiController = require('../controllers/backend/api/uploads.controller');
@@ -32,7 +33,7 @@ adminApiRouter.route('/pressreleases')
                 .get(prApiController.getAllPressreleases)
                 .post(upload.single('featuredImage'), prApiController.addPressrelease);
 adminApiRouter.route('/pressreleases/:id').get(prApiController.getPressrelease)
-                .put(prApiController.updatePressrelease);
+                .post(upload.single('featuredImage'), prApiController.updatePressrelease);
 
 // Sitemaps
 adminApiRouter.get('/sitemaps', sitemapApiController.getAllSitemaps);
@@ -44,6 +45,9 @@ adminApiRouter.get('/reports', getAllReports);
 adminApiRouter.put('/reports/bulkActions', applyBulkActions);
 adminApiRouter.post('/reports/add', addReport);
 adminApiRouter.post('/reports/edit/:id', updateReport);
+
+//Account Profile
+adminApiRouter.get('/account/profile', profileController.getProfile);
 
 //Uploads
 

@@ -1,7 +1,7 @@
-const {Role, Permission, RolesPermissions } = require('../models');
+const {Role, Permission, RolesPermissions } = require('.');
 const { Op } = require("sequelize");
 const isEmpty = require('../validations/isEmpty');
-const { getUserByPk } = require('./users.service');
+const { getUserByPk, getUserACLPermissions } = require('./users.repository');
 
 const getRole = async (id) => {
   try {
@@ -127,6 +127,31 @@ const assignRolesToUser = async (userId, roles=[]) => {
     
   } finally {}
 }
+
+/**
+ * 
+ * @param {*} userId 
+ * @param {*} role
+ * 
+ */
+const checkRole = async (userId, role) => {
+  try {
+    const user = await getUserACLPermissions(userId);
+    const roles = user.roles.map(r => r.name)
+    return roles.includes(role)
+  } finally {}
+}
+const checkPermission = async (userId, permission) => {
+  try {
+    const user = await getUserACLPermissions(userId);
+      let perms = []
+      user.roles.forEach((role) => {
+          perms = [ ...perms, ...role.permissions];
+      })
+      const permsNames = perms.map(p => p.name)
+    return permsNames.includes(permission)
+  } finally {}
+}
 module.exports = {
   getRole,
   getRoleByName,
@@ -136,5 +161,7 @@ module.exports = {
   getAllPermissions,
   createPermission,
   assignPermissionsToRole,
-  assignRolesToUser
+  assignRolesToUser,
+  checkRole,
+  checkPermission
 }

@@ -43,6 +43,8 @@
         "pressreleases": "Press Releases",
         "add": "Add",
         "sitemaps": "Sitemaps",
-        "uploads": "Uploads"
+        "uploads": "Uploads",
+        "profile": "Profile",
+        "unathorized": "Unathorized"
     }
 }

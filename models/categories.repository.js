@@ -1,4 +1,4 @@
-const { Sequelize, Category, Report } = require('../models');
+const { Sequelize, Category, Report } = require('.');
 const { Op } = require("sequelize");
 
 const getAll = async (page=1, perPage=15, sortOn='createdAt', sortBy='DESC') => {

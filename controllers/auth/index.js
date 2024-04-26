@@ -1,4 +1,4 @@
-const userService = require('../../services/users.service');
+const userService = require('../../models/users.repository');
 const bcrypt = require('bcrypt');
 
 exports.loginViewHandler = async(req,res) => {
@@ -32,9 +32,8 @@ exports.loginHandler = async(req,res, next) => {
                 perms = [ ...perms, ...role.permissions];
             })
             const userPermissions = perms.map(p => p.name);
-            console.log('userPermissions1: ', userPermissions);
-
-            req.session.user = { ...rest, userPermissions }
+            const roles = userPermissions1.roles.map(r => r.name)
+            req.session.user = { ...rest, userPermissions, roles }
             // req.session.userPermissions = perms;
             return res.redirect('/admin/dashboard');
         } else {

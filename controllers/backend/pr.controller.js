@@ -1,4 +1,4 @@
-const prService = require('../../services/pr.service');
+const prService = require('../../models/pr.repository');
 
 exports.listViewHandler = async(req, res, next) => {
     try {
@@ -29,8 +29,10 @@ exports.addViewHandler = (req, res, next) => {
  */
 exports.editViewHandler = async (req, res, next) => {
     try {
-        const report = await prService.getPressrelease(req.query.id);
-        res.render('admin/pr/edit', { title: `Edit Press Release`, report})
+        const pr = await prService.getPressrelease(req.query.id, true); // second param whether to include image
+        const pressrelease = { ...pr.dataValues } 
+        pressrelease.featured_image = pr.files.length > 0 ? pr.files[0].path : "";
+        res.render('admin/pr/edit', { title: `Edit Press Release`, pr: pressrelease})
     } catch (error) {
         next(error); 
     }

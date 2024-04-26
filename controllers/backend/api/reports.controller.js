@@ -5,7 +5,7 @@ const ejs = require('ejs');
 const dayjs = require('dayjs');
 const { Report } = require('../../../models/');
 const { baseUrl, adminBaseUrl } = require('../../../resources/utils');
-const { getAll, createReport, createReportMeta, bulkDeleteByIds, bulkUpdateByIds, updateReportById, updateReportMetaByReportId } = require('../../../services/reports.service');
+const { getAll, createReport, createReportMeta, bulkDeleteByIds, bulkUpdateByIds, updateReportById, updateReportMetaByReportId } = require('../../../models/reports.repository');
 const {addReportFormValidation} = require('../../../validations/admin/report.validation')
 const getAllReports = async (req,res,next) => {
     try {

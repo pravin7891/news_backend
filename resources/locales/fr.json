@@ -44,6 +44,8 @@
         "pressreleases": "Communiqués de presse",
         "add": "Add",
         "sitemaps": "Plans du site",
-        "uploads": "Actifs"
+        "uploads": "Actifs",
+        "profile": "Profil",
+        "unathorized": "Non autorisé"
     }
 }

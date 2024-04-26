@@ -9,6 +9,9 @@
     <script>
       //  var translation = JSON.parse('<%- JSON.stringify(translation.admin)%>');
   </script>
+  <style>
+    .page-header{ display: flex; align-items: center; justify-content: space-between;}
+  </style>
 </head>
 <body>
     <main class="main" id="top">
@@ -31,7 +34,8 @@
               <div class="content">
                 <div class="row g-3 mb-3">
                  <div class="page-header">
-                  <h2><%= translation.admin.manage%> <%= translation.admin.reports%></h2>              
+                  <h2><%= translation.admin.manage%> <%= translation.admin.reports%></h2>    
+                  <div><a href="/admin/reports/add" class="btn btn-primary btn-sm"><%= translation.admin.addNew%></a></div>                  
                  </div>
                  <div class="page-content">
                   <div class="row">

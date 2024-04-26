@@ -1,7 +1,7 @@
 /**
  * Handle API for Backend for Reports module
  */
-const { getAllRoles, getAllPermissions, createRole, createPermission, bulkDeleteByIds, assignPermissionsToRole } = require('../../../services/acl.service');
+const { getAllRoles, getAllPermissions, createRole, createPermission, bulkDeleteByIds, assignPermissionsToRole } = require('../../../models/acl.repository');
 const {storeRoleFormValidation, storePermissionFormValidation} = require('../../../validations/admin/acl.validation')
 const getRoles = async (req,res,next) => {
     try {

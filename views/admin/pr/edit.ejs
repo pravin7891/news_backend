@@ -9,8 +9,8 @@
     <script src="https://cdn.ckeditor.com/4.15.0/full/ckeditor.js"></script>
     <script>
       //  var translation = JSON.parse('<%- JSON.stringify(translation.admin)%>');
-      //var report = JSON.parse('<%- JSON.stringify(report)%>');
-      var reportId = '<%= report.id%>';
+      //var report = JSON.parse('<%- JSON.stringify(pr)%>');
+      var id = '<%= pr.id%>';
   </script>
     <style>
       #toast-container > .toast-success {
@@ -48,7 +48,7 @@
               <div class="content">
                 <div class="row g-3 mb-3">
                  <div class="page-header">
-                  <h2><%= translation.admin.editReport%></h2>  
+                  <h2><%= translation.admin.edit%> <%= translation.admin.pressreleases%></h2>  
                  </div>
                  <div class="page-content">
                   <div class="row">
@@ -59,283 +59,69 @@
                         </div> -->
                         <div class="card-body">
                           <div id="apimsg"></div>
-                            <div class="tabs-container">
-                              <ul class="nav nav-tabs" role="tablist">
-                                <li class="nav-item active" role="presentation">
-                                  <button class="nav-link active" data-bs-toggle="tab"  id="basic-tab" data-bs-target="#basic" type="button" role="tab" aria-controls="basic" aria-selected="true"> Basic data</button></li>
-                                <li class="nav-item active" role="presentation">
-                                  <button class="nav-link" data-bs-toggle="tab"  id="pricing-tab" data-bs-target="#pricing" type="button" role="tab" aria-controls="pricing" aria-selected="true"> Pricing data</button></li>
-                                  <li class="nav-item" role="presentation">
-                                    <button class="nav-link" id="content-tab" data-bs-toggle="tab" data-bs-target="#content" type="button" role="tab" aria-controls="content" aria-selected="false">Content</button>
-                                  </li>
-                                  <li class="nav-item" role="presentation">
-                                    <button class="nav-link" id="toc-tab" data-bs-toggle="tab" data-bs-target="#toc" type="button" role="tab" aria-controls="toc" aria-selected="false">TOC</button>
-                                  </li>
-                                  <li class="nav-item" role="presentation">
-                                    <button class="nav-link" id="faq-tab" data-bs-toggle="tab" data-bs-target="#faq" type="button" role="tab" aria-controls="faq" aria-selected="false">FAQ</button>
-                                  </li>                                  
-                              </ul>
-                              <div class="tab-content">
-                                  <div id="basic" class="tab-pane fade show active">
-                                      <div class="panel-body">   
-                                        <form id="basicdata-form" > 
-                                          <input type="hidden" name="for" value="Basic Data">                             
-                                          <div class="row mb-4">
-                                            <div class="col-md-4">
-                                                <div class="form-group">
-                                                <label for="title" class="form-label">Report Title</label>
-                                                <input type="text" class="form-control" id="title" placeholder="Title" name="title" value="<%= report.title %>">
-                                              </div>
-                                            </div>   
-                                            <div class="col-md-4">
-                                                <div class="form-group">
-                                                <label for="slug" class="form-label">Report URL</label>
-                                                <input type="text" class="form-control" id="slug" placeholder="Report URL" name="slug" value="<%= report.slug %>">
-                                              </div>   
-                                            </div> 
-                                            <div class="col-md-4">
-                                                <div class="form-group">
-                                                <label for="keyword" class="form-label">Keyword</label>
-                                                <input type="text" class="form-control" id="keyword" placeholder="Keyword" name="keyword" value="<%= report.keyword %>">
-                                              </div>   
-                                            </div>                                
-                                          </div>
-                                          <!--row2 -->
-                                          <div class="row mb-4">
-                                            <div class="col-md-12">
-                                                <div class="form-group">
-                                                <label for="title" class="form-label">Info Title</label>
-                                                <textarea rows="5" class="form-control" id="infoTitle" placeholder="Info Title" name="infoTitle" ><%= report.infoTitle %></textarea>
-                                              </div>
-                                            </div> 
-                                          </div>
-                                          <div class="row mb-4">
-                                          <div class="col-md-3">
-                                              <div class="form-group">
-                                                    <label for="categoryId" class="form-label">Category</label>
-                                                  <select id="categoryId" class="select2_demo_3 form-control" name="categoryId">
-                                                    <option value="">Select Category</option>                                                    
-                                                  </select>
-                                              </div>
-                                            </div> 
-                                            <div class="col-md-3">
-                                                  <div class="form-group" id="data_1">
-                                                          <label for="pub_date" class="form-label">Report Date (Y-m-d)</label>
-                                                          <div class="input-group date">
-                                                              <span class="input-group-addon"><i class="fa fa-calendar"></i></span><input class="form-control" type="text" id="pubDate" name="pubDate" value="<%= report.pubDate %>">
-                                                          </div>
-                                                    </div>   
-                                            </div>
-                                            <div class="col-md-3">
-                                              <div class="form-group">
-                                                    <label for="pages" class="form-label"> Report Pages</label>
-                                                    <input type="text" class="form-control" id="pages" placeholder="Report Pages" name="pages" value="<%= report.pages %>">
-                                              </div>
-                                            </div>
-                                            <div class="col-md-3">
-                                              <div class="form-group">
-                                                <label for="status" class="form-label">Report Status</label><br>
-                                                  <input type="radio" id="status" value="0" name="isDraft" checked>
+                          <form name="editform" id="editform">
+                            <input type="hidden" name="reportId" value="1">
+                            <!-- <input type="hidden" name="featuredImage" value="/images/testsample.png"> -->
+                          <div class="panel-body">                                  
+                            <div class="row mb-4">
+                              <div class="col-md-6">
+                                  <div class="form-group">
+                                  <label for="title" class="form-label">Title</label>
+                                  <input type="text" class="form-control" id="title" placeholder="Title" name="title" value="<%= pr.title %>">
+                                </div>
+                              </div>   
+                              <div class="col-md-6">
+                                  <div class="form-group">
+                                  <label for="slug" class="form-label">URL</label>
+                                  <input type="text" class="form-control" id="slug" placeholder="URL" name="slug" value="<%= pr.slug %>">
+                                </div>   
+                              </div>                                
+                            </div>
+                            <!--row2 -->
+                            <div class="row mb-4">
+                              <div class="col-md-12">
+                                  <div class="form-group">
+                                  <label for="description" class="form-label">Description</label>
+                                  <textarea rows="5" class="form-control" id="description" placeholder="Description" name="description" ><%= pr.description %></textarea>
+                                </div>
+                              </div> 
+                            </div>
+                            <div class="row mb-4">
+                              <div class="col-md-12">
+                                <div class="form-group">
+                                  <label for="Content" class="form-label">Content</label>
+                                  <textarea class="ckeditor" id="content" name="content"><%= pr.content %></textarea>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="row mb-4">
+                              <div class="col-md-6">
+                                <div class="form-group">
+                                  <label for="featuredImage" class="form-label">Feattured Image</label>
+                                  <input type="file" class="ckeditor" id="featuredImage" name="featuredImage" />
+                                  <img class="img-circle" id="featuredImg" width="150" src="/<%= pr.featured_image%>" alt="featuredImage" srcset="">
+                                </div>
+                              </div>
+                              <div class="col-md-6">
+                                <div class="form-group">
+                                  <label for="status" class="form-label">Status</label><br>
+                                    <input type="radio" id="status" value="0" name="isDraft" <% if(pr.isDraft){ %>checked<%}%>>
 
-                                                <label for="status" class="form-label"> Active </label>&nbsp;&nbsp;
-                                                  <input type="radio" id="status2" value="1" name="isDraft">
-                                                <label for="status2"> Inactive </label>
-                                            </div>
-                                            </div>
-                                          </div>
-                                          <div class="row mb-4">
-                                            <div class="col-md-3">
-                                              <div class="form-group">
-                                                    <label for="region" class="form-label">Region</label>
-                                                    <input type="text" class="form-control" id="region" placeholder="Region" name="region" value="<%= report.region %>">
-                                              </div>
-                                            </div>
-                                            <div class="col-md-3">
-                                              <div class="form-group">
-                                                    <label for="studyPeriod" class="form-label">Study Period</label>
-                                                    <input type="text" class="form-control" id="studyPeriod" placeholder="Study Period" name="studyPeriod" value="<%= report.studyPeriod %>">
-                                              </div>
-                                            </div>
-                                            
-                                            <div class="col-md-3">
-                                              <div class="form-group">
-                                                    <label for="baseYear" class="form-label">Base Year</label>
-                                                    <input type="text" class="form-control" id="baseYear" placeholder="Base Year" name="baseYear" value="<%= report.baseYear %>">
-                                              </div>
-                                            </div> 
-                                            <div class="col-md-3">
-                                              <div class="form-group">
-                                                    <label for="forecastYear" class="form-label">Forecast Year</label>
-                                                    <input type="text" class="form-control" id="forecastYear" placeholder="Forecast Year" name="forecastYear" value="<%= report.forecastYear %>">
-                                              </div>
-                                            </div> 
-                                          </div>
-                                          <div class="row mb-4">
-                                            <div class="col-md-3">
-                                              <div class="form-group">
-                                                    <label for="marketSizeBaseYear" class="form-label">Market Size (Base Year)</label>
-                                                    <input type="text" class="form-control" id="marketSizeBaseYear" placeholder="Market Size (Base Year)" name="marketSizeBaseYear" value="<%= report.marketSizeBaseYear %>">
-                                              </div>
-                                            </div> 
-                                            <div class="col-md-3">
-                                              <div class="form-group">
-                                                    <label for="marketSizeForecastYear" class="form-label">Market Size (Forecast Year)</label>
-                                                    <input type="text" class="form-control" id="marketSizeForecastYear" placeholder="Market Size (Forecast Year)" name="marketSizeForecastYear" value="<%= report.marketSizeForecastYear %>">
-                                              </div>
-                                            </div>   
-
-                                            <div class="col-md-3">
-                                              <div class="form-group">
-                                                    <label for="cagr" class="form-label">CAGR (Base Year - Forecast Year)</label>
-                                                    <input type="text" class="form-control" id="cagr" placeholder="Market CAGR" name="cagr" value="<%= report.cagr %>">
-                                              </div>
-                                            </div>
-                                            <div class="col-md-3">
-                                              <div class="form-group">
-                                                    <label for="keyPlayers" class="form-label">Key Players</label>
-                                                    <textarea type="text" class="form-control" id="keyPlayers" placeholder="Market Key Players" name="keyPlayers"><%= report.keyPlayers %></textarea>
-                                              </div>
-                                            </div>
-                                          </div>  
-                                          <div class="row mb-4">
-                                          <div class="col-md-6">
-                                              <div class="form-group">
-                                                    <label for="authors" class="form-label">Authors</label>
-                                                    <input type="text" class="form-control" id="authors" placeholder="Authors" name="authors" value="<%= report.authors %>" />
-                                              </div>
-                                            </div>
-                                          </div>
-                                          <div class="row mb-4">
-                                            <div class="form-group">
-                                              <button type="submit" class="btn btn-primary">Update Basic Data</button>
-                                            </div>
-                                          </div> 
-                                        </form>                                        
-                                      </div>
-                                  </div>
-                                  <!-- Tab -->
-                                  <div id="pricing" class="tab-pane fade">
-                                    <div class="panel-body">   
-                                      <form id="pricing-form">
-                                        <input type="hidden" name="for" value="Pricing Details">
-                                    <div class="row">
-                                      <div class="col-md-12">
-                                      <h5>Pricing Details</h5>
-                                      </div>
-                                    </div>
-                                    <div class="row">
-                                      <div class="col-md-4">
-                                        <div class="form-group">
-                                              <label for="singleUser" class="form-label">Single User</label>
-                                              <input type="text" class="form-control" id="singleUser" placeholder="Single User" name="singleUser" value="<%= report.singleUser %>">
-                                        </div>
-                                      </div>
-                                      <div class="col-md-4">
-                                        <div class="form-group">
-                                              <label for="multiUser" class="form-label">Multi User</label>
-                                              <input type="text" class="form-control" id="multiUser" placeholder="Multi User" name="multiUser" value="<%= report.multiUser %>">
-                                        </div>
-                                      </div>
-                                      <div class="col-md-4">
-                                        <div class="form-group">
-                                              <label for="corporateUser" class="form-label">Corporate User</label>
-                                              <input type="text" class="form-control" id="corporateUser" placeholder="Data Pack" name="corporateUser" value="<%= report.corporateUser %>">
-                                        </div>
-                                      </div>
-                                    </div>
-                                    <div class="row my-4">
-                                      <div class="form-group">
-                                        <button type="submit" class="btn btn-primary">Update Pricing Details</button>
-                                      </div>
-                                    </div>
-                                    </form>
-
-                                    <hr>
-                                      <form id="seodetails-form">
-                                        <input type="hidden" name="for" value="SEO Details">
-                                    <div class="row">
-                                      <div class="col-md-12">
-                                      <h5>SEO Details</h5>
-                                      </div>
-                                    </div>
-                                    <div class="row">
-                                      <div class="col-md-4">
-                                        <div class="form-group">
-                                            <label for="metaTitle" class="form-label">Page Title</label>
-                                              <input class="form-control" type="text" name="metaTitle" id="metaTitle" value="<%= report.metaTitle %>" placeholder="Page Title">
-                                        </div>
-                                      </div>
-                                      <div class="col-md-4">
-                                        <div class="form-group">
-                                            <label for="metaDescription" class="form-label">Meta Description</label>
-                                              <input class="form-control" type="text" name="metaDescription" id="metaDescription" value="<%= report.metaDescription %>" placeholder="Meta Description">
-                                        </div>
-                                      </div>
-                                      <div class="col-md-4">
-                                        <div class="form-group">
-                                            <label for="metaKeywords" class="form-label">Meta Keywords</label>
-                                              <input class="form-control" type="text" name="metaKeywords" id="metaKeywords" value="<%= report.metaKeywords %>" placeholder="Meta Keywords">
-                                        </div>
-                                      </div>
-                                    </div>
-                                    <div class="row my-4">
-                                      <div class="form-group">
-                                        <button type="submit" class="btn btn-primary">Update SEO Details</button>
-                                      </div>
-                                    </div>
-                                    </form>
-                                  </div>
-                                  </div>
-                                  <!-- Tab -->
-                                  <div id="content" class="tab-pane fade">
-                                      <div class="panel-body">  
-                                        <form id="content-form">
-                                          <input type="hidden" name="for" value="Content">                                  
-                                          <div class="form-group">
-                                              <label for="Content" class="form-label">Content</label>
-                                              <textarea class="ckeditor" id="content" name="content"><%= reportMeta?.content %></textarea>
-                                          </div>                                         
-                                          <div class="form-group">
-                                            <button type="submit" class="btn btn-primary">Update Content</button>
-                                          </div>
-                                        </form>
-                                      </div>
-                                  </div>
-                                  <!-- Tab -->                                  
-                                  <div id="toc" class="tab-pane fade">
-                                      <div class="panel-body">
-                                        <form id="toc-form">  
-                                          <input type="hidden" name="for" value="TOC"> 
-                                          <div class="form-group">
-                                              <label for="toc" class="form-label">TOC</label>
-                                              
-                                              <textarea class="ckeditor" id="toc" name="toc"><%= reportMeta?.toc %></textarea>
-                                        </div>  
-                                         
-                                        <div class="form-group">
-                                          <button type="submit" class="btn btn-primary">Update TOC</button>
-                                        </div>
-                                        </form>
-                                      </div>
-                                  </div>                                 
-                                  <!-- TAb FAQs -->
-                                 <div id="faq" class="tab-pane fade">
-                                      <div class="panel-body">
-                                        
-                                          <div class="form-group">
-                                            <button type="button" class="btn btn-primary btn-sm" onclick="addFaq()">Add FAQ</button>
-                                            <div class="faqcontainer draggable-list" id="draggable-list"  ondragover="allowDrop(event)">
-
-                                            </div>
-                                          </div>  
-                                        <div class="form-group mt-4">
-                                          <button type="submit" class="btn btn-primary">Add Report</button>
-                                        </div>
-                                      </div>
-                                  </div>
-                                  <!-- tab pane -->
-                              </div>                              
-                            </div>                            
+                                  <label for="status" class="form-label"> Active </label>&nbsp;&nbsp;
+                                    <input type="radio" id="status2" value="1" name="isDraft">
+                                  <label for="status2"> Inactive </label>
+                              </div>
+                              </div>
+                            </div>
+                            <div class="row">
+                              <div class="col-md-12">
+                                <button class="btn btn-primary">Add New</button>
+                              </div>
+                            </div>                                      
+                        </div>
+                        
+                                                     
+                        </form>
                         </div>
                       </div>
                     </div>
@@ -397,54 +183,38 @@ function convertSerializedArrayToHash(a) {
   }
   return r;
 }
-
+var lang = '<%= locals.lang %>';
 </script>
 <script>
-function loadCategories(){
-  $.ajax({
-        url: '/ausr/api/categories',
-        method: 'GET',
-        dataType : 'json',
-        cache: false,
-        async: true,        
-        success: function(resp){
-          let opts = `<option value="">Select Category</option>`;
-          if (resp?.data?.list && resp?.data?.list.length > 0) {
-            resp?.data?.list.forEach((item) => {
-              opts += `<option value="${item.id}">${item.name}</option>`
-            })
-          }
-          $("#categoryId").html(opts);
-        },
-        error: function(jqXHR, exception){
-                    
-        },
-  })
-}
+
 $(document).ready(function(){
-  loadCategories();
-  $("#basicdata-form, #pricing-form, #seodetails-form").on('submit', function(e){
+
+  $("#editform").on('submit', function(e){
     e.preventDefault();
     // for (instance in CKEDITOR.instances) {
     //     CKEDITOR.instances[instance].updateElement();
     // }
     const submitBtn = $(this).find("button[type=submit]");
+    const btnText = submitBtn.text();
     console.log('Btn: ', submitBtn.text());
     const msgDiv = $("#apimsg");
     $.ajax({
-        url: '/ausr/api/reports/edit/'+reportId,
+        url: '/ausr/api/pressreleases/'+id,
         method: 'POST',
-        data: $(this).serializeArray(),
-        dataType : 'json',
+        headers: {'X-Requested-With': 'XMLHttpRequest', 'Accept-Language': lang },
+        data: new FormData(this),
+        processData: false,
+        contentType: false,
         cache: false,
-        async: true,
         beforeSend: function(){
-          submitBtn.html('Adding Report ...').attr('disabled','disabled');
+          submitBtn.html('Updating Pressrelease ...').attr('disabled','disabled');
           msgDiv.html('');
         },
         success: function(resp){
           if(resp.status = 200){
             showSuccessToaster(resp.message)
+            $("#featuredImg").attr('src', '/'+resp.data.featured_image);
+
             msgDiv.html(`<div class="alert alert-success">${resp.message} <a href="${resp.data.link}" target="_blank">Click to View</a>&nbsp;&nbsp;<a href="${resp.data.edit_link}">Click to Edit</a></div>`);
           }else{
             showErrorToaster(resp.message)
@@ -456,56 +226,11 @@ $(document).ready(function(){
           showErrorToaster(msg)          
         },
         complete: function () {
-          submitBtn.html('Add Report').attr('disabled',false);          
+          submitBtn.html(btnText).attr('disabled',false);          
         }
     })
   });  
 });
-var faqcontainer = $('.faqcontainer');
-var wrapper = $('.wrapper');
-var max_fields     = 10;
-var x = 0; 
-var y=0;
-
-function reOrderFaqIndexes(){
-  let faqblocks = $('.faqBlock');
-  faqblocks.each(function(index, elem){
-    
-    $(elem).attr('data-index',index);
-    
-    $(elem).find('.heading_title').text(`FAQ ${index+1}`);
-    $(elem).find('.questionlabel').text(`Question ${index+1}:`);
-    $(elem).find('.anslabel').text(`Answer ${index+1}:`);
-
-    $(elem).find('input').attr({'name':`faqs[${index}][question]`, 'placeholder': `Question ${index+1}`});
-    $(elem).find('textarea').attr({'name':`faqs[${index}][answer]`, 'placeholder': `Answer ${index+1}`});
-  })
-}
-function addFaq(){
-  if (y >= max_fields ) {
-     alert("Maximum 10 FAQ are allowed.")
-     return false;
-  }
-
-      $(faqcontainer).append(`<div class="faqBlock dnditem" data-index="${y}">
-        <p class="heading_title">FAQ ${y+1}</p>\
-        <button type="button" class="removefaq">X</button>\        
-        <div class="form-group">
-         <label for="faqq${y}" class="questionlabel">Question ${y+1}:</label><br/>
-         <input type="text" name="faqs[${y}][question]" id="faqq${y}" class="form-control f-control" placeholder="Question ${y+1}" />
-         <label for="faqans${y}"  class="anslabel">Answer ${y+1}: </label>
-         <textarea  name="faqs[${y}][answer]" id="faqans${y}" class="form-control f-control" placeholder="Answer ${y+1}"></textarea>\
-         </div></div>
-      `);      
-  y++;
-
-}
-$(wrapper).on("click",".removefaq", function(e){ //user click on remove text
-    e.preventDefault(); 
-    $(this).parent("div.faqBlock").remove();
-    y--;
-    reOrderFaqIndexes();
-})
 </script>
 </body>
 </html>

@@ -7,6 +7,7 @@ const adminApiRouter = require('./routes/api.admin');
 const authRouter = require('./routes/auth');
 require('dotenv').config();
 const helper = require('./resources/utils');
+const aclHelper = require('./resources/utils/acl_helper');
 const {staticRoutes} = require('./routes/customRoutes');
 const path = require('path');
 const session = require('express-session');
@@ -75,10 +76,11 @@ app.use ((req, res, next) => {
   res.app.locals.baseUrl = baseUrl = `${req.protocol}://${req.get('host')}`;
   res.app.locals.adminBaseUrl = `${baseUrl}/admin/`;
   // res.app.locals.userPermissions = req.session.userPermissions ?? []
-  req.app.locals.userPermissions = req.session?.user?.userPermissions ?? []
-  //console.log('q',res.app.locals.query, req.session?.user?.userPermissions );
+  //req.app.locals.userPermissions = req.session?.user?.userPermissions ?? []
+  global.authUser = req.session?.user ?? {}
   next();
 });
+;
 // add localization here
 //const i18next = require('i18next');
 app.param('locale', function (req, res, next, id) {
@@ -92,6 +94,7 @@ app.use(i18n({
   paramLangName: 'lang'
 }));
 app.locals.utils = helper;
+app.locals.aclHelper = aclHelper;
 app.locals.routes = staticRoutes;
 app.set('views', __dirname + '/views')
 app.set('view engine', 'ejs');

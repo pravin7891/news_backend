@@ -1,4 +1,4 @@
-const {Report, Category, User, ReportMeta} = require('../models');
+const {Report, Category, User, ReportMeta} = require('.');
 const { Op } = require("sequelize");
 const isEmpty = require('../validations/isEmpty');
 

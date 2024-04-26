@@ -1,6 +1,6 @@
 const express = require('express');
 const adminRouter = express.Router();
-const {userHomeViewHandler, logoutHandler} = require('../controllers/backend/dashboard.controller');
+const {userHomeViewHandler, accountProfileViewHandler, logoutHandler} = require('../controllers/backend/dashboard.controller');
 const {categoriesListViewHandler} = require('../controllers/backend/categories.controller');
 const { listViewHandler, addViewHandler, editViewHandler } = require('../controllers/backend/reports.controller');
 const { aclViewHandler } = require('../controllers/backend/acl.controller');
@@ -10,6 +10,7 @@ const sitemapController = require('../controllers/backend/sitemap.controller');
 const commonController = require('../controllers/backend/common.controller');
 
 adminRouter.get('/dashboard', userHomeViewHandler);
+adminRouter.get('/account-profile', accountProfileViewHandler);
 
 //Categories
 adminRouter.get('/categories', categoriesListViewHandler);

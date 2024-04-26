@@ -1,7 +1,7 @@
 /**
  * Handle API for Backend for Reports module
  */
-const { getAll, createCategory, bulkDeleteByIds } = require('../../../services/categories.service');
+const { getAll, createCategory, bulkDeleteByIds } = require('../../../models/categories.repository');
 const {storeCategoryFormValidation} = require('../../../validations/admin/category.validation')
 const getAllCategories = async (req,res,next) => {
     try {

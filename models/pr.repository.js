@@ -1,4 +1,4 @@
-const { Pressrelease, UploadedFile } = require('../models');
+const { Pressrelease, UploadedFile } = require('.');
 const { Op } = require("sequelize");
 const isEmpty = require('../validations/isEmpty');
 
@@ -35,9 +35,15 @@ const getAllPressreleases = async (s='', page=1, perPage=15, sortOn='pubDate', s
   } finally {}
 }
 
-const getPressrelease = async (id) => {
+const getPressrelease = async (id, includeImage= false) => {
     try {
-      return await Pressrelease.findByPk(id); 
+      const opt = {}
+      if(includeImage){
+        opt.include = [
+          { model: UploadedFile, as: "files"},
+        ]
+      }
+      return await Pressrelease.findByPk(id, opt); 
     } finally {}
 }
 const getPressreleaseByReportId = async (reportId) => {
@@ -51,9 +57,15 @@ const storePressrelease = async (createObj) => {
     return await Pressrelease.create(createObj); 
   } finally {}
 }
-const updatePressrelease = async (id, updateObj) => {
+const updatePressrelease = async (id, updateObj, clearUploadedFiles = false) => {
   try {
-    return await Report.update(updateObj, {
+    await UploadedFile.destroy({
+      where: {
+        uploadableId: id,
+        uploadableType: 'pressrelease'
+      },
+    });
+    return await Pressrelease.update(updateObj, {
       where: {
         id
       }

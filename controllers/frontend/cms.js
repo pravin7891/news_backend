@@ -1,4 +1,4 @@
-const {sendEmail} = require('../../resources/utils/notifications_helper');
+const { sendEmail } = require('../../services/email.service');
 exports.policy = (req, res) => {
     console.log('INSIDE POLICY ROUTE'); res.end()
 }

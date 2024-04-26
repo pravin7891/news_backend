@@ -4,8 +4,6 @@
     if (navbarStyle && navbarStyle !== 'transparent') {
       document.querySelector('.navbar-vertical').classList.add(`navbar-${navbarStyle}`);
     }
-    // var userPermissions = '<%= userPermissions%>';
-    // console.log('userPermissions', userPermissions);
   </script>  
   <style>
     .material-symbols-outlined {
@@ -40,6 +38,8 @@
           </span>
           <span class="nav-link-text ps-1"><%= translation.admin.acl%></span></div>
     </a>
+    <% if(aclHelper.checkRole('admin')){%> <b>YES I HAVE ROLL</b><%}%>
+
     <a class="nav-link <% if(originalUrl.endsWith('/users')){%>sidebar-link-active<%}%>" href="/admin/users"  aria-controls="acl">
       <div class="d-flex align-items-center">
         <span class="material-symbols-outlined">
@@ -47,7 +47,7 @@
           </span>
           <span class="nav-link-text ps-1"><%= translation.admin.users%></span></div>
     </a>
-    <a class="nav-link <% if(!userPermissions.includes('manage_categories')){%>disabled<%}%> <% if(originalUrl.endsWith('/categories')){%>sidebar-link-active<%}%>" href="/admin/categories"  aria-controls="acl">
+    <a class="nav-link <% if(!aclHelper.checkPermission('manage_categories')){%>disabled<%}%> <% if(originalUrl.endsWith('/categories')){%>sidebar-link-active<%}%>" href="/admin/categories"  aria-controls="acl">
       <div class="d-flex align-items-center">
         <span class="material-symbols-outlined">
           category

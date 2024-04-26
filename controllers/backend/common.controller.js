@@ -1,4 +1,4 @@
-//const prService = require('../../services/pr.service');
+//const prService = require('../../models/pr.repository');
 
 exports.viewAssetsHandler = async(req, res, next) => {
     try {

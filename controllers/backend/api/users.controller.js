@@ -1,5 +1,5 @@
-const {getAllUsers, storeUser, bulkDeleteByIds} = require('../../../services/users.service');
-const { assignRolesToUser } = require('../../../services/acl.service');
+const {getAllUsers, storeUser, bulkDeleteByIds} = require('../../../models/users.repository');
+const { assignRolesToUser } = require('../../../models/acl.repository');
 
 const { storeUserFormValidation } = require('../../../validations/admin/users.validation')
 
