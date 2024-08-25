@@ -12,6 +12,10 @@
         <div>
           <span id="onlinestatus"></span>
           <span id="onlinestatusIcon"></span>
+          <p>
+            Session Expires In <span id="expiresdt"></span>
+          </p>
+          
         </div>
         <form action="" method="get">
           <% for (var q in query ) { if(q != 'lang'){ %>
@@ -20,8 +24,9 @@
           <label for="lang">Viewing in </label>
           <select name="lang" id="lang" onchange="this.form.submit();">
             
-            <option value="en" <% if(locals.lang == 'en'){%> selected<%}%> >English</option>
-            <option value="fr" <% if(locals.lang == 'fr'){%> selected<%}%> >French</option>
+            <option value="en" <% if(locals.lang == 'en'){%> selected<%}%> ><%= translation.admin.english%></option>
+            <option value="fr" <% if(locals.lang == 'fr'){%> selected<%}%> ><%= translation.admin.french%></option>
+            <option value="mr" <% if(locals.lang == 'mr'){%> selected<%}%> ><%= translation.admin.marathi%></option>
           </select>
         </form>
          <ul class="navbar-nav navbar-nav-icons flex-row align-items-center menu-opts">
@@ -40,14 +45,11 @@
               </div>
             </a>
             <div class="dropdown-menu dropdown-caret dropdown-menu-end py-0" aria-labelledby="navbarDropdownUser" data-bs-popper="static">
-              <div class="bg-white dark__bg-1000 rounded-2 py-2">                   
-                
-                <a class="dropdown-item" href="#!">Set status</a>
-                <a class="dropdown-item" href="/admin/account-profile">Profile &amp; account</a>
-                <a class="dropdown-item" href="#!">Feedback</a>
+              <div class="bg-white dark__bg-1000 rounded-2 py-2"> 
+                <a class="dropdown-item d-flex" href="/admin/account-profile"><span class="material-symbols-outlined">person</span> Profile &amp; account</a>
+                <a class="dropdown-item d-flex" href="#" data-bs-toggle="modal" data-bs-target="#exampleModal"><span class="material-symbols-outlined">bug_report</span>Report</a>
                 <div class="dropdown-divider"></div>
-                <a class="dropdown-item" href="pages/user/settings.html">Settings</a>
-                <a class="dropdown-item" href="/admin/logout">Logout</a>
+                <a class="dropdown-item d-flex" href="/admin/logout"><span class="material-symbols-outlined">logout</span> <%= translation.admin.logout%></a>
               </div>
             </div>
           </li>
@@ -55,3 +57,34 @@
         </nav>                
     </div>
   </div>
+  <!-- Modal -->
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="exampleModalLabel">Report</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form>
+          <div class="form-group">
+            <label for="rb_title">Title</label>
+            <input type="text" class="form-control" name="rb_title" id="rb_title" />
+          </div>
+          <div class="form-group">
+            <label for="rb_title">Title</label>
+            <input type="text" class="form-control" name="rb_title" id="rb_title" />
+          </div>
+          <div class="form-group">
+            <label for="rb_title">Title</label>
+            <input type="text" class="form-control" name="rb_title" id="rb_title" />
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary">Save changes</button>
+      </div>
+    </div>
+  </div>
+</div>

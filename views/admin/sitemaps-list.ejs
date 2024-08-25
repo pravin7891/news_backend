@@ -38,7 +38,7 @@
                   <h2><%= translation.admin.manage%> <%= translation.admin.sitemaps%></h2>     
                   <div>
                     <!-- <a href="/admin/sitemaps/add" class="btn btn-primary btn-sm"><%= translation.admin.addNew%></a> -->
-                    <button class="btn btn-primary btn-sm"  onclick="generateSitemap();">Generate</button></div>         
+                    <button class="btn btn-primary btn-sm"  onclick="generateSitemap();"><%= translation.admin.generate%></button></div>         
                  </div>
                  <div class="page-content">
                   <div class="row">
@@ -51,12 +51,12 @@
                                 <form id="bulkactions">
                                   <div class="input-group">                                    
                                     <select class="input-sm form-control w-auto" placeholder="" name="action" >
-                                      <option value="">Choose Action</option>
-                                      <option value="delete">Delete</option>
-                                      <option value="make_draft">Make Draft</option>
-                                      <option value="make_active">Make Active</option>
+                                      <option value=""><%= translation.admin.choose%></option>
+                                      <option value="delete"><%= translation.admin.delete%></option>
+                                      <option value="make_draft"><%= translation.admin.makeDraft%></option>
+                                      <option value="make_active"><%= translation.admin.makeActive%></option>
                                     </select>
-                                    <button class="btn btn-primary btn-sm" type="submit" id="button-addon1">Submit</button>
+                                    <button class="btn btn-primary btn-sm" type="submit" id="button-addon1"><%= translation.admin.submit%></button>
                                   </div>
                                 </form>  
                               </div>
@@ -72,11 +72,11 @@
                             <thead>
                               <tr>
                                 <th><input type="checkbox" name="checkall" id="checkall" onClick="check_uncheck_checkbox(this.checked);" /></th>
-                                <th scope="col">Name</th>
-                                <th scope="col">Path</th>
-                                <th scope="col">Size</th>
-                                <th scope="col">Modified Date</th>
-                                <th scope="col">Created Date</th>
+                                <th scope="col"><%= translation.admin.name%></th>
+                                <th scope="col"><%= translation.admin.path%></th>
+                                <th scope="col"><%= translation.admin.size%></th>
+                                <th scope="col"><%= translation.admin.modifiedDate%></th>
+                                <th scope="col"><%= translation.admin.createdDate%></th>
                               </tr>
                             </thead>
                               <tbody>
@@ -85,11 +85,11 @@
                               <tfoot>
                                 <tr>
                                   <th><input type="checkbox" name="checkall" id="checkall" onClick="check_uncheck_checkbox(this.checked);" /></th>
-                                  <th scope="col">Name</th>
-                                  <th scope="col">Path</th>
-                                  <th scope="col">Size</th>
-                                  <th scope="col">Modified Date</th>
-                                  <th scope="col">Created Date</th>
+                                  <th scope="col"><%= translation.admin.name%></th>
+                                  <th scope="col"><%= translation.admin.path%></th>
+                                  <th scope="col"><%= translation.admin.size%></th>
+                                  <th scope="col"><%= translation.admin.modifiedDate%></th>
+                                  <th scope="col"><%= translation.admin.createdDate%></th>
                                 </tr>
                               </tfoot>
                           </table>

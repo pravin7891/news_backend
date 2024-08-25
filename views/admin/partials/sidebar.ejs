@@ -18,9 +18,27 @@
     <div class="navbar-vertical-content scrollbar">
       <ul class="navbar-nav flex-column mb-3" id="navbarVerticalNav">
         <li class="nav-item">
-          <!-- parent pages--><a class="nav-link" href="/admin/dashboard">
-            <div class="d-flex align-items-center"><span class="nav-link-icon">
-              </span><span class="nav-link-text ps-1"><%= translation.admin.dashboard%></span></div>
+          <!-- parent pages--><a class="nav-link  <% if(originalUrl.endsWith('/dashboard')){%>sidebar-link-active<%}%>" href="/admin/dashboard">
+            <div class="d-flex align-items-center">
+              <span class="material-symbols-outlined">dashboard</span>
+              <span class="nav-link-text ps-1"><%= translation.admin.dashboard%></span>
+              </div>
+          </a>                  
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="<%= process.env.APP_BASE_URL%>" target="_blank" >
+            <div class="d-flex align-items-center">
+              <span class="material-symbols-outlined">language</span>
+              <span class="nav-link-text ps-1"><%= translation.admin.visitSite%></span>
+            </div>
+          </a>                  
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/admin/logout">
+            <div class="d-flex align-items-center">
+              <span class="material-symbols-outlined">logout</span>
+              <span class="nav-link-text ps-1"><%= translation.admin.logout%></span>
+            </div>
           </a>                  
         </li>
 <li class="nav-item">
@@ -78,15 +96,15 @@
             <span class="nav-link-text ps-1"><%= translation.admin.reports%></span></div>
       </a> 
       <!-- Main nav link 2--> 
-      <a class="nav-link <% if(originalUrl.endsWith('/uploads')){%>sidebar-link-active<%}%>" href="/admin/uploads"  aria-controls="uploads">
+      <a class="nav-link <% if(originalUrl.endsWith('/uploads')){%>sidebar-link-active<%}%>" href="/admin/uploads" title="<%= translation.admin.uploads%>" aria-controls="uploads">
         <div class="d-flex align-items-center">
-          <span class="material-symbols-outlined">article</span>
+          <span class="material-symbols-outlined">upload</span>
             <span class="nav-link-text ps-1"><%= translation.admin.uploads%></span></div>
       </a> 
       <!-- Main nav link 2--> 
-      <a class="nav-link <% if(originalUrl.endsWith('/pressreleases')){%>sidebar-link-active<%}%>" href="/admin/pressreleases"  aria-controls="pressreleases">
+      <a class="nav-link <% if(originalUrl.endsWith('/pressreleases')){%>sidebar-link-active<%}%>" href="/admin/pressreleases"  title="<%= translation.admin.pressreleases%>" aria-controls="pressreleases">
         <div class="d-flex align-items-center">
-          <span class="material-symbols-outlined">article</span>
+          <span class="material-symbols-outlined">feed</span>
             <span class="nav-link-text ps-1"><%= translation.admin.pressreleases%></span></div>
       </a>    
       <!-- Main nav link 3--> 

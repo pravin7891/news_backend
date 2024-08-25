@@ -113,4 +113,37 @@ function showErrorToaster(msg='Something went wrong!'){
     }
     function updateOnlineStatus(){let content = document.getElementById("onlinestatus"); let iconEle = document.getElementById("onlinestatusIcon"); let textContent = `You are ${navigator.onLine ? "Online" : "Offline"} `; content.textContent = textContent; iconEle.className = navigator.onLine ? 'green' : 'red';}
     document.addEventListener("DOMContentLoaded", function () {  updateOnlineStatus();  window.addEventListener('online',  updateOnlineStatus);  window.addEventListener('offline', updateOnlineStatus);});
-    
+    // $(function(){
+  var showSessionExpireCountdown = setInterval(function(){
+      //console.log('date_future', ftime, new Date(ftime))
+        date_future = new Date(ftime);
+        date_now = new Date();
+      
+        seconds1 = Math.floor((date_future - (date_now))/1000);
+        minutes1 = Math.floor(seconds1/60);
+        hours1 = Math.floor(minutes1/60);
+        days = Math.floor(hours1/24);
+        
+        hours = hours1-(days*24);
+        minutes = minutes1-(hours1*60);
+        seconds = seconds1-(minutes1*60);
+        console.log('FTIME: ', date_future)
+        console.log('date_now: ', date_now, 'days: ', days, 'hours: ', hours, 'minutes: ', minutes, 'seconds: ', seconds)
+      
+        let str = ''
+        if(days > 1) {
+          str += `${days} days`
+        }
+        else if(days == 1){
+          str += 'tomorrow'
+        } else {
+          if(hours > 0){
+            str += ` ${hours} hours,`
+          }
+          if(minutes > 0){
+            str += ` ${minutes} minutes,`
+          }
+          str += ` ${seconds.toFixed(0)} seconds`
+        }
+                document.getElementById("expiresdt").innerText =str;
+  },1000);

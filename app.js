@@ -60,7 +60,7 @@ app.use(session({
   store: seqSessionStore,
   resave: false,  // don't save session if unmodified
   saveUninitialized: false,  // don't create session until something stored
-  cookie: { maxAge: Date.now() + (30 * 86400 * 1000) }
+  cookie: { maxAge: Date.now() + (30 * 21400 * 1000) } //30 * 21400 * 1000 cookie maxAge set to 1 week.
 }));
 seqSessionStore.sync(); 
 //expose url to view
@@ -78,6 +78,7 @@ app.use ((req, res, next) => {
   // res.app.locals.userPermissions = req.session.userPermissions ?? []
   //req.app.locals.userPermissions = req.session?.user?.userPermissions ?? []
   global.authUser = req.session?.user ?? {}
+  res.app.locals.cookieMaxAge = req.session.cookie.maxAge;
   next();
 });
 ;
@@ -89,7 +90,7 @@ app.param('locale', function (req, res, next, id) {
 const i18n = require('./modules/i18n-express');
 app.use(i18n({
   translationsPath: path.join(__dirname, 'resources/locales'), // <--- use here. Specify translations files path.
-  siteLangs: ["en","fr"],
+  siteLangs: ["en","fr", "mr"],
   textsVarName: 'translation',
   paramLangName: 'lang'
 }));

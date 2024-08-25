@@ -135,10 +135,10 @@
                                 <form id="bulkactions">
                                   <div class="input-group">                                    
                                     <select class="input-sm form-control w-auto" placeholder="" name="action" >
-                                      <option value="">Choose Action</option>
-                                      <option value="delete">Delete</option>                                      
+                                      <option value=""><%= translation.admin.choose%></option>
+                                      <option value="delete"><%= translation.admin.delete%></option>                                      
                                     </select>
-                                    <button class="btn btn-primary btn-sm" type="submit" id="button-addon1">Submit</button>
+                                    <button class="btn btn-primary btn-sm" type="submit" id="button-addon1"><%= translation.admin.submit%></button>
                                   </div>
                                 </form>
                               </div>
@@ -196,15 +196,17 @@
                           <div class="row mb-2">
                             <div class="col-md-12">
                                 <div class="form-group">
-                                <label for="firstName" class="form-label">First Name</label>
-                                <input type="text" class="form-control" id="inp_name" data-label="First Name" data-required="true" placeholder="First Name" name="firstName" value="">
+                                  <% fname = translation.admin.first + ' ' + translation.admin.name;
+                                      lname = translation.admin.last + ' ' + translation.admin.name;%>
+                                <label for="firstName" class="form-label"><%= fname%></label>
+                                <input type="text" class="form-control" id="inp_name" data-label="<%= fname%>" data-required="true" placeholder="<%= fname%>" name="firstName" value="">
                               </div>
                             </div>  </div>
                             <div class="row mb-2">
                             <div class="col-md-12">
                                 <div class="form-group">
-                                <label for="lastName" class="form-label">Last Name</label>
-                                <input type="text" class="form-control" id="inp_lname" data-label="Last Name" data-required="true" placeholder="Last Name" name="lastName" value="">
+                                <label for="lastName" class="form-label"><%= lname%></label>
+                                <input type="text" class="form-control" id="inp_lname" data-label="<%= lname%>" data-required="true" placeholder="<%= lname%>" name="lastName" value="">
                               </div>
                             </div></div>
                             <div class="row mb-2">

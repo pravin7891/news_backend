@@ -52,7 +52,7 @@
                               </div>                         
                             
                               <div class="col-12">
-                                <button type="submit" class="btn btn-primary btn-sm">Submit</button>
+                                <button type="submit" class="btn btn-primary btn-sm"><%= translation.admin.submit%></button>
                               </div>
                             </form>
                           </div>
@@ -83,12 +83,12 @@
                                 <form id="bulkactions">
                                   <div class="input-group">                                    
                                     <select class="input-sm form-control w-auto" placeholder="" name="action" >
-                                      <option value="">Choose Action</option>
-                                      <option value="delete">Delete</option>
+                                      <option value=""><%= translation.admin.choose%></option>
+                                      <option value="delete"><%= translation.admin.delete%></option>
                                       <option value="make_draft">Make Draft</option>
                                       <option value="make_active">Make Active</option>
                                     </select>
-                                    <button class="btn btn-primary btn-sm" type="submit" id="button-addon1">Submit</button>
+                                    <button class="btn btn-primary btn-sm" type="submit" id="button-addon1"><%= translation.admin.submit%></button>
                                   </div>
                                 </form>  
                               </div>
@@ -105,12 +105,12 @@
                               <tr>
                                 <th><input type="checkbox" name="checkall" id="checkall" onClick="check_uncheck_checkbox(this.checked);" /></th>
                                 <th scope="col">ID #</th>
-                                <th scope="col">Title</th>
-                                <th scope="col">User</th>
-                                <th scope="col">Category</th>
-                                <th scope="col">Published On</th>
-                                <th scope="col">Active</th>
-                                <th scope="col">Actions</th>
+                                <th scope="col"><%= translation.admin.title%></th>
+                                <th scope="col"><%= translation.admin.user%></th>
+                                <th scope="col"><%= translation.admin.category%></th>
+                                <th scope="col"><%= translation.admin.publishedOn%></th>
+                                <th scope="col"><%= translation.admin.isActive%></th>
+                                <th scope="col"><%= translation.admin.actions%></th>
                               </tr>
                             </thead>
                               <tbody>
@@ -120,12 +120,12 @@
                                 <tr>
                                   <th><input type="checkbox" name="checkall" id="checkall" onClick="check_uncheck_checkbox(this.checked);" /></th>
                                   <th scope="col">ID #</th>
-                                  <th scope="col">Title</th>
-                                  <th scope="col">User</th>
-                                  <th scope="col">Category</th>
-                                  <th scope="col">Published On</th>
-                                  <th scope="col">Active</th>
-                                  <th scope="col">Actions</th>
+                                  <th scope="col"><%= translation.admin.title%></th>
+                                  <th scope="col"><%= translation.admin.user%></th>
+                                  <th scope="col"><%= translation.admin.category%></th>
+                                  <th scope="col"><%= translation.admin.publishedOn%></th>
+                                  <th scope="col"><%= translation.admin.isActive%></th>
+                                  <th scope="col"><%= translation.admin.actions%></th>
                                 </tr>
                               </tfoot>
                           </table>

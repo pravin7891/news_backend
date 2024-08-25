@@ -29,6 +29,7 @@ if (JSON.parse(localStorage.getItem('isNavbarVerticalCollapsed'))) {
 if (localStorage.getItem('theme') === 'dark') {
   document.documentElement.classList.add('dark');
 }
+var ftime = <%= locals.cookieMaxAge%>;
 </script>
 <style>
 a.icon{ cursor: pointer;}
