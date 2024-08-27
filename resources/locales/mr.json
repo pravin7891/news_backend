@@ -61,6 +61,12 @@
         "visitSite": "साइटला भेट द्या",
         "english": "इंग्रजी",
         "french": "फ्रेंच",
-        "marathi": "मराठी"
+        "marathi": "मराठी",
+        "news": "News",
+        "manage_categories": "श्रेण्या व्यवस्थापित करा",
+        "manage_news": "बातम्या व्यवस्थापित करा",
+        "edit_news": "बातम्या संपादित करा",
+        "editor": "संपादक",
+        "you_are_online": "तुम्ही ऑनलाइन आहात"
     }
 }

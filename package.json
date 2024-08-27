@@ -1,7 +1,7 @@
 {
-  "name": "mr-expressjs",
+  "name": "news-expressjs",
   "version": "1.0.0",
-  "description": "This README would normally document whatever steps are necessary to get your application up and running.",
+  "description": "This is News website in Express and Ejs. start with nodemon server.js",
   "main": "index.js",
   "scripts": {
     "start:dev": "nodemon server.js"

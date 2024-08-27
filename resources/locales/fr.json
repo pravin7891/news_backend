@@ -62,6 +62,12 @@
         "visitSite": "Visitez le site",
         "english": "Anglaise",
         "french": "Français",
-        "marathi": "Marathi"
+        "marathi": "Marathi",
+        "news": "News",
+        "manage_categories": "Gérer les catégories",
+        "manage_news": "Gérer les actualités",
+        "edit_news": "Modifier l'actualité",
+        "editor": "Éditeur",
+        "you_are_online": "Vous êtes en ligne"
     }
 }

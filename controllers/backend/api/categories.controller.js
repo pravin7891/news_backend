@@ -14,6 +14,7 @@ const getAllCategories = async (req,res,next) => {
             }
         })
     } catch (error) {
+        console.error(error);
         next(error)
     }
 }
@@ -34,6 +35,7 @@ const storeCategory = async (req, res, next) => {
             data: {}
         })
     } catch (error) {
+        console.error(error);
        next(error);
     }
 }
@@ -50,6 +52,7 @@ const applyBulkActionsCategories = async (req, res, next) => {
         }
         return res.status(200).json({ status: 1 }) 
     } catch (error) {
+        console.error(error);
         next(error); 
     }
 }

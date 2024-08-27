@@ -12,11 +12,11 @@ const getAll = async (page=1, perPage=15, sortOn='createdAt', sortBy='DESC') => 
         offset,
         limit: perPage,
         attributes:['id', 'name','slug', 'description', 'createdAt'],
-        include: [
-          { model: Report, as: "reports", attributes: [
-            [ Sequelize.fn('COUNT', Sequelize.col('reports.id')), 'reportsCount']
-          ] },
-        ], 
+        // include: [
+        //   { model: Report, as: "reports", attributes: [
+        //     [ Sequelize.fn('COUNT', Sequelize.col('reports.id')), 'reportsCount']
+        //   ] },
+        // ], 
         group: ['id'],
         subQuery: false        
       }

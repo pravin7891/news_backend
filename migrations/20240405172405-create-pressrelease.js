@@ -9,7 +9,7 @@ module.exports = {
         primaryKey: true,
         type: Sequelize.INTEGER
       },
-      reportId: {
+      userId: {
         type: Sequelize.INTEGER
       },
       title: {
@@ -31,6 +31,10 @@ module.exports = {
       updatedAt: {
         allowNull: false,
         type: Sequelize.DATE
+      },      
+      updatedBy: {
+        allowNull: false,
+        type: Sequelize.INTEGER
       }
     });
   },

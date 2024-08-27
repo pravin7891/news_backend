@@ -10,6 +10,7 @@ const { getAllCategories, applyBulkActionsCategories, storeCategory} = require('
 const { getUsers, createUser, applyBulkActionsUsers } = require('../controllers/backend/api/users.controller');
 const profileController = require('../controllers/backend/api/profile.controller');
 const prApiController = require('../controllers/backend/api/pr.controller');
+const newsApiController = require('../controllers/backend/api/news.controller');
 const sitemapApiController = require('../controllers/backend/api/sitemap.controller');
 const uploadsApiController = require('../controllers/backend/api/uploads.controller');
 const { getRoles, storeRole, storePermission, getPermissions, assignPermissionsToRoles, applyBulkActions:applyBulkActionsAcl} = require('../controllers/backend/api/acl.controller');
@@ -28,6 +29,12 @@ adminApiRouter.route('/permissions').get(getPermissions).post(storePermission);
 adminApiRouter.route('/users').get(getUsers).post(createUser);
 adminApiRouter.put('/users/bulkActions', applyBulkActionsUsers);
 
+//News
+adminApiRouter.route('/news')
+                .get(newsApiController.getAllNews)
+                .post(upload.single('featuredImage'), newsApiController.addNews);
+adminApiRouter.route('/news/:id').get(newsApiController.getNews)
+                .post(upload.single('featuredImage'), newsApiController.updateNews);
 //Pressreleases
 adminApiRouter.route('/pressreleases')
                 .get(prApiController.getAllPressreleases)

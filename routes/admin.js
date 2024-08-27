@@ -6,6 +6,7 @@ const { listViewHandler, addViewHandler, editViewHandler } = require('../control
 const { aclViewHandler } = require('../controllers/backend/acl.controller');
 const { usersViewHandler } = require('../controllers/backend/users.controller');
 const prController = require('../controllers/backend/pr.controller');
+const newsController = require('../controllers/backend/news.controller');
 const sitemapController = require('../controllers/backend/sitemap.controller');
 const commonController = require('../controllers/backend/common.controller');
 
@@ -20,9 +21,13 @@ adminRouter.get('/acl', aclViewHandler);
 adminRouter.get('/users', usersViewHandler);
 
 //Reports
-adminRouter.get('/reports', listViewHandler);
-adminRouter.get('/reports/add', addViewHandler);
-adminRouter.get('/reports/edit', editViewHandler);
+// adminRouter.get('/reports', listViewHandler);
+// adminRouter.get('/reports/add', addViewHandler);
+// adminRouter.get('/reports/edit', editViewHandler);
+//News
+adminRouter.get('/news', newsController.listViewHandler);
+adminRouter.get('/news/add', newsController.addViewHandler);
+adminRouter.get('/news/edit', newsController.editViewHandler);
 
 //Press Releases
 adminRouter.get('/pressreleases', prController.listViewHandler);
