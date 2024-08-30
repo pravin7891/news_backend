@@ -1,4 +1,4 @@
-exports.homeViewHandler = async(req,res) => {
+export const homeViewHandler = async(req,res) => {
     try {
         if (req.session.views) {
             req.session.views++
@@ -15,14 +15,14 @@ exports.homeViewHandler = async(req,res) => {
         next(error);
     }
 } 
-exports.contactFormViewHandler = async(req,res) => {
+export const contactFormViewHandler = async(req,res) => {
     try {
         
     } catch (error) {
         next(error); 
     }
 } 
-exports.aboutUsViewHandler = async(req,res) => {
+export const aboutUsViewHandler = async(req,res) => {
     try {
         
     } catch (error) {

@@ -5,6 +5,6 @@ const checkPermission = (permission) => {
 
     return authUser.userPermissions.includes(permission);
 }
-module.exports = {
+export  {
     checkRole, checkPermission
 }

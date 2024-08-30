@@ -1,6 +1,8 @@
-const { News, UploadedFile } = require('.');
-const { Op } = require("sequelize");
-const isEmpty = require('../validations/isEmpty');
+"use strict";
+import db from "./index.js";
+const { sequelize } = db;
+import { Op } from "sequelize";
+import isEmpty from "../validations/isEmpty.js";
 
 const getAllNews = async (s='', page=1, perPage=15, sortOn='pubDate', sortBy='DESC') => {
   try {
@@ -18,7 +20,7 @@ const getAllNews = async (s='', page=1, perPage=15, sortOn='pubDate', sortBy='DE
     const offset = (page - 1) * perPage;
     const options = {
       include: [
-        { model: UploadedFile, as: "files"},
+        { model: sequelize.models.UploadedFile, as: "files"},
       ],
       order: [
         [sortOn, sortBy.toUpperCase()]
@@ -95,6 +97,6 @@ const bulkUpdateByIds = async (ids, updateObj) => {
     });
   } finally {}
 }
-module.exports = {
+export  {
   getAllNews, storeNews, getNews, getNewsByReportId, updateNews,  bulkDeleteByIds, bulkUpdateByIds
 }

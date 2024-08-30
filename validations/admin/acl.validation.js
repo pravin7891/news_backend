@@ -26,6 +26,6 @@ const storePermissionFormValidation = (data) => {
         errors
     }
 }
-module.exports = {
+export  {
     storeRoleFormValidation, storePermissionFormValidation
 }

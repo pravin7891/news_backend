@@ -3,7 +3,7 @@ const {
   Model
 } = require('sequelize');
 const {Report} = require('./index');
-module.exports = (sequelize, DataTypes) => {
+export  (sequelize, DataTypes) => {
   class Category extends Model {
     /**
      * Helper method for defining associations.

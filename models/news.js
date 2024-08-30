@@ -2,7 +2,7 @@
 const {
   Model
 } = require('sequelize');
-module.exports = (sequelize, DataTypes) => {
+export  (sequelize, DataTypes) => {
   class News extends Model {
     /**
      * Helper method for defining associations.

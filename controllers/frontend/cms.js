@@ -1,8 +1,9 @@
-const { sendEmail } = require('../../services/email.service');
-exports.policy = (req, res) => {
+import { sendEmail } from '../../services/email.service.js';
+
+export const policy = (req, res) => {
     console.log('INSIDE POLICY ROUTE'); res.end()
 }
-exports.reportView = async (req, res) => {
+export const reportView = async (req, res) => {
     try {
         const subject = "Welcome to MR app";
         const templateString = "<b>Welcome, <%=name%></b><p>This is welcome email to you.</p>";

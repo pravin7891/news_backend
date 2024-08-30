@@ -1,5 +1,5 @@
 const { Sequelize, Category, Report } = require('.');
-const { Op } = require("sequelize");
+import { Op } from "sequelize";
 
 const getAll = async (page=1, perPage=15, sortOn='createdAt', sortBy='DESC') => {
     try {
@@ -48,6 +48,6 @@ const bulkDeleteByIds = async (ids=[]) => {
   } finally {}
 }
 
-module.exports = {
+export  {
   getAll, createCategory, bulkDeleteByIds
 }

@@ -1,6 +1,6 @@
 const prService = require('../../models/pr.repository');
 
-exports.listViewHandler = async(req, res, next) => {
+export const listViewHandler = async(req, res, next) => {
     try {
         res.render('admin/pr/list', { title: `Manage Press Releases`})
     } catch (error) {
@@ -14,7 +14,7 @@ exports.listViewHandler = async(req, res, next) => {
  * @param {*} res 
  * @param {*} next 
  */
-exports.addViewHandler = (req, res, next) => {
+export const addViewHandler = (req, res, next) => {
     try {
         res.render('admin/pr/add', { title: `Add Press Release`})
     } catch (error) {
@@ -27,7 +27,7 @@ exports.addViewHandler = (req, res, next) => {
  * @param {*} res 
  * @param {*} next 
  */
-exports.editViewHandler = async (req, res, next) => {
+export const editViewHandler = async (req, res, next) => {
     try {
         const pr = await prService.getPressrelease(req.query.id, true); // second param whether to include image
         const pressrelease = { ...pr.dataValues } 

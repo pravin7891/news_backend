@@ -15,6 +15,6 @@ const reportsListViewHandler = async(req,res) => {
     }
 } 
 
-module.exports = {
+export {
     reportViewHandler, reportsListViewHandler
 }

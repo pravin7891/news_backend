@@ -6,4 +6,4 @@ const isEmpty = (str) => {
            || (Array.isArray(str) && str.length == 0)
 }
 
-module.exports = isEmpty;
+export default isEmpty;

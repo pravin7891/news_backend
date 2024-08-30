@@ -1,6 +1,6 @@
 const aclService = require('../../models/acl.repository');
 
-exports.categoriesListViewHandler = async(req, res, next) => {
+export const categoriesListViewHandler = async(req, res, next) => {
     try {
         if(await aclService.checkPermission(req.session.user.id, 'manage_categories')){
             res.render('admin/categories-list', { title: `${req.i18n_texts.admin.profile}`})

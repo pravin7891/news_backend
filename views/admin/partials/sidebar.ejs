@@ -89,6 +89,11 @@
           </a>
         </li>
       </ul>    -->
+      <a class="nav-link  <% if(originalUrl.endsWith('/agencies')){%>sidebar-link-active<%}%>" href="/admin/agencies"  aria-controls="agencies">
+        <div class="d-flex align-items-center">
+          <span class="material-symbols-outlined">article</span>
+            <span class="nav-link-text ps-1"><%= translation.admin.agencies%></span></div>
+      </a> 
       <!-- Main nav link 2--> 
       <a class="nav-link  <% if(originalUrl.endsWith('/news')){%>sidebar-link-active<%}%>" href="/admin/news"  aria-controls="news">
         <div class="d-flex align-items-center">

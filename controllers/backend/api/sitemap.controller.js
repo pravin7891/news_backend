@@ -130,6 +130,6 @@ const applyBulkActions = async (req,res,next) => {
        next(error);
     }
 }
-module.exports = {
+export  {
     getAllSitemaps, generateSitemap, applyBulkActions
 }

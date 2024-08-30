@@ -15,6 +15,6 @@ const uploadAssets = async (req, res, next) => {
     }
 } 
 
-module.exports = {
+export  {
     uploadAssets
 }

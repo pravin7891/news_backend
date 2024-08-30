@@ -1,6 +1,8 @@
-const { UploadedFile } = require('.');
-const { Op } = require("sequelize");
-const isEmpty = require('../validations/isEmpty');
+"use strict";
+import db from "./index.js";
+const { sequelize } = db;
+import { Op } from "sequelize";
+import isEmpty from "../validations/isEmpty.js";
 
 const getAllUploadedFiles = async (s='', page=1, perPage=15) => {
   try {
@@ -18,40 +20,40 @@ const getAllUploadedFiles = async (s='', page=1, perPage=15) => {
     const offset = (page - 1) * perPage;
     const options = {
           }
-    const resultCount = await UploadedFile.count({
+    const resultCount = await sequelize.models.UploadedFile.count({
       where
     });
     options.where = where; 
-    const list = await UploadedFile.findAll(options); 
+    const list = await sequelize.models.UploadedFile.findAll(options); 
     return { list, totalCount: resultCount};
   } finally {}
 }
 
 const getUploadedFile = async (id) => {
     try {
-      return await UploadedFile.findByPk(id); 
+      return await sequelize.models.UploadedFile.findByPk(id); 
     } finally {}
 }
 const getUploadedFileByReportId = async (reportId) => {
   try {
-    return await UploadedFile.findOne({ 
+    return await sequelize.models.UploadedFile.findOne({ 
       where: { reportId } }); 
   } finally {}
 }
 const storeUploadedFile = async (createObj) => {
   try {
-    return await UploadedFile.create(createObj); 
+    return await sequelize.models.UploadedFile.create(createObj); 
   } finally {}
 }
 const updateUploadedFile = async (id, updateObj) => {
   try {
-    await UploadedFile.destroy({
+    await sequelize.models.UploadedFile.destroy({
       where: {
         uploadableId: id,
         uploadableType: 'pressrelease'
       },
     });
-    return await UploadedFile.update(updateObj, {
+    return await sequelize.models.UploadedFile.update(updateObj, {
       where: {
         id
       }
@@ -60,7 +62,7 @@ const updateUploadedFile = async (id, updateObj) => {
 }
 const deleteUploadedByIds = async (uploadableIds=[], uploadableType) => {
   try {
-    return await UploadedFile.destroy({
+    return await sequelize.models.UploadedFile.destroy({
       where: {
         uploadableId: {
           [Op.in]: ids
@@ -71,6 +73,6 @@ const deleteUploadedByIds = async (uploadableIds=[], uploadableType) => {
   } finally {}
 }
 
-module.exports = {
+export  {
   getAllUploadedFiles, storeUploadedFile, getUploadedFile, getUploadedFileByReportId, updateUploadedFile, deleteUploadedByIds
 }

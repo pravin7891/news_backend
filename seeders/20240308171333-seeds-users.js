@@ -1,7 +1,7 @@
 'use strict';
 const bcrypt = require('bcrypt');
 /** @type {import('sequelize-cli').Migration} */
-module.exports = {
+export  {
   async up (queryInterface, Sequelize) {
     /**
      * Add seed commands here.

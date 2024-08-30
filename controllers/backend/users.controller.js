@@ -1,6 +1,6 @@
 const reportService = require('../../models/reports.repository');
 
-exports.usersViewHandler = async(req, res, next) => {
+export const usersViewHandler = async(req, res, next) => {
     try {
         res.render('admin/users/users-list', { title: `Manage Users`})
     } catch (error) {

@@ -1,6 +1,6 @@
 //const prService = require('../../models/pr.repository');
 
-exports.viewAssetsHandler = async(req, res, next) => {
+export const viewAssetsHandler = async(req, res, next) => {
     try {
         console.log('req.translation,', req.session.user);
         const { manage, uploads, ...rest} = req.i18n_texts.admin;

@@ -105,6 +105,6 @@ const applyBulkActions = async (req,res,next) => {
        next(error);
     }
 }
-module.exports = {
+export  {
     getAllReports, addReport, applyBulkActions, updateReport
 }

@@ -1,5 +1,5 @@
 const {Role, Permission, RolesPermissions } = require('.');
-const { Op } = require("sequelize");
+import { Op } from "sequelize";
 const isEmpty = require('../validations/isEmpty');
 const { getUserByPk, getUserACLPermissions } = require('./users.repository');
 
@@ -152,7 +152,7 @@ const checkPermission = async (userId, permission) => {
     return permsNames.includes(permission)
   } finally {}
 }
-module.exports = {
+export  {
   getRole,
   getRoleByName,
   getAllRoles, 

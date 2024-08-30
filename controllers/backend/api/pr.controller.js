@@ -149,6 +149,6 @@ const applyBulkActions = async (req,res,next) => {
        next(error);
     }
 }
-module.exports = {
+export  {
     getAllPressreleases, addPressrelease, getPressrelease, applyBulkActions, updatePressrelease
 }

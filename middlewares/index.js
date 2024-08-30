@@ -26,6 +26,6 @@ const requiresAuthorization = (req,res,next) => {
     //Check permissions here
 }
 
-module.exports = {
+export {
     requiresAuthentication, requiresNoAuthentication, requiresAuthorization
 }

@@ -1,5 +1,5 @@
 const {Report, Category, User, ReportMeta} = require('.');
-const { Op } = require("sequelize");
+import { Op } from "sequelize";
 const isEmpty = require('../validations/isEmpty');
 
 const getReport = async (id) => {
@@ -136,7 +136,7 @@ const bulkUpdateByIds = async (ids, updateObj) => {
     });
   } finally {}
 }
-module.exports = {
+export  {
   getReport,
   getReportMeta,
   getReportBySlug,

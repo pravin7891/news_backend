@@ -1,28 +1,17 @@
-const userService = require('../../models/users.repository');
-const bcrypt = require('bcrypt');
+import { HTTP_STATUS }  from '../../constants/index.js';
+import * as userService from '../../models/users.repository.js';
+ import bcrypt from "bcrypt";
+import { errorUnAuthorized } from '../../utils/responses.js';
 
-exports.loginViewHandler = async(req,res) => {
-    try {
-        let data={
-            // error: req.session?.error ?? "",
-            // success: req.session?.success ?? "",
-            title: `Login to ${process.env.APP_NAME}`
-        }
-        res.render('admin/login', data);
-        res.app.locals.errorMessage = '';
-        res.app.locals.successMessage = '';
-    } catch (error) {
-        next(error); 
-    }
-} 
-exports.loginHandler = async(req,res, next) => {
+const loginHandler = async(req,res, next) => {
     try {
         const user = await userService.getUserByEmail(req.body.email);
         if(user){
             const isValid = await bcrypt.compare(req.body.password, user.password);
             if(!isValid){
-                res.app.locals.errorMessage = 'Incorrect username or password';
-                return res.redirect('/auth/slk/secure/login');
+                //res.app.locals.errorMessage = ;
+                return res.status(HTTP_STATUS.UNAUTHORIZED)
+                          .json(errorUnAuthorized('Incorrect username or password'));
             }
             const { password, ...rest } = user.dataValues;
             //delete user.password;
@@ -37,24 +26,16 @@ exports.loginHandler = async(req,res, next) => {
             // req.session.userPermissions = perms;
             return res.redirect('/admin/dashboard');
         } else {
-            res.app.locals.errorMessage = 'Incorrect username or password';
-            return res.redirect('/auth/slk/secure/login');
+            //res.app.locals.errorMessage = ;
+            return res.status(HTTP_STATUS.UNAUTHORIZED)
+                      .json(errorUnAuthorized('Incorrect username or password'));
         }
     } catch (error) {
         next(error); 
     }
 } 
-exports.forgotPasswordViewHandler = async(req,res) => {
-    try {
-        res.render('admin/login', { title: `Login to ${process.env.APP_NAME}`})
-    } catch (error) {
-        next(error); 
-    }
-} 
-exports.resetPasswordHandler = async(req,res) => {
-    try {
-        res.render('admin/login', { title: `Login to ${process.env.APP_NAME}`})
-    } catch (error) {
-        next(error); 
-    }
-} 
+
+
+export {
+    loginHandler
+}

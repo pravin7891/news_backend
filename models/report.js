@@ -4,7 +4,7 @@ const {
 } = require('sequelize');
 const dayjs = require('dayjs');
 
-module.exports = (sequelize, DataTypes) => {
+export  (sequelize, DataTypes) => {
   class Report extends Model {
     /**
      * Helper method for defining associations.

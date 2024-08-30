@@ -3,7 +3,7 @@ const {
   Model
 } = require('sequelize');
 const pressrelease = require('./pressrelease');
-module.exports = (sequelize, DataTypes) => {
+export  (sequelize, DataTypes) => {
   const uppercaseFirst = str => `${str[0].toUpperCase()}${str.substr(1)}`;
   class UploadedFile extends Model {
     /**

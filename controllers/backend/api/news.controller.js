@@ -1,11 +1,14 @@
 /**
  * Handle API for Backend for News module
  */
-const ejs = require('ejs');
-const {unlink} = require('node:fs')
-const newsService = require('../../../models/news.repository');
-const uploadedFilesService = require('../../../models/uploadedfile.repository');
-const {addPrFormValidation} = require('../../../validations/admin/cms.validation');
+import ejs from "ejs";
+import { unlink } from "node:fs";
+import * as newsService from "../../../models/news.repository.js";
+// const newsService = require('../../../models/news.repository');
+import * as uploadedFilesService from "../../../models/uploadedfile.repository.js";
+// const uploadedFilesService = require('../../../models/uploadedfile.repository');
+// const {addPrFormValidation} = require('../../../validations/admin/cms.validation');
+import { addPrFormValidation } from "../../../validations/admin/cms.validation.js";
 
 const getAllNews = async (req,res,next) => {
     try {
@@ -149,6 +152,6 @@ const applyBulkActions = async (req,res,next) => {
        next(error);
     }
 }
-module.exports = {
+export {
     getAllNews, addNews, getNews, applyBulkActions, updateNews
 }

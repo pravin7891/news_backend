@@ -1,5 +1,5 @@
-const { isEmail } = require('validator');
-const isEmpty = require('../isEmpty');
+import isEmail from 'validator/lib/isEmail';
+import isEmpty from '../isEmpty.js';
 
 const storeUserFormValidation = (data) => {
     const { firstName, lastName, email, password } = data;
@@ -14,6 +14,6 @@ const storeUserFormValidation = (data) => {
         errors
     }
 }
-module.exports = {
+export  {
     storeUserFormValidation
 }

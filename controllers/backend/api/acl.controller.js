@@ -114,6 +114,6 @@ const assignPermissionsToRoles = async (req,res,next) => {
     }
 }
 
-module.exports = {
+export  {
     getRoles, getPermissions, storeRole, storePermission, applyBulkActions, assignPermissionsToRoles
 }

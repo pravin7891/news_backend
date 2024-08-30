@@ -1,21 +1,31 @@
-const express = require('express');
+// const express = require('express');
+//
+import express from "express";
 const app = express();
-const bodyParser = require('body-parser');
-const siteRouter = require('./routes/site');
-const adminRouter = require('./routes/admin');
-const adminApiRouter = require('./routes/api.admin');
-const authRouter = require('./routes/auth');
-require('dotenv').config();
-const helper = require('./resources/utils');
-const aclHelper = require('./resources/utils/acl_helper');
-const {staticRoutes} = require('./routes/customRoutes');
-const path = require('path');
-const session = require('express-session');
-var SequelizeStore = require("connect-session-sequelize")(session.Store);
-const { createLogger, format, transports } = require('winston');
+// const bodyParser = require('body-parser');
+import bodyParser from "body-parser";
+import {siteRouter} from './routes/site.js';
+// const siteRouter = require('./routes/site');
+// const adminRouter = require('./routes/admin');
+// const adminApiRouter = require('./routes/api.admin');
+import adminApiRouter from "./routes/api.admin.js";
+// const authRouter = require('./routes/auth');
+import authRouter from "./routes/auth.js";
+//require('dotenv').config();
+import { configDotenv } from "dotenv";
+configDotenv()
+// const helper = require('./resources/utils');
+import * as helper from "./resources/utils/index.js";
+import * as aclHelper from './resources/utils/acl_helper.js';
+import {Routes} from './routes/customRoutes.js';
+import path from "path";
+import session from 'express-session';
+// import SequelizeStore from "connect-session-sequelize"; //(session.Store);
+import { createLogger, format, transports} from 'winston';
 const {combine, printf, timestamp, metadata} = format;
 //initialize Database
-const {sequelize} = require('./models');
+import db from "./models/index.js";
+const { sequelize } = db;
 (async function(){
   try {
   await sequelize.authenticate();
@@ -25,7 +35,7 @@ const {sequelize} = require('./models');
 }
 })();
 
-const { requiresAuthentication, requiresNoAuthentication } = require('./middlewares')
+import { requiresAuthentication, requiresNoAuthentication } from './middlewares/index.js';
 const loggerFormat = printf(({level, message, timestamp, ...metadata}) =>{
   let msg =   `{timestamp: ${timestamp} level: ${level} message: ${message}}`;
   if(metadata){
@@ -47,23 +57,23 @@ global.logger = createLogger({
   ]
 })
 //app.use(express.static('public'));
-app.use('/static/', express.static( __dirname + '/public/static' ));
-app.use('/plugins/', express.static( __dirname + '/public/plugins' ));
-app.use('/assets/', express.static( __dirname + '/public/assets' ));
-app.use('/sitemaps/', express.static( __dirname + '/public/sitemaps' ));
+app.use('/static/', express.static( import.meta.dirname + '/public/static' ));
+app.use('/plugins/', express.static( import.meta.dirname + '/public/plugins' ));
+app.use('/assets/', express.static( import.meta.dirname + '/public/assets' ));
+app.use('/sitemaps/', express.static( import.meta.dirname + '/public/sitemaps' ));
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
-const seqSessionStore = new SequelizeStore({
-  db: sequelize,
-});
+// const seqSessionStore = new SequelizeStore({
+//   db: sequelize,
+// });
 app.use(session({
   secret: 'hfs@3fg5ikhdFvbhjFGb',  // a secret string used to sign the session ID cookie
-  store: seqSessionStore,
+  // store: seqSessionStore,
   resave: false,  // don't save session if unmodified
   saveUninitialized: false,  // don't create session until something stored
   cookie: { maxAge: Date.now() + (30 * 21400 * 1000) } //30 * 21400 * 1000 cookie maxAge set to 1 week.
 }));
-seqSessionStore.sync(); 
+// seqSessionStore.sync(); 
 //expose url to view
 app.use ((req, res, next) => {
   let baseUrl = '';
@@ -88,26 +98,26 @@ app.use ((req, res, next) => {
 app.param('locale', function (req, res, next, id) {
     res.locals.locale = id;
   });
-const i18n = require('./modules/i18n-express');
-app.use(i18n({
-  translationsPath: path.join(__dirname, 'resources/locales'), // <--- use here. Specify translations files path.
-  siteLangs: ["en","fr", "mr"],
-  textsVarName: 'translation',
-  paramLangName: 'lang'
-}));
+// const i18n = require('./modules/i18n-express');
+// app.use(i18n({
+//   translationsPath: path.join(import.meta.dirname, 'resources/locales'), // <--- use here. Specify translations files path.
+//   siteLangs: ["en","fr", "mr"],
+//   textsVarName: 'translation',
+//   paramLangName: 'lang'
+// }));
 app.locals.utils = helper;
 app.locals.aclHelper = aclHelper;
-app.locals.routes = staticRoutes;
-app.set('views', __dirname + '/views')
+app.locals.routes = Routes;
+app.set('views', import.meta.dirname + '/views')
 app.set('view engine', 'ejs');
 //Register your routes
 app.use('/', siteRouter);
 app.locals.errorMessage = '';
 app.locals.successMessage = '';
-app.use('/auth/',requiresNoAuthentication, authRouter);
+app.use('/api/auth/',requiresNoAuthentication, authRouter);
 
-app.use('/admin/', requiresAuthentication, adminRouter);
-app.use('/ausr/api/', requiresAuthentication, adminApiRouter);
+// app.use('/admin/', requiresAuthentication, adminRouter);
+app.use('/api/ausr/', requiresAuthentication, adminApiRouter);
 // app.locals.ADMINURL = 
 //error handling
 function logErrors (err, req, res, next) {
@@ -124,4 +134,4 @@ function errorHandler (err, req, res, next) {
 }
 app.use(logErrors)
 app.use(errorHandler)
-module.exports = app;
+export default app;

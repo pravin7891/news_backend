@@ -12,6 +12,6 @@ const storeCategoryFormValidation = (data) => {
         errors
     }
 }
-module.exports = {
+export  {
     storeCategoryFormValidation
 }

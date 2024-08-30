@@ -1,8 +1,8 @@
 'use strict';
-const {
+import {
   Model
-} = require('sequelize');
-const { trim } = require('validator');
+} from 'sequelize';
+import validator from 'validator';
 module.exports = (sequelize, DataTypes) => {
   class User extends Model {
     /**
@@ -30,7 +30,7 @@ module.exports = (sequelize, DataTypes) => {
     fullName: {
       type: DataTypes.VIRTUAL,
       get() {
-        return trim(`${this.firstName} ${this.lastName ?? ''}`);
+        return validator.trim(`${this.firstName} ${this.lastName ?? ''}`);
       },
       set(value) {
         throw new Error('Do not try to set the `fullName` value!');

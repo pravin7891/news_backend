@@ -13,6 +13,6 @@ const getProfile = async (req, res, next) => {
     }
 } 
 
-module.exports = {
+export  {
     getProfile
 }

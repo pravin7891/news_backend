@@ -1,6 +1,6 @@
 const newsService = require('../../models/news.repository');
 
-exports.listViewHandler = async(req, res, next) => {
+export const listViewHandler = async(req, res, next) => {
     try {
         res.render('admin/news/list', { title: `Manage News`})
     } catch (error) {
@@ -14,7 +14,7 @@ exports.listViewHandler = async(req, res, next) => {
  * @param {*} res 
  * @param {*} next 
  */
-exports.addViewHandler = (req, res, next) => {
+export const addViewHandler = (req, res, next) => {
     try {
         res.render('admin/news/add', { title: `Add News`})
     } catch (error) {
@@ -27,7 +27,7 @@ exports.addViewHandler = (req, res, next) => {
  * @param {*} res 
  * @param {*} next 
  */
-exports.editViewHandler = async (req, res, next) => {
+export const editViewHandler = async (req, res, next) => {
     try {
         const nObj = await newsService.getNews(req.query.id, true); // second param whether to include image
         const news = { ...nObj.dataValues } 

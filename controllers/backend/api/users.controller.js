@@ -62,6 +62,6 @@ const applyBulkActionsUsers = async (req, res, next) => {
         next(error); 
     }
 }
-module.exports = {
+export  {
     getUsers, createUser, applyBulkActionsUsers
 }

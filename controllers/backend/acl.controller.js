@@ -1,6 +1,6 @@
 const reportService = require('../../models/reports.repository');
 
-exports.aclViewHandler = async(req, res, next) => {
+export const aclViewHandler = async(req, res, next) => {
     try {
         const { manage, acl, ...rest} = req.i18n_texts.admin;
         res.render('admin/acl', { title: `${manage} ${acl}`})

@@ -1,7 +1,7 @@
-const nodemailer = require('nodemailer');
-const ejs = require('ejs');
+import nodemailer from "nodemailer";
+import ejs from "ejs";
 
-exports.sendEmail = async (to, subject, templateString, data, attachments=[]) => {
+export const sendEmail = async (to, subject, templateString, data, attachments=[]) => {
     let config = {
         pool: true,
         host: process.env.SMTP_EMAIL_HOST,

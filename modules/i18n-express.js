@@ -46,7 +46,7 @@ function loadLangJSONFiles (langPath, defaultLang) {
   return i18n;
 }
 
-exports = module.exports = function (opts) {
+exports = export  function (opts) {
   var i18nTranslations = [];
   var translationsPath = opts.translationsPath || 'i18n';
   var cookieLangName = opts.cookieLangName || 'ulang';

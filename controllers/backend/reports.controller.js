@@ -1,6 +1,6 @@
 const reportService = require('../../models/reports.repository');
 
-exports.listViewHandler = async(req, res, next) => {
+export const listViewHandler = async(req, res, next) => {
     try {
         res.render('admin/reports/list', { title: `Manage Reports`})
     } catch (error) {
@@ -14,7 +14,7 @@ exports.listViewHandler = async(req, res, next) => {
  * @param {*} res 
  * @param {*} next 
  */
-exports.addViewHandler = (req, res, next) => {
+export const addViewHandler = (req, res, next) => {
     try {
         res.render('admin/reports/add', { title: `Add Report`})
     } catch (error) {
@@ -27,7 +27,7 @@ exports.addViewHandler = (req, res, next) => {
  * @param {*} res 
  * @param {*} next 
  */
-exports.editViewHandler = async (req, res, next) => {
+export const editViewHandler = async (req, res, next) => {
     try {
         const report = await reportService.getReport(req.query.id);
         const reportMeta = await reportService.getReportMeta(report.id);

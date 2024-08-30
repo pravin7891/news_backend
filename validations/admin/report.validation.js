@@ -1,5 +1,6 @@
-const validator = require('validator')
-const isEmpty = require('../isEmpty');
+import validator from 'validator';
+import isEmpty from '../isEmpty.js';
+
 const addReportFormValidation = (data) => {
     const { title, slug, infoTitle, keyword, categoryId, 
         authors, studyPeriod, pubDate, 
@@ -36,6 +37,6 @@ const addReportFormValidation = (data) => {
         errors
     }
 }
-module.exports = {
+export  {
     addReportFormValidation
 }

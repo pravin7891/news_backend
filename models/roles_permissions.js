@@ -2,7 +2,7 @@
 const {
   Model
 } = require('sequelize');
-module.exports = (sequelize, DataTypes) => {
+export  (sequelize, DataTypes) => {
   class RolesPermissions extends Model {
     /**
      * Helper method for defining associations.

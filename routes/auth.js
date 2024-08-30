@@ -1,10 +1,13 @@
-const express = require('express');
+"use strict"
+import express from "express";
 const authRouter = express.Router();
-const {loginViewHandler, loginHandler, forgotPasswordViewHandler, resetPasswordHandler} = require('../controllers/auth');
-authRouter.route('/slk/secure/login')
-          .get(loginViewHandler)
-          .post(loginHandler);
-authRouter.get('/forgot-password', forgotPasswordViewHandler);
-authRouter.post('/reset-password', resetPasswordHandler);
+import { 
+    loginHandler, 
+    } from "../controllers/auth/index.js";
 
-module.exports = authRouter;
+authRouter.route('/login')
+          .post(loginHandler);
+// authRouter.get('/forgot-password', forgotPasswordViewHandler);
+// authRouter.post('/reset-password', resetPasswordHandler);
+
+export default authRouter;

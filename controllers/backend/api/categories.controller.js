@@ -56,6 +56,6 @@ const applyBulkActionsCategories = async (req, res, next) => {
         next(error); 
     }
 }
-module.exports = {
+export  {
     getAllCategories, storeCategory, applyBulkActionsCategories
 }

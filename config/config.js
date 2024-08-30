@@ -11,7 +11,7 @@ let config = {
     seederStorageTableName: "sequelize_seeds"
 };
 
-module.exports = {
+export  {
     development: config,
     test: config,
     production: config

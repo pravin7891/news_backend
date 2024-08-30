@@ -1,5 +1,5 @@
 const { Pressrelease, UploadedFile } = require('.');
-const { Op } = require("sequelize");
+import { Op } from "sequelize";
 const isEmpty = require('../validations/isEmpty');
 
 const getAllPressreleases = async (s='', page=1, perPage=15, sortOn='pubDate', sortBy='DESC') => {
@@ -94,6 +94,6 @@ const bulkUpdateByIds = async (ids, updateObj) => {
     });
   } finally {}
 }
-module.exports = {
+export  {
   getAllPressreleases, storePressrelease, getPressrelease, getPressreleaseByReportId, updatePressrelease,  bulkDeleteByIds, bulkUpdateByIds
 }

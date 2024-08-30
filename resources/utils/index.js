@@ -1,4 +1,4 @@
-const { Routes } = require('../../routes/customRoutes');
+import { Routes } from '../../routes/customRoutes.js';
 
 const stripTags = (input, allowed=[]) => {
     return input.replace( new RegExp( `\\s*<(?!\/?\\b(${allowed.join('|')})\\b)[^>]+>\\s*`, 'gmi' ), '');
@@ -61,6 +61,6 @@ function reverse(name, obj) {
         return obj[c] ? '/' + obj[c] : ""; 
     }); 
 }
-module.exports = {
+export  {
     stripTags, getDateString, reverse, ucfirst, singularize, formatBytes
 }

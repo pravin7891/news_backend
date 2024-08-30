@@ -1,6 +1,7 @@
-const { isEmail, isNumeric } = require('validator');
-const { User, Role, Permission } = require('.');
-const { Op } = require("sequelize");
+import validator from 'validator';
+import db from "./index.js";
+const { User, Role, Permission } = db.sequelize.models;
+import { Op } from "sequelize";
 
 const getAllUsers = async () => {
   try {
@@ -81,6 +82,6 @@ const bulkDeleteByIds = async (ids=[]) => {
     });
   } finally {}
 }
-module.exports = {
+export  {
   getAllUsers, storeUser, getUserByPk, getUserByEmail, bulkDeleteByIds, getUserACLPermissions, getUserProfile
 }
