@@ -11,21 +11,21 @@ import {siteRouter} from './routes/site.js';
 import adminApiRouter from "./routes/api.admin.js";
 // const authRouter = require('./routes/auth');
 import authRouter from "./routes/auth.js";
-//require('dotenv').config();
-import { configDotenv } from "dotenv";
-configDotenv()
+import 'dotenv/config';
 // const helper = require('./resources/utils');
 import * as helper from "./resources/utils/index.js";
 import * as aclHelper from './resources/utils/acl_helper.js';
 import {Routes} from './routes/customRoutes.js';
 import path from "path";
 import session from 'express-session';
+import "./passport.js";
 // import SequelizeStore from "connect-session-sequelize"; //(session.Store);
 import { createLogger, format, transports} from 'winston';
 const {combine, printf, timestamp, metadata} = format;
 //initialize Database
-import db from "./models/index.js";
-const { sequelize } = db;
+import obj from "./models/indexEs6.js";
+const { sequelize } = await obj;
+// console.log("DB:" , await obj);
 (async function(){
   try {
   await sequelize.authenticate();
@@ -35,7 +35,7 @@ const { sequelize } = db;
 }
 })();
 
-import { requiresAuthentication, requiresNoAuthentication } from './middlewares/index.js';
+import { requiresJWTAuthentication } from './middlewares/index.js';
 const loggerFormat = printf(({level, message, timestamp, ...metadata}) =>{
   let msg =   `{timestamp: ${timestamp} level: ${level} message: ${message}}`;
   if(metadata){
@@ -114,10 +114,10 @@ app.set('view engine', 'ejs');
 app.use('/', siteRouter);
 app.locals.errorMessage = '';
 app.locals.successMessage = '';
-app.use('/api/auth/',requiresNoAuthentication, authRouter);
+app.use('/api/auth/', authRouter);
 
 // app.use('/admin/', requiresAuthentication, adminRouter);
-app.use('/api/ausr/', requiresAuthentication, adminApiRouter);
+app.use('/api/usr/', requiresJWTAuthentication, adminApiRouter);
 // app.locals.ADMINURL = 
 //error handling
 function logErrors (err, req, res, next) {

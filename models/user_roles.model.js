@@ -1,8 +1,8 @@
 'use strict';
-const {
+import {
   Model
-} = require('sequelize');
-export  (sequelize, DataTypes) => {
+} from 'sequelize';
+export default (sequelize, DataTypes) => {
   class UsersRoles extends Model {
     /**
      * Helper method for defining associations.

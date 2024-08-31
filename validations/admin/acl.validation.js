@@ -1,4 +1,4 @@
-const isEmpty = require('../isEmpty');
+import isEmpty from '../isEmpty.js';
 
 const storeRoleFormValidation = (data) => {
     const { name, description } = data;

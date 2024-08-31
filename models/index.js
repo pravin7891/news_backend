@@ -3,10 +3,9 @@ import fs from "fs";
 import path from "path";
 import Sequelize from "sequelize";
 const basename = path.basename(import.meta.filename);
-//require('dotenv').config();
-import { configDotenv } from "dotenv";
+import 'dotenv/config';
 const db = {};
-configDotenv();
+
 let sequelize;
 // if (config.use_env_variable) {
 //   sequelize = new Sequelize(process.env[config.use_env_variable], config);
@@ -29,19 +28,23 @@ fs
     );
   })
   .forEach(file => {
+    const model = import(`./${file}`);
+    // // const model = await import(path.resolve("src", "models", `${file}`))
+    // console.log("file: ", file);
+    // const namedModel = model.default(sequelize, DataTypes);
+    // db[namedModel.name] = namedModel;
     // const model = require(path.join(import.meta.dirname, file))(sequelize, Sequelize.DataTypes);
-    // //import * as model from path.join(import.meta.dirname, file);
-    // db[model.name] = model;
+    db[model.name] = model;
   });
 
-// Object.keys(db).forEach(modelName => {
-//   if (db[modelName].associate) {
-//     db[modelName].associate(db);
-//   }
-// });
+Object.keys(db).forEach(modelName => {
+  if (db[modelName].associate) {
+    db[modelName].associate(db);
+  }
+});
 
 db.sequelize = sequelize;
 db.Sequelize = Sequelize;
 
-console.log("Models", db);
-export default db;
+//console.log("Models", db);
+module.exports.db = db;

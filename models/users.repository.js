@@ -1,6 +1,7 @@
 import validator from 'validator';
-import db from "./index.js";
-const { User, Role, Permission } = db.sequelize.models;
+import db from "./indexEs6.js";
+const { User, Role, Permission } = await db;
+// import Permission from "./permission.js";
 import { Op } from "sequelize";
 
 const getAllUsers = async () => {
@@ -16,6 +17,14 @@ const getUserByPk = async (id) => {
       return user;
     } finally {}
 }
+const getUserByToken = async (token) => {
+  try {
+    const user = await User.findOne({ 
+      attributes: ['id','email', 'isActive', 'isEmailVerified'],
+      where: { token } }); 
+    return user;
+  } finally {}
+}
 const getUserByEmail = async (email) => {
   try {
     const user = await User.findOne({ 
@@ -24,7 +33,7 @@ const getUserByEmail = async (email) => {
     return user;
   } finally {}
 }
-const getUserProfile = async (email) => {
+const getUserProfile = async ( id ) => {
   try {
     const user = await User.findOne({ 
       attributes: [ 'firstName', 'lastName', 'email'],
@@ -35,7 +44,7 @@ const getUserProfile = async (email) => {
           attributes: ['id', 'name']        
         },
       ], 
-      where: { email } }); 
+      where: { id } }); 
     return user;
   } finally {}
 }
@@ -83,5 +92,12 @@ const bulkDeleteByIds = async (ids=[]) => {
   } finally {}
 }
 export  {
-  getAllUsers, storeUser, getUserByPk, getUserByEmail, bulkDeleteByIds, getUserACLPermissions, getUserProfile
+  getAllUsers, 
+  storeUser, 
+  getUserByPk, 
+  getUserByEmail, 
+  bulkDeleteByIds, 
+  getUserACLPermissions, 
+  getUserProfile,
+  getUserByToken
 }

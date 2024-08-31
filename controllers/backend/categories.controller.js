@@ -1,4 +1,4 @@
-const aclService = require('../../models/acl.repository');
+import { checkPermission } from "../../models/acl.repository.js";
 
 export const categoriesListViewHandler = async(req, res, next) => {
     try {

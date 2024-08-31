@@ -3,7 +3,8 @@ import {
   Model
 } from 'sequelize';
 import validator from 'validator';
-module.exports = (sequelize, DataTypes) => {
+
+export default (sequelize, DataTypes) => {
   class User extends Model {
     /**
      * Helper method for defining associations.
@@ -12,10 +13,10 @@ module.exports = (sequelize, DataTypes) => {
      */
     static associate(models) {
       // define association here
-      this.hasMany(models.Report,{
-        foreignKey: 'userId',
-        as: "reports"
-      });
+      // this.hasMany(models.Report,{
+      //   foreignKey: 'userId',
+      //   as: "reports"
+      // });
 
       this.belongsToMany(models.Role, {
         through: 'users_roles',
@@ -47,5 +48,5 @@ module.exports = (sequelize, DataTypes) => {
     tableName: 'users',
     modelName: 'User',
   });
-return User;
+  return User;
 }

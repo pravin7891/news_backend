@@ -1,9 +1,8 @@
 'use strict';
-const {
+import {
   Model
-} = require('sequelize');
-const {Report} = require('./index');
-export  (sequelize, DataTypes) => {
+} from 'sequelize';
+export default (sequelize, DataTypes) => {
   class Category extends Model {
     /**
      * Helper method for defining associations.
@@ -12,10 +11,10 @@ export  (sequelize, DataTypes) => {
      */
     static associate(models) {
       // define association here
-      this.hasMany(models.Report,{
-        foreignKey: 'categoryId',
-        as: "reports"
-      })
+      // this.hasMany(models.Report,{
+      //   foreignKey: 'categoryId',
+      //   as: "reports"
+      // })
     }
   }
   Category.init({

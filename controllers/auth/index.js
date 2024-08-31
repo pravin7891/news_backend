@@ -1,41 +1,118 @@
-import { HTTP_STATUS }  from '../../constants/index.js';
-import * as userService from '../../models/users.repository.js';
- import bcrypt from "bcrypt";
-import { errorUnAuthorized } from '../../utils/responses.js';
+import { HTTP_STATUS } from "../../constants/index.js";
+import * as userService from "../../models/users.repository.js";
+import bcrypt from "bcrypt";
+import {
+  errorUnAuthorized,
+  errorWithValidation,
+  successWithNoData,
+} from "../../utils/responses.js";
+import { generateToken } from "../../utils/auth.js";
+import { loginFormValidation, requestResetPasswordValidation, resetPasswordValidation } from "../../validations/admin/auth.validation.js";
+import { sendEmail } from "../../services/email.service.js";
+import { parseString } from "../../services/parser.service.js";
 
-const loginHandler = async(req,res, next) => {
-    try {
-        const user = await userService.getUserByEmail(req.body.email);
-        if(user){
-            const isValid = await bcrypt.compare(req.body.password, user.password);
-            if(!isValid){
-                //res.app.locals.errorMessage = ;
-                return res.status(HTTP_STATUS.UNAUTHORIZED)
-                          .json(errorUnAuthorized('Incorrect username or password'));
-            }
-            const { password, ...rest } = user.dataValues;
-            //delete user.password;
-            const userPermissions1 = await userService.getUserACLPermissions(req.body.email);
-            let perms = []
-            userPermissions1.roles.forEach((role) => {
-                perms = [ ...perms, ...role.permissions];
-            })
-            const userPermissions = perms.map(p => p.name);
-            const roles = userPermissions1.roles.map(r => r.name)
-            req.session.user = { ...rest, userPermissions, roles }
-            // req.session.userPermissions = perms;
-            return res.redirect('/admin/dashboard');
-        } else {
-            //res.app.locals.errorMessage = ;
-            return res.status(HTTP_STATUS.UNAUTHORIZED)
-                      .json(errorUnAuthorized('Incorrect username or password'));
-        }
-    } catch (error) {
-        next(error); 
+const loginHandler = async (req, res, next) => {
+  try {
+    const { errors, isValid } = loginFormValidation(req.body);
+    if (!isValid) {
+      return res
+        .status(HTTP_STATUS.BAD_REQUEST)
+        .json(errorWithValidation(errors));
     }
-} 
+    const user = await userService.getUserByEmail(req.body.email);
+    if (user) {
+      const isValid = await bcrypt.compare(req.body.password, user.password);
+      if (!isValid) {
+        //res.app.locals.errorMessage = ;
+        return res
+          .status(HTTP_STATUS.UNAUTHORIZED)
+          .json(errorUnAuthorized("Incorrect username or password"));
+      }
+      const { password, ...rest } = user.dataValues;
+      //delete user.password;
+      const userPermissions1 = await userService.getUserACLPermissions(
+        req.body.email
+      );
+      let perms = [];
+      userPermissions1.roles.forEach((role) => {
+        perms = [...perms, ...role.permissions];
+      });
+      const userPermissions = perms.map((p) => p.name);
+      const roles = userPermissions1.roles.map((r) => r.name);
+      req.session.user = { ...rest, userPermissions, roles };
+      // req.session.userPermissions = perms;
+      // generate access token
+      const accessToken = generateToken({
+        id: user.id,
+        name: "pravin",
+        userPermissions,
+        roles,
+      });
+      return res.status(200).json({
+        accessToken,
+      });
+    } else {
+      //res.app.locals.errorMessage = ;
+      return res
+        .status(HTTP_STATUS.UNAUTHORIZED)
+        .json(errorUnAuthorized("Incorrect username or password"));
+    }
+  } catch (error) {
+    next(error);
+  }
+};
 
+const requestResetPassword = async (req, res, next) => {
+  try {
+    const { errors, isValid } = requestResetPasswordValidation(req.body);
+    if (!isValid) {
+      return res
+        .status(HTTP_STATUS.BAD_REQUEST)
+        .json(errorWithValidation(errors));
+    }
+    const user = await userService.getUserByEmail(req.body.email);
+    if (user) {
+      const emailBody = parseString('<p>Password reset link goes here</p>', {});
+      sendEmail('example@gmail.com', 'test Password reset',emailBody);
+      return res.status(HTTP_STATUS.OK).json(successWithNoData('email sent successfuly.'));
+    } else {
+      //res.app.locals.errorMessage = ;
+      return res
+        .status(HTTP_STATUS.OK)
+        .json(successWithNoData("account does not exists"));
+    }
+  } catch (error) {
+    next(error);
+  }
+};
+const resetPasswordHandler = async (req, res, next) => {
+    try {
+      const { errors, isValid } = resetPasswordValidation(req.body);
+      const token = req.headers['x-resetp-token'] ?? null;
+      if(!token) {
+        return res
+          .status(HTTP_STATUS.BAD_REQUEST)
+          .json(errorWithValidation('invalid request'));
+      }
+      if (!isValid) {
+        return res
+          .status(HTTP_STATUS.BAD_REQUEST)
+          .json(errorWithValidation(errors));
+      }
+      const user = await userService.getUserByToken(token);
+      if (user) {
+        // const emailBody = parseString('<p>Password reset link goes here</p>', {});
+        // sendEmail('example@gmail.com', 'test Password reset',emailBody);
+        return res.status(HTTP_STATUS.OK).json(successWithNoData('email sent successfuly.'));
+      } else {
+        //res.app.locals.errorMessage = ;
+        return res
+          .status(HTTP_STATUS.OK)
+          .json(successWithNoData("account does not exists"));
+      }
+    } catch (error) {
+      next(error);
+    }
+};
 
-export {
-    loginHandler
-}
+export { loginHandler, requestResetPassword, resetPasswordHandler };

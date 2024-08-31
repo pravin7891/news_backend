@@ -1,6 +1,6 @@
 "use strict";
-import db from "./index.js";
-const { sequelize } = db;
+import db from "./indexEs6.js";
+const { UploadedFile } = await db;
 import { Op } from "sequelize";
 import isEmpty from "../validations/isEmpty.js";
 

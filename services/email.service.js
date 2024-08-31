@@ -1,7 +1,6 @@
 import nodemailer from "nodemailer";
-import ejs from "ejs";
 
-export const sendEmail = async (to, subject, templateString, data, attachments=[]) => {
+export const sendEmail = async (to, subject, body, attachments=[]) => {
     let config = {
         pool: true,
         host: process.env.SMTP_EMAIL_HOST,
@@ -13,7 +12,6 @@ export const sendEmail = async (to, subject, templateString, data, attachments=[
          }
       }
       let transporter = nodemailer.createTransport(config);
-      const body = ejs.render(templateString, data);
       let message = {
         from: 'pravin7891@gmail.com',
         to,

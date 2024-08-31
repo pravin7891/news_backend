@@ -1,7 +1,8 @@
-const {Role, Permission, RolesPermissions } = require('.');
+import db from './indexEs6.js';
+const {Role, Permission, RolesPermissions } = await db;
 import { Op } from "sequelize";
-const isEmpty = require('../validations/isEmpty');
-const { getUserByPk, getUserACLPermissions } = require('./users.repository');
+import isEmpty from '../validations/isEmpty.js';
+import { getUserByPk, getUserACLPermissions } from './users.repository.js';
 
 const getRole = async (id) => {
   try {

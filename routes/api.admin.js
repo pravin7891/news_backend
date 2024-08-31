@@ -11,9 +11,9 @@ const upload = multer({ dest: 'public/assets/' })
 // const { getAllReports, addReport, updateReport, applyBulkActions} = require('../controllers/backend/api/reports.controller');
 // const { getAllCategories, applyBulkActionsCategories, storeCategory} = require('../controllers/backend/api/categories.controller');
 // const { getUsers, createUser, applyBulkActionsUsers } = require('../controllers/backend/api/users.controller');
-// const profileController = require('../controllers/backend/api/profile.controller');
 // const prApiController = require('../controllers/backend/api/pr.controller');
 // const newsApiController = require('../controllers/backend/api/news.controller');
+import { getProfile } from '../controllers/backend/api/profile.controller.js';
 import { getAllNews, addNews, getNews, updateNews } from "../controllers/backend/api/news.controller.js"
 // const sitemapApiController = require('../controllers/backend/api/sitemap.controller');
 // const uploadsApiController = require('../controllers/backend/api/uploads.controller');
@@ -58,7 +58,7 @@ adminApiRouter.route('/news/:id').get(getNews)
 // adminApiRouter.post('/reports/edit/:id', updateReport);
 
 // //Account Profile
-// adminApiRouter.get('/account/profile', profileController.getProfile);
+adminApiRouter.get('/profile', getProfile);
 
 //Uploads
 

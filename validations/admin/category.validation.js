@@ -1,4 +1,4 @@
-const isEmpty = require('../isEmpty');
+import isEmpty from '../isEmpty.js';
 
 const storeCategoryFormValidation = (data) => {
     const { name, slug, description } = data;

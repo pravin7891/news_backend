@@ -1,9 +1,9 @@
 'use strict';
-const {
+import {
   Model
-} = require('sequelize');
-const pressrelease = require('./pressrelease');
-export  (sequelize, DataTypes) => {
+} from 'sequelize';
+
+export default (sequelize, DataTypes) => {
   const uppercaseFirst = str => `${str[0].toUpperCase()}${str.substr(1)}`;
   class UploadedFile extends Model {
     /**
@@ -14,7 +14,7 @@ export  (sequelize, DataTypes) => {
     static associate(models) {
       // define association here
       this.belongsTo(models.Pressrelease, { foreignKey: 'uploadableId', constraints: false });
-      this.belongsTo(models.Report, { foreignKey: 'uploadableId', constraints: false });
+      // this.belongsTo(models.Report, { foreignKey: 'uploadableId', constraints: false });
     }
     getUploadble(options) {
       if (!this.uploadableType) return Promise.resolve(null);

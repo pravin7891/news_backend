@@ -1,6 +1,6 @@
 const { Pressrelease, UploadedFile } = require('.');
 import { Op } from "sequelize";
-const isEmpty = require('../validations/isEmpty');
+import isEmpty from '../validations/isEmpty.js';
 
 const getAllPressreleases = async (s='', page=1, perPage=15, sortOn='pubDate', sortBy='DESC') => {
   try {

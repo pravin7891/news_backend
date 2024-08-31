@@ -1,6 +1,6 @@
 "use strict";
-import db from "./index.js";
-const { sequelize } = db;
+import db from "./indexEs6.js";
+const { News, UploadedFile} = await db;
 import { Op } from "sequelize";
 import isEmpty from "../validations/isEmpty.js";
 
@@ -20,7 +20,7 @@ const getAllNews = async (s='', page=1, perPage=15, sortOn='pubDate', sortBy='DE
     const offset = (page - 1) * perPage;
     const options = {
       include: [
-        { model: sequelize.models.UploadedFile, as: "files"},
+        { model: UploadedFile, as: "files"},
       ],
       order: [
         [sortOn, sortBy.toUpperCase()]

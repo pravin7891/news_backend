@@ -1,18 +1,17 @@
 /**
  * Handle API for Backend for Reports module
  */
-const { getAll, createCategory, bulkDeleteByIds } = require('../../../models/categories.repository');
-const {storeCategoryFormValidation} = require('../../../validations/admin/category.validation')
+import { getAll, createCategory, bulkDeleteByIds } from '../../../models/categories.repository';
+import {storeCategoryFormValidation} from '../../../validations/admin/category.validation';
+import { HTTP_STATUS } from '../../../constants';
+import { checkPermission, checkRole } from '../../../models/acl.repository';
+import { successWithData, successWithPagination } from '../../../utils/responses';
 const getAllCategories = async (req,res,next) => {
     try {
+        if(await checkPermission(req.user.id, 'manage_categories')){
+        }
         const {list} = await getAll();
-        return res.status(200).json({
-            status: 1,
-            data: {
-                list,
-                links: []
-            }
-        })
+        return res.status(HTTP_STATUS.OK).json(successWithData(list));
     } catch (error) {
         console.error(error);
         next(error)

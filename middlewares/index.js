@@ -1,31 +1,50 @@
-const requiresAuthentication = (req,res,next) => {
-    if(req.session.user){
-        next();
+import { validateJWT } from "../utils/auth.js";
+import { HTTP_STATUS } from "../constants/index.js";
+import { errorUnAuthorized } from "../utils/responses.js";
+const requiresBasicAuthentication = (req, res, next) => {
+    if(!req.xhr){
+        return res.status(401).json({
+            message: "Unauthorized."
+        });
     }
-    else{
-        if(req.xhr){
-            return res.status(401).json({
-                message: "Unauthorized."
-            });
+    const authHeader = req.headers.authorization;
+  
+    if (authHeader) {
+      const token = authHeader.split(' ')[1]; // Bearer <token>
+      
+      const payload = validateJWT(token);
+      if (!payload) {
+        return res.status(HTTP_STATUS.UNAUTHORIZED).json(errorUnAuthorized('Token is invalid'));
+      } else {
+        req.user = payload;
+        next();
+      }
+    } else {
+      return res.status(HTTP_STATUS.UNAUTHORIZED).json(errorUnAuthorized('Token is invalid'));
+    }
+  };
+
+const requiresJWTAuthentication = (req, res, next) => {
+    
+    const authHeader = req.headers.authorization;
+  
+    if (authHeader) {
+      const token = authHeader.split(' ')[1]; // Bearer <token>
+      try {
+        const payload = validateJWT(token);
+        if (!payload) {
+          return res.status(HTTP_STATUS.UNAUTHORIZED).json(errorUnAuthorized('Token is invalid'));
         } else {
-            res.app.locals.errorMessage = "User session expired! Login again."
-            res.redirect('/auth/slk/secure/login');
-            }
+          req.user = payload;
+          next();
+        }   
+      } catch (error) {
+        return res.status(HTTP_STATUS.UNAUTHORIZED).json(errorUnAuthorized('Token is invalid'));
+      }
+    } else {
+      return  res.status(HTTP_STATUS.UNAUTHORIZED).json(errorUnAuthorized('Token is invalid'));
     }
-}
-
-const requiresNoAuthentication = (req,res,next) => {
-    if(req.session.user){
-        res.redirect('/admin/dashboard');    }
-    else{
-        next();
-    }
-}
-
-const requiresAuthorization = (req,res,next) => {
-    //Check permissions here
-}
-
+  };
 export {
-    requiresAuthentication, requiresNoAuthentication, requiresAuthorization
+    requiresJWTAuthentication, requiresBasicAuthentication
 }

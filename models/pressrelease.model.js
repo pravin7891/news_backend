@@ -1,9 +1,10 @@
 'use strict';
-const {
+import {
   Model
-} = require('sequelize');
-export  (sequelize, DataTypes) => {
-  class News extends Model {
+} from 'sequelize';
+
+export default (sequelize, DataTypes) => {
+  class Pressrelease extends Model {
     /**
      * Helper method for defining associations.
      * This method is not a part of Sequelize lifecycle.
@@ -20,28 +21,26 @@ export  (sequelize, DataTypes) => {
         constraints: false,
         as: "files",
         scope: {
-          uploadableType: 'news'
+          uploadableType: 'pressrelease'
         }
       });
     }
   }
-  News.init({
-    headline: DataTypes.STRING,
+  Pressrelease.init({
+    title: DataTypes.STRING,
     slug: DataTypes.STRING,
     featuredImage: DataTypes.STRING,
-    description: DataTypes.STRING,
-    content: DataTypes.TEXT('long'),
-    isPublished: DataTypes.BOOLEAN,
+    content: DataTypes.STRING,
     fullSlug: {
       type: DataTypes.VIRTUAL,
       get(){
-          return `/news/${this.slug}`
+          return `/pressrelease/${this.slug}`
       }
     }
   }, {
     sequelize,
-    modelName: 'News',
-    tableName: 'news'
+    modelName: 'Pressrelease',
+    tableName: 'pressreleases'
   });
-  return News;
+  return Pressrelease;
 };
