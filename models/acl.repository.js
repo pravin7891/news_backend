@@ -3,6 +3,7 @@ const {Role, Permission, RolesPermissions } = await db;
 import { Op } from "sequelize";
 import isEmpty from '../validations/isEmpty.js';
 import { getUserByPk, getUserACLPermissions } from './users.repository.js';
+import { includesAny } from '../resources/utils/index.js';
 
 const getRole = async (id) => {
   try {
@@ -146,6 +147,10 @@ const checkPermission = async (userId, permission) => {
   try {
     const user = await getUserACLPermissions(userId);
       let perms = []
+      const roles = user.roles.map(r => r.name.toLowerCase());
+      if(includesAny(roles)){
+        console.log("I AM THE ADMIN, stil you want to check for permissions.. OH GOD")
+      }
       user.roles.forEach((role) => {
           perms = [ ...perms, ...role.permissions];
       })

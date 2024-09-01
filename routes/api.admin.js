@@ -4,7 +4,7 @@
 "use strict"
 import express from 'express';
 var adminApiRouter = express.Router();
-
+import { permissionCheck } from '../middlewares/rbac.middleware.js';
 import multer from 'multer';
 const upload = multer({ dest: 'public/assets/' })
 // import {}
@@ -58,7 +58,7 @@ adminApiRouter.route('/news/:id').get(getNews)
 // adminApiRouter.post('/reports/edit/:id', updateReport);
 
 // //Account Profile
-adminApiRouter.get('/profile', getProfile);
+adminApiRouter.get('/profile', permissionCheck('manage_categories'), getProfile);
 
 //Uploads
 

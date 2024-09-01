@@ -1,6 +1,3 @@
-const multer  = require('multer')
-const upload = multer({ dest: 'uploads/' })
-
 const uploadAssets = async (req, res, next) => {
     try {
         console.log('FILES: ', req.files)

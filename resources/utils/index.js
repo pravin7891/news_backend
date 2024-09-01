@@ -61,6 +61,9 @@ function reverse(name, obj) {
         return obj[c] ? '/' + obj[c] : ""; 
     }); 
 }
+
+const includesAny = (arr, values = ['admin', 'administrator', 'root']) => values.some(v => arr.includes(v));
+
 export  {
-    stripTags, getDateString, reverse, ucfirst, singularize, formatBytes
+    stripTags, getDateString, reverse, ucfirst, singularize, formatBytes, includesAny
 }

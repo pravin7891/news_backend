@@ -25,6 +25,7 @@ export default (sequelize, DataTypes) => {
     description: DataTypes.STRING
   }, {
     sequelize,
+    timestamps: true,
     modelName: 'Permission',
     tableName: "acl_permissions"
   });

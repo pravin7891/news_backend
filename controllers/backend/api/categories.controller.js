@@ -8,8 +8,6 @@ import { checkPermission, checkRole } from '../../../models/acl.repository';
 import { successWithData, successWithPagination } from '../../../utils/responses';
 const getAllCategories = async (req,res,next) => {
     try {
-        if(await checkPermission(req.user.id, 'manage_categories')){
-        }
         const {list} = await getAll();
         return res.status(HTTP_STATUS.OK).json(successWithData(list));
     } catch (error) {

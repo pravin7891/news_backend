@@ -39,6 +39,7 @@ export default (sequelize, DataTypes) => {
     }
   }, {
     sequelize,
+    timestamps: true,
     modelName: 'Pressrelease',
     tableName: 'pressreleases'
   });

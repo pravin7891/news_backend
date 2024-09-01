@@ -27,6 +27,7 @@ const resetPasswordValidation = (data) => {
     const errors = {};
     if(isEmpty(newPassword)){ errors['newPassword'] = 'New Password is Required';}
     if(isEmpty(confirmNewPassword)){ errors['confirmNewPassword'] = 'Confirm Password is Required';}
+    if(confirmNewPassword !== newPassword){ errors['confirmNewPassword'] = 'Confirm Password should match new password'; }
     return {
         isValid: Object.keys(errors).length == 0,
         errors

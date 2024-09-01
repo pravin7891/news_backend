@@ -1,6 +1,6 @@
 'use strict';
 import {
-  Model, DataTypes
+  Model
 } from 'sequelize';
 export default (sequelize, DataTypes) => {
   class News extends Model {
@@ -40,6 +40,7 @@ export default (sequelize, DataTypes) => {
     }
   }, {
     sequelize,
+    timestamps: true,
     modelName: 'News',
     tableName: 'news'
   });

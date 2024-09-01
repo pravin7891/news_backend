@@ -1,4 +1,3 @@
-// const cmsController = require('../controllers/frontend/cms');
 import * as cmsController from "../controllers/frontend/cms.js";
 const Routes = [
     { name : "policy", route : "/policy", handler : cmsController.policy, middlewares: [] },

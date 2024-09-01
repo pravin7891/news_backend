@@ -89,6 +89,7 @@ const resetPasswordHandler = async (req, res, next) => {
     try {
       const { errors, isValid } = resetPasswordValidation(req.body);
       const token = req.headers['x-resetp-token'] ?? null;
+      console.log("t: ", token);
       if(!token) {
         return res
           .status(HTTP_STATUS.BAD_REQUEST)

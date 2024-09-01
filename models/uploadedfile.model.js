@@ -31,6 +31,7 @@ export default (sequelize, DataTypes) => {
     filetype: DataTypes.STRING
   }, {
     sequelize,
+    timestamps: true,
     modelName: 'UploadedFile',
     tableName: 'uploadedfiles'
   });

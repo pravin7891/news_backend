@@ -1,7 +1,7 @@
 'use strict';
 
 /** @type {import('sequelize-cli').Migration} */
-export  {
+export default {
   async up (queryInterface, Sequelize) {
     await queryInterface.createTable('users_roles', {
       userId: {
