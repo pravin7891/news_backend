@@ -3,6 +3,7 @@ import {
   Model
 } from 'sequelize';
 import validator from 'validator';
+import { encryptString } from "#utils";
 
 export default (sequelize, DataTypes) => {
   class User extends Model {
@@ -39,8 +40,11 @@ export default (sequelize, DataTypes) => {
     },
     email: DataTypes.STRING,
     password: DataTypes.STRING,
+    profilePicture: DataTypes.TEXT('medium'),
     isEmailVerified: DataTypes.BOOLEAN,
     emailVerificationCode: DataTypes.STRING,
+    token: DataTypes.STRING,
+    tokenExpireAt: DataTypes.DATE,
     isActive: DataTypes.BOOLEAN
   }, {
     sequelize,
@@ -48,5 +52,12 @@ export default (sequelize, DataTypes) => {
     tableName: 'users',
     modelName: 'User',
   });
+
+  User.beforeUpdate('updatePassword', (user, opt) => {
+    if(user?.password){
+      user.password = encryptString(user.password)
+    }
+    return user;
+  })
   return User;
 }

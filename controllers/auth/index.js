@@ -1,15 +1,21 @@
 import { HTTP_STATUS } from "../../constants/index.js";
-import * as userService from "../../models/users.repository.js";
+import * as userService from "#repos/users.repository.js";
 import bcrypt from "bcrypt";
 import {
   errorUnAuthorized,
   errorWithValidation,
   successWithNoData,
 } from "../../utils/responses.js";
-import { generateToken } from "../../utils/auth.js";
-import { loginFormValidation, requestResetPasswordValidation, resetPasswordValidation } from "../../validations/admin/auth.validation.js";
+import { 
+  loginFormValidation, 
+  requestResetPasswordValidation, 
+  resetPasswordValidation 
+} from "../../validations/admin/auth.validation.js";
 import { sendEmail } from "../../services/email.service.js";
 import { parseString } from "../../services/parser.service.js";
+import * as authService from "../../services/auth.service.js";
+import { generateRandom } from "#utils";
+import dayjs from "dayjs";
 
 const loginHandler = async (req, res, next) => {
   try {
@@ -31,7 +37,7 @@ const loginHandler = async (req, res, next) => {
       const { password, ...rest } = user.dataValues;
       //delete user.password;
       const userPermissions1 = await userService.getUserACLPermissions(
-        req.body.email
+        req.body.email 
       );
       let perms = [];
       userPermissions1.roles.forEach((role) => {
@@ -42,12 +48,12 @@ const loginHandler = async (req, res, next) => {
       req.session.user = { ...rest, userPermissions, roles };
       // req.session.userPermissions = perms;
       // generate access token
-      const accessToken = generateToken({
-        id: user.id,
-        name: "pravin",
-        userPermissions,
-        roles,
-      });
+      const accessToken = await authService.getUserJWTToken({
+                          id: user.id,
+                          fullName: user.fullName,
+                          userPermissions,
+                          roles,
+                        });
       return res.status(200).json({
         accessToken,
       });
@@ -72,8 +78,15 @@ const requestResetPassword = async (req, res, next) => {
     }
     const user = await userService.getUserByEmail(req.body.email);
     if (user) {
-      const emailBody = parseString('<p>Password reset link goes here</p>', {});
-      sendEmail('example@gmail.com', 'test Password reset',emailBody);
+      const token = generateRandom(50);
+      user.token = token;
+      user.tokenExpireAt = dayjs().add(2, 'hours');
+      await user.save();
+
+      //setup email
+      const emailBody = parseString(`<p>Password reset link goes here</p> <a>${process.env.APP_URL}/resetpassword/${token}</a>`, {});
+      sendEmail('example@gmail.com', 'test Password reset', emailBody);
+
       return res.status(HTTP_STATUS.OK).json(successWithNoData('email sent successfuly.'));
     } else {
       //res.app.locals.errorMessage = ;
@@ -102,14 +115,16 @@ const resetPasswordHandler = async (req, res, next) => {
       }
       const user = await userService.getUserByToken(token);
       if (user) {
-        // const emailBody = parseString('<p>Password reset link goes here</p>', {});
-        // sendEmail('example@gmail.com', 'test Password reset',emailBody);
-        return res.status(HTTP_STATUS.OK).json(successWithNoData('email sent successfuly.'));
+        const { newPassword } = req.body;
+        await userService.updateUser(user, { password: newPassword, token: null, tokenExpireAt: null });
+        const emailBody = parseString('<p>Password reset successfully</p>', {});
+        sendEmail('example@gmail.com', 'test Password reset',emailBody);
+        return res.status(HTTP_STATUS.OK).json(successWithNoData());
       } else {
         //res.app.locals.errorMessage = ;
         return res
-          .status(HTTP_STATUS.OK)
-          .json(successWithNoData("account does not exists"));
+          .status(HTTP_STATUS.BAD_REQUEST)
+          .json(errorWithValidation("Link is expired"));
       }
     } catch (error) {
       next(error);

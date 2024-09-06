@@ -23,7 +23,7 @@ import "./passport.js";
 import { createLogger, format, transports} from 'winston';
 const {combine, printf, timestamp, metadata} = format;
 //initialize Database
-import obj from "./models/indexEs6.js";
+import obj from "#models";
 const { sequelize } = await obj;
 // console.log("DB:" , await obj);
 (async function(){
@@ -126,10 +126,9 @@ function logErrors (err, req, res, next) {
 }
 function errorHandler (err, req, res, next) {
   if(req.xhr){
-    return res.status(500).json({ message: 'Something went wrong!'});
   } else {
-    res.write(JSON.stringify(err)  )
-    //res.render('error', { error: err })  
+    console.error("Error", err.message, err);
+    return res.status(500).json({ message: 'Something went wrong!'});
   }
 }
 app.use(logErrors)

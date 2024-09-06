@@ -1,6 +1,8 @@
 import { validateJWT } from "../utils/auth.js";
 import { HTTP_STATUS } from "../constants/index.js";
 import { errorUnAuthorized } from "../utils/responses.js";
+import * as lhRepo from "#repos/loginhistory.repository.js";
+
 const requiresBasicAuthentication = (req, res, next) => {
     if(!req.xhr){
         return res.status(401).json({
@@ -24,7 +26,7 @@ const requiresBasicAuthentication = (req, res, next) => {
     }
   };
 
-const requiresJWTAuthentication = (req, res, next) => {
+const requiresJWTAuthentication = async (req, res, next) => {
     
     const authHeader = req.headers.authorization;
   
@@ -32,9 +34,15 @@ const requiresJWTAuthentication = (req, res, next) => {
       const token = authHeader.split(' ')[1]; // Bearer <token>
       try {
         const payload = validateJWT(token);
-        if (!payload) {
+        if (!payload ) {
           return res.status(HTTP_STATUS.UNAUTHORIZED).json(errorUnAuthorized('Token is invalid'));
         } else {
+          const lh = await lhRepo.findByPk(payload.loginhistory);
+
+          // check if lh entry is active or does not exists
+          if(!lh || !lh.isActive){
+            return res.status(HTTP_STATUS.UNAUTHORIZED).json(errorUnAuthorized('Token is invalid'));
+          }
           req.user = payload;
           next();
         }   

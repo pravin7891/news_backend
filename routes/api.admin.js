@@ -13,7 +13,7 @@ const upload = multer({ dest: 'public/assets/' })
 // const { getUsers, createUser, applyBulkActionsUsers } = require('../controllers/backend/api/users.controller');
 // const prApiController = require('../controllers/backend/api/pr.controller');
 // const newsApiController = require('../controllers/backend/api/news.controller');
-import { getProfile } from '../controllers/backend/api/profile.controller.js';
+import { getProfile, updateProfile, logoutUser } from '../controllers/backend/api/profile.controller.js';
 import { getAllNews, addNews, getNews, updateNews } from "../controllers/backend/api/news.controller.js"
 // const sitemapApiController = require('../controllers/backend/api/sitemap.controller');
 // const uploadsApiController = require('../controllers/backend/api/uploads.controller');
@@ -58,7 +58,14 @@ adminApiRouter.route('/news/:id').get(getNews)
 // adminApiRouter.post('/reports/edit/:id', updateReport);
 
 // //Account Profile
-adminApiRouter.get('/profile', permissionCheck('manage_categories'), getProfile);
+// adminApiRouter.get('/profile', permissionCheck('manage_categories'), getProfile)
+adminApiRouter.route('/profile')
+                .get(getProfile)
+                .post((req,res,next) => {
+                    console.log("Route method middleware");
+                    next();
+                },updateProfile);
+adminApiRouter.post('/logout', logoutUser);
 
 //Uploads
 

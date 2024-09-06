@@ -30,6 +30,14 @@ module.exports = {
         type: Sequelize.STRING,
         allowNull: true,
       },
+      token: {
+        type: Sequelize.STRING,
+        allowNull: true,
+      },
+      tokenExpireAt: {
+        allowNull: false,
+        type: Sequelize.DATE,
+      },
       isActive: {
         type: Sequelize.BOOLEAN,
         defaultValue: 0

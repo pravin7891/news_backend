@@ -1,6 +1,6 @@
 import { ExtractJwt, Strategy } from "passport-jwt";
 import passport from "passport";
-import db from "./models/indexEs6.js";
+import db from "#models";
 const { sequelize, User } = await db;
 
 const opts = {

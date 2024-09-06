@@ -37,6 +37,11 @@
     "winston": "^3.12.0",
     "xmlbuilder": "^15.1.1"
   },
+  "imports": {
+    "#utils": "./utils/index.js",
+    "#models": "./database/models/indexEs6.js",
+    "#repos/*": "./repositories/*"
+  },
   "devDependencies": {
     "sequelize-cli": "^6.6.2"
   }

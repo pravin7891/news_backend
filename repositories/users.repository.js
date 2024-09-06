@@ -1,39 +1,47 @@
 import validator from 'validator';
-import db from "./indexEs6.js";
-const { User, Role, Permission } = await db;
+import db from "#models";
+const { User, Role, Permission, Loginhistory } = await db;
 // import Permission from "./permission.js";
 import { Op } from "sequelize";
+import { getCurrentDT } from '#utils';
 
-const getAllUsers = async () => {
+export const getAllUsers = async () => {
   try {
     const list = await User.findAll(); 
     return list;
   } finally {}
 }
 
-const getUserByPk = async (id) => {
+export const getUserByPk = async (id) => {
     try {
       const user = await User.findByPk(id); 
       return user;
     } finally {}
 }
-const getUserByToken = async (token) => {
+export const getUserByToken = async (token) => {
   try {
+    const whereObj = {}
+    whereObj.token = token;
+    whereObj.isActive = true;
+    whereObj.tokenExpireAt = {};
+    whereObj.tokenExpireAt[Op.gte] =  getCurrentDT();
     const user = await User.findOne({ 
-      attributes: ['id','email', 'isActive', 'isEmailVerified'],
-      where: { token } }); 
+      attributes: ['id','email', 'isActive'],
+      where: { ...whereObj } 
+    }); 
+    console.log("WHERE: ", whereObj);
     return user;
   } finally {}
 }
-const getUserByEmail = async (email) => {
+export const getUserByEmail = async (email) => {
   try {
     const user = await User.findOne({ 
-      attributes: ['id','email', 'password', 'isActive', 'isEmailVerified'],
+      attributes: ['id','firstName', 'lastName', 'email', 'password', 'isActive', 'isEmailVerified'],
       where: { email } }); 
     return user;
   } finally {}
 }
-const getUserProfile = async ( id ) => {
+export const getUserProfile = async ( id ) => {
   try {
     const user = await User.findOne({ 
       attributes: [ 'firstName', 'lastName', 'email'],
@@ -48,7 +56,7 @@ const getUserProfile = async ( id ) => {
     return user;
   } finally {}
 }
-const getUserACLPermissions = async (email) => {
+export const getUserACLPermissions = async (email) => {
   try {
     const where = {};
     //console.log('email: ', email, isNumeric(email));
@@ -74,13 +82,13 @@ const getUserACLPermissions = async (email) => {
     return user;
   } finally {}
 }
-const storeUser = async (createObj) => {
+export const storeUser = async (createObj) => {
   try {
     return await User.create(createObj); 
   } finally {}
 }
 
-const bulkDeleteByIds = async (ids=[]) => {
+export const bulkDeleteByIds = async (ids=[]) => {
   try {
     return await User.destroy({
       where: {
@@ -91,13 +99,9 @@ const bulkDeleteByIds = async (ids=[]) => {
     });
   } finally {}
 }
-export  {
-  getAllUsers, 
-  storeUser, 
-  getUserByPk, 
-  getUserByEmail, 
-  bulkDeleteByIds, 
-  getUserACLPermissions, 
-  getUserProfile,
-  getUserByToken
+
+export const updateUser = async (user, updateObj) => {
+  try {
+    return await user.update(updateObj);
+  } finally {}
 }

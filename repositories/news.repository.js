@@ -1,5 +1,5 @@
 "use strict";
-import db from "./indexEs6.js";
+import db from "#models";
 const { News, UploadedFile} = await db;
 import { Op } from "sequelize";
 import isEmpty from "../validations/isEmpty.js";

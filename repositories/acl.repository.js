@@ -1,9 +1,9 @@
-import db from './indexEs6.js';
+import db from '#models';
 const {Role, Permission, RolesPermissions } = await db;
 import { Op } from "sequelize";
 import isEmpty from '../validations/isEmpty.js';
 import { getUserByPk, getUserACLPermissions } from './users.repository.js';
-import { includesAny } from '../resources/utils/index.js';
+import { includesAny } from '#utils';
 
 const getRole = async (id) => {
   try {

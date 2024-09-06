@@ -3,10 +3,10 @@
  */
 import ejs from "ejs";
 import { unlink } from "node:fs";
-import * as newsService from "../../../models/news.repository.js";
-// const newsService = require('../../../models/news.repository');
-import * as uploadedFilesService from "../../../models/uploadedfile.repository.js";
-// const uploadedFilesService = require('../../../models/uploadedfile.repository');
+import * as newsService from "#repos/news.repository.js";
+// const newsService = require('#repos/news.repository');
+import * as uploadedFilesService from "#repos/uploadedfile.repository.js";
+// const uploadedFilesService = require('#repos/uploadedfile.repository');
 // const {addPrFormValidation} = require('../../../validations/admin/cms.validation');
 import { addPrFormValidation } from "../../../validations/admin/cms.validation.js";
 

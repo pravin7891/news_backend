@@ -62,8 +62,7 @@ function reverse(name, obj) {
     }); 
 }
 
-const includesAny = (arr, values = ['admin', 'administrator', 'root']) => values.some(v => arr.includes(v));
 
 export  {
-    stripTags, getDateString, reverse, ucfirst, singularize, formatBytes, includesAny
+    stripTags, getDateString, reverse, ucfirst, singularize, formatBytes
 }
