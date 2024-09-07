@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="<%= locals.lang%>">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%=title%></title>
+    <%- include('partials/header') -%>
+    <script>
+      //  var translation = JSON.parse('<%- JSON.stringify(translation.admin)%>');
+  </script>
+</head>
+<body>
+    <main class="main" id="top">
+        <div class="container" data-layout="container">
+          <script>
+            var isFluid = JSON.parse(localStorage.getItem('isFluid'));
+            if (isFluid) {
+              var container = document.querySelector('[data-layout]');
+              container.classList.remove('container');
+              container.classList.add('container-fluid');
+            }
+          </script>
+          <!-- top nav logo search and profile options-->
+          <%- include('partials/top-nav') -%>
+          <div class="row">
+            <div class="col-xl-2">
+              <%- include('partials/sidebar') -%>
+            </div>
+            <div class="col-xl-10">
+              <div class="content">
+                <div class="row g-3 mb-3">
+                 <div class="page-header">
+                  <h2><%= translation.admin.manage%> <%= translation.admin.uploads%></h2>              
+                 </div>
+                 <div class="page-content">
+                  <div class="row">
+                    <div class="col-md-6">
+                      <div class="card">
+                        <div class="card-body">                          
+                          <div class="table-responsive mt-2">
+                          <!-- <div class="loader">
+                            <div class="text-center">
+                              <div class="spinner-border" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                              </div>
+                            </div>
+                          </div> -->
+                          <form name="list" id="uploadForm" enctype="multipart/form-data">
+                            <div class="input-group">
+                              <label for="assets">Select Multiple Files</label>
+                              <input type="file" name="assets" id="assets" multiple="multiple" />
+                            </div>                            
+                            <div class="input-group">
+                              <button class="btn btn-primary btn-sm" type="submit">Upload</button>
+                            </div>
+                          </form>
+                        </div>
+                        <img class="" style="width: 100%;" src="/assets/58787e11706da09de4e346781a9d6548" />
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <!-- <h2><%= translation.admin.addNew%></h2> -->
+                      <div class="card">
+                        <div class="card-body">
+                          <form id="addNewForm" name="addNewForm">
+                            <div id="apimsg"></div>
+                          <div class="row mb-4">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                <label for="name" class="form-label">Name</label>
+                                <input type="text" class="form-control" id="inp_name" data-label="Name" data-required="true" placeholder="Name" name="name" value="">
+                              </div>
+                            </div>   
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                <label for="slug" class="form-label">URL/Slug</label>
+                                <input type="text" class="form-control" id="inp_slug" data-label="Slug" data-required="true" placeholder="Slug" name="slug" value="">
+                              </div>   
+                            </div>                                
+                          </div>
+                          <!-- Row2 -->
+                          <div class="row mb-4">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                <label for="description" class="form-label">Description</label>
+                                <textarea class="form-control" id="inp_description" data-label="Description" data-required="true" placeholder="Description" name="description" value=""></textarea>
+                              </div>
+                            </div>   
+                                                           
+                          </div>
+                          <div class="row mb-4">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                  <button type="submit" class="btn btn-primary btn-sm"><%= translation.admin.addNew%></button>
+                              </div>
+                            </div>                        
+                          </div>
+                        </form>
+                        </div>
+                      </div>
+                    </div>
+                  </div>                  
+                 </div>
+                  <footer class="footer">
+                    <%- include('partials/footer') -%>
+                  </footer>
+              </div>         
+            </div>
+            </div>
+          </div> 
+      </main>
+    <!-- Bootstrapping js -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min" integrity="sha384-OERcA2EqjJCMA+/3y+gxIOqMEjwtxJY7qPCqsdltbNJuaOe923+mo//f6V8Qbsw3" crossorigin="anonymous"></script>
+    <script src="/static/js/theme"></script>
+    <script src="/static/js/jquery-3.7.min"></script>
+    <script src="/static/js/validateform"></script>
+    <%- include('partials/scripts') -%>
+    <script>
+      var lang = '<%= locals.lang %>';
+      $("#uploadForm").on("submit", function(e){
+          e.preventDefault();
+        
+          $.ajax({
+            url: '/ausr/api/uploads',
+            method: 'post',
+            headers: {'X-Requested-With': 'XMLHttpRequest', 'Accept-Language': lang },
+            cache: false,
+            processData: false,
+            contentType: false,
+            data: new FormData(this),
+            success: function(data){
+              console.log('DATA', data);
+            }, 
+            error: function(jqXHR, txtStatus, errorThrown){
+              handleAjaxError(jqXHR, txtStatus, errorThrown); 
+            }
+          })
+      })
+    </script>
+</body>
+</html>

@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="<%= locals.lang%>">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%=title%></title>
+    <%- include('partials/header') -%>
+    <script src="https://cdn.ckeditor.com/4.15.0/full/ckeditor"></script>
+    <script>
+      //  var translation = JSON.parse('<%- JSON.stringify(translation.admin)%>');
+  </script>   
+<link rel="stylesheet" href="/static/css/plugins/datepicker3.css"></link>    
+</head>
+<body>
+    <main class="main wrapper" id="top">
+        <div class="container" data-layout="container">
+          <script>
+            var isFluid = JSON.parse(localStorage.getItem('isFluid'));
+            if (isFluid) {
+              var container = document.querySelector('[data-layout]');
+              container.classList.remove('container');
+              container.classList.add('container-fluid');
+            }
+          </script>
+          <!-- top nav logo search and profile options-->
+          <%- include('partials/top-nav') -%>
+          <div class="row">
+            <div class="col-xl-2">
+              <%- include('partials/sidebar') -%>
+            </div>
+            <div class="col-xl-10">
+              <div class="content">
+                <div class="row g-3 mb-3">
+                 <div class="page-header">
+                  <h2><%= translation.admin.acl%></h2>   
+                 </div>
+                 <div class="page-content">
+                  <div class="row">
+                    <div class="col-md-12">
+                      <div class="card">
+                        <!-- <div class="card-header d-flex justify-content-between">
+                          <div class="card-header-text "></div>
+                        </div> -->
+                        <div class="card-body">
+                            <div class="tabs-container">
+                              <ul class="nav nav-tabs" role="tablist">
+                                <li class="nav-item active" role="presentation">
+                                  <button class="nav-link active" data-bs-toggle="tab"  id="acl-tab" data-bs-target="#acl" type="button" role="tab" aria-controls="acl" aria-selected="true"> <%= translation.admin.manage  + ' ' + translation.admin.permission%></button></li>
+                                <li class="nav-item active" role="presentation">
+                                  <button class="nav-link" data-bs-toggle="tab"  id="roles-tab" data-bs-target="#roles" type="button" role="tab" aria-controls="roles" aria-selected="true"> <%= translation.admin.manage + ' ' + translation.admin.roles%></button></li>
+                                  
+                                  <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="permissions-tab" data-bs-toggle="tab" data-bs-target="#permissions" type="button" role="tab" aria-controls="permissions" aria-selected="false"><%= translation.admin.permission%></button>
+                                  </li>                                                                  
+                              </ul>
+                              <div class="tab-content">
+                                  <div id="acl" class="tab-pane fade show active">
+                                      <div class="panel-body">   
+                                        <form id="aclRolePerm">                              
+                                           <table id="aclTable"  class="table table-striped">
+                                            
+                                           </table>  
+                                           <div class="inpu-group">
+                                             <button type="submit" class="btn btn-primary btn-sm"><%= translation.admin.apply%></button>
+                                           </div>
+                                          </form>                                  
+                                      </div>
+                                  </div>
+                                  <!-- Tab roles-->
+                                  <div id="roles" class="tab-pane fade">
+                                    <div class="panel-body"> 
+                                    <div class="row">
+                                      <div class="col-md-12">
+                                      <h5>Roles</h5>
+                                      </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-8">
+                                          <div class="card">
+                                            <div class="card-body">                          
+                                              <div class="row">
+                                                <div class="col-md-6">
+                                                  <div class="actions">                                                     
+                                                    <form id="bulkactionsRoles">
+                                                      <input type="hidden" name="resource" value="role" />
+                                                      <div class="input-group">                                    
+                                                        <select class="input-sm form-control w-auto" placeholder="" name="action" >
+                                                          <option value="">Choose Action</option>
+                                                          <option value="delete">Delete</option>                                      
+                                                        </select>
+                                                        <button class="btn btn-primary btn-sm" type="submit" id="button-addon1">Submit</button>
+                                                      </div>
+                                                    </form>
+                                                  </div>
+                                                </div>
+                                               
+                                                <div class="col-md-6 ajpaging">
+                                                  
+                                                </div>
+                                              </div>
+                                            <div class="table-responsive mt-2">
+                                              <div class="loader">
+                                                <div class="text-center">
+                                                  <div class="spinner-border" role="status">
+                                                    <span class="visually-hidden">Loading...</span>
+                                                  </div>
+                                                </div>
+                                              </div>
+                                              <form name="list" id="bulkaction_form_role">
+                                                <table id="listajaxRoles" class="table table-striped">
+                                                  <thead>
+                                                    <tr>
+                                                      <th><input type="checkbox" name="checkall" id="checkall" onClick="check_uncheck_checkbox(this.checked);" /></th>
+                                                      <th scope="col">ID #</th>
+                                                      <th scope="col">Name</th>
+                                                      <th scope="col">Description</th>
+                                                      <th scope="col">Created On</th>
+                                                    </tr>
+                                                  </thead>
+                                                    <tbody>
+                                                      
+                                                    </tbody>
+                                                    <tfoot>
+                                                      <tr>
+                                                        <th><input type="checkbox" name="checkall" id="checkall" onClick="check_uncheck_checkbox(this.checked);" /></th>
+                                                        <th scope="col">ID #</th>
+                                                        <th scope="col">Name</th>
+                                                        <th scope="col">Description</th>
+                                                        <th scope="col">Created On</th>
+                                                      </tr>
+                                                    </tfoot>
+                                                </table>
+                                              </form>
+                                            </div>
+                                            </div>
+                                          </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                          <!-- <h2><%= translation.admin.addNew%></h2> -->
+                                          <div class="card">
+                                            <div class="card-body">
+                                              <form id="roleAddForm" name="roleAddFrm" data-for="roles">
+                                                <div id="apimsg"></div>
+                                              <div class="row mb-4">
+                                                <div class="col-md-12">
+                                                    <div class="form-group">
+                                                    <label for="name" class="form-label">Name</label>
+                                                    <input type="text" class="form-control" id="inp_name" data-label="Name" data-required="true" placeholder="Name" name="name" value="">
+                                                  </div>
+                                                </div>                                
+                                              </div>
+                                              <!-- Row2 -->
+                                              <div class="row mb-4">
+                                                <div class="col-md-12">
+                                                    <div class="form-group">
+                                                    <label for="description" class="form-label">Description</label>
+                                                    <textarea class="form-control" id="inp_description" data-label="Description" data-required="true" placeholder="Description" name="description" value=""></textarea>
+                                                  </div>
+                                                </div>   
+                                                                               
+                                              </div>
+                                              <div class="row mb-4">
+                                                <div class="col-md-12">
+                                                    <div class="form-group">
+                                                      <button type="submit" class="btn btn-primary"><%= translation.admin.addNew%> <%= translation.admin.role%></button>
+                                                  </div>
+                                                </div>                        
+                                              </div>
+                                            </form>
+                                            </div>
+                                          </div>
+                                        </div>
+                                      </div> 
+                                  </div>
+                                  </div>
+                                  <!-- Tab permissions-->
+                                  <div id="permissions" class="tab-pane fade">
+                                      <div class="panel-body">                                    
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                            <h5>Permissions</h5>
+                                            </div>
+                                          </div>
+                                          <div class="row">
+                                              <div class="col-md-12">
+                                                <div class="card">
+                                                  <div class="card-body">                          
+                                                    <div class="row">
+                                                      <div class="col-md-7">
+                                                        <div class="actions"> 
+                                                          <form id="bulkactionsPerms">
+                                                            <input type="hidden" name="resource" value="permission" />
+                                                            <div class="input-group">                                    
+                                                              <select class="input-sm form-control w-auto" placeholder="" name="action" >
+                                                                <option value="">Choose Action</option>
+                                                                <option value="delete">Delete</option>                                      
+                                                              </select>
+                                                              <button class="btn btn-primary btn-sm" type="submit" id="button-addon2">Submit</button>
+                                                            </div>
+                                                          </form>
+                                                        </div>
+                                                      </div>
+                                                     
+                                                      <div class="col-md-5 ajpaging">
+                                                        
+                                                      </div>
+                                                    </div>
+                                                  <div class="table-responsive mt-2">
+                                                    <div class="loader">
+                                                      <div class="text-center">
+                                                        <div class="spinner-border" role="status">
+                                                          <span class="visually-hidden">Loading...</span>
+                                                        </div>
+                                                      </div>
+                                                    </div>
+                                                    <form name="listPerms" id="bulkaction_form_permission">
+                                                      <table id="listajaxPerms" class="table table-striped">
+                                                        <thead>
+                                                          <tr>
+                                                            <th><input type="checkbox" name="checkall" id="checkall" onClick="check_uncheck_checkbox(this.checked);" /></th>
+                                                            <th scope="col">ID #</th>
+                                                            <th scope="col">Name</th>
+                                                            <th scope="col">Description</th>
+                                                            <th scope="col">Created On</th>
+                                                          </tr>
+                                                        </thead>
+                                                          <tbody>
+                                                            
+                                                          </tbody>
+                                                          <tfoot>
+                                                            <tr>
+                                                              <th><input type="checkbox" name="checkall" id="checkall" onClick="check_uncheck_checkbox(this.checked);" /></th>
+                                                              <th scope="col">ID #</th>
+                                                              <th scope="col">Name</th>
+                                                              <th scope="col">Description</th>
+                                                              <th scope="col">Created On</th>
+                                                            </tr>
+                                                          </tfoot>
+                                                      </table>
+                                                    </form>
+                                                  </div>
+                                                  </div>
+                                                </div>
+                                              </div>
+                                             
+                                            </div> 
+                                      </div>
+                                  </div>
+                                  <!-- tab pane -->
+                              </div>                              
+                            </div>                            
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                 </div>
+                  <footer class="footer">
+                    <%- include('partials/footer') -%>
+                  </footer>
+              </div>         
+            </div>
+            </div>
+          </div> 
+      </main>
+    <!-- Bootstrapping js -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min" integrity="sha384-oBqDVmMz9ATKxIep9tiCxS/Z9fNfEXiDAYTujMAeBAsjFuCZSmKbSSUnQlmh/jp3" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min" integrity="sha384-OERcA2EqjJCMA+/3y+gxIOqMEjwtxJY7qPCqsdltbNJuaOe923+mo//f6V8Qbsw3" crossorigin="anonymous"></script>
+    <script src="/static/js/theme"></script>
+    <script src="/static/js/jquery-3.7.min"></script>
+    <script src="/static/js/plugins/bootstrap-datepicker"></script>
+    <!-- <script src="<?php echo base_url();?>/assets/js/plugins/datapicker/bootstrap-datepicker"></script> -->
+<%- include('partials/scripts') -%>
+<script src="/static/js/validateform"></script>
+<script>
+
+var rolesList= [];
+function getRolesPagingList(page=1,sort='createdAt',sortby='desc'){
+  let rowhtml = '';
+  if(typeof Number(page) == 'number'){
+    var params = []//$("#filtersfrm").serializeArray();
+     params.push({name:"page",value:page});
+  
+    if(sort.length > 0 && ["title","createdAt"].includes(sort)){
+      params.push({name:"sortOn",value:`${sort}`});
+      params.push({name:"sortBy",value:sortby});
+    }
+    
+    var str = jQuery.param( params );
+  }  
+  let apiUrl = typeof Number(page) == 'number' ? '/ausr/api/roles' + '?'+str : page;
+  $.ajax({
+        url: apiUrl,
+        headers: {'X-Requested-With': 'XMLHttpRequest', 'Accept-Language': lang },
+        method: 'GET',
+        //data: 'title=' + title,
+        beforeSend: function(){
+          $('.loader').css('visibility','visible');
+        },
+        success: function(resp){
+            if(resp.status = 1){
+              if(resp.data === undefined){
+                showErrorToaster('data is not available!');
+                return false;
+              }
+                if (resp.data.list != undefined && resp.data.list.length > 0) {
+                  rolesList = resp.data.list;
+                    resp.data.list.forEach(function(row,i){
+                      let actbtn = `<a href="javascript:void(0);" onClick=""><span class="badge bg-${row.isDraft == 1 ? 'danger' : 'info'}">${row.isDraft == 1 ? 'Draft' : 'Active'}</span></a>`;
+                
+                      rowhtml += `<tr class="gradeC" id="reprow${row.id}">
+                                    <td><input type="checkbox" name="chkrow[]" id="rowid_${row.id}" value="${row.id}" /></td>
+                                    <td>${row.id}</td>  
+                                    <td title="${row.name}">${row.name}</td>
+                                    <td>${row.description}</td>   
+                                    <td>${row.createdAt}</td>                                               
+                                </tr>`;
+                  }); 
+                }else{
+                  rowhtml += `<tr class="gradeC">
+                                  <td colspan="9" style="text-align:center">No data to show</td>                                 
+                              </tr>`;
+                }         
+            $('#listajaxRoles tbody').html(rowhtml);
+            $('.ajpaging').html(resp.data.links);
+        }
+        else{
+          showErrorToaster(resp.message);          
+         }
+        },
+        error: function(jqXHR,error, errorThrown){
+            handleAjaxError(jqXHR,error, errorThrown);
+        },
+        complete: function(){
+          $('.loader').css('visibility','hidden');
+        }
+  })
+}
+var permsList= [];
+function getPermissionsPagingList(page=1,sort='createdAt',sortby='desc'){
+  let rowhtml = '';
+  if(typeof Number(page) == 'number'){
+    var params = []//$("#filtersfrm").serializeArray();
+     params.push({name:"page",value:page});
+  
+    if(sort.length > 0 && ["title","createdAt"].includes(sort)){
+      params.push({name:"sortOn",value:`${sort}`});
+      params.push({name:"sortBy",value:sortby});
+    }
+    
+    var str = jQuery.param( params );
+  }  
+  let apiUrl = typeof Number(page) == 'number' ? '/ausr/api/permissions' + '?'+str : page;
+  $.ajax({
+        url: apiUrl,
+        headers: {'X-Requested-With': 'XMLHttpRequest', 'Accept-Language': lang },
+        method: 'GET',
+        //data: 'title=' + title,
+        beforeSend: function(){
+          $('.loader').css('visibility','visible');
+        },
+        success: function(resp){
+            if(resp.status = 1){
+              if(resp.data === undefined){
+                showErrorToaster('data is not available!');
+                return false;
+              }
+                if (resp.data.list != undefined && resp.data.list.length > 0) {
+                  permsList = resp.data.list;
+                    resp.data.list.forEach(function(row,i){
+                      let actbtn = `<a href="javascript:void(0);" onClick=""><span class="badge bg-${row.isDraft == 1 ? 'danger' : 'info'}">${row.isDraft == 1 ? 'Draft' : 'Active'}</span></a>`;
+                
+                      rowhtml += `<tr class="gradeC" id="reprow${row.id}">
+                                    <td><input type="checkbox" name="chkrow[]" id="rowid_${row.id}" value="${row.id}" /></td>
+                                    <td>${row.id}</td>  
+                                    <td title="${row.name}">${row.name}</td>
+                                    <td>${row.description}</td>   
+                                    <td>${row.createdAt}</td>                                               
+                                </tr>`;
+                  }); 
+                }else{
+                  rowhtml += `<tr class="gradeC">
+                                  <td colspan="9" style="text-align:center">No data to show</td>                                 
+                              </tr>`;
+                }         
+            $('#listajaxPerms tbody').html(rowhtml);
+        }
+        else{
+          showErrorToaster(resp.message);          
+         }
+        },
+        error: function(jqXHR,error, errorThrown){
+            handleAjaxError(jqXHR,error, errorThrown);
+        },
+        complete: function(){
+          $('.loader').css('visibility','hidden');
+        }
+  })
+}
+
+/**
+ * Create Role
+ * 
+*/
+$("#roleAddForm, #permissionAddForm").on('submit', function(e){
+  e.preventDefault();
+  const form = $(this);
+  const submitBtn = form.find('button[type=submit]');
+  const msgBox = form.find('#apimsg');
+  const apiEndpt = form.attr('data-for')
+
+  if(!apiEndpt){
+    return false;
+  }
+  $.ajax({
+    url: '/ausr/api/' + apiEndpt,
+    method: 'post',
+    data: form.serializeArray(),
+    beforeSend: function(){
+      msgBox.text('');
+    },
+    success: function(resp){
+      if (apiEndpt == 'roles') {
+        getRolesPagingList()
+      } else {
+        getPermissionsPagingList()
+      }
+    },
+    error: function(jq, error){
+      handleAjaxError(jq, null, form.attr('id'), msgBox);
+    }
+  })
+});
+$("#bulkactionsRoles, #bulkactionsPerms").on('submit',function(event){
+      event.preventDefault();
+      const $submitBtn = $(this).find('button[type=submit]');
+      const forResource = $(this).find('input[name=resource]');
+      const listFormId = `bulkaction_form_${forResource.val()}`;
+      const $listForm = $(`#${listFormId}`);
+      const btnText = $submitBtn.text();
+      var $checkedCheckboxes = $(`#${listFormId} input[name="chkrow[]"]:checked`);
+      var countChecked = $checkedCheckboxes.length;
+  console.log('Lits: ', $checkedCheckboxes, $listForm )
+      if(countChecked == 0){ 
+        showErrorToaster('Please select atleast one row.');
+        return false;
+      };
+      if (!confirm('Are you sure?')) return false;
+      $.ajax({
+      url: `/ausr/api/acl/bulkActions`,
+      headers: {'X-Requested-With': 'XMLHttpRequest', 'Accept-Language': lang },
+      data: $listForm.serialize() + "&" + $(this).serialize(),
+      method: 'PUT',
+      beforeSend: function(){        
+         $submitBtn.text('Applying').attr('disabled', true);
+      },
+      success : function(resp){
+        showSuccessToaster(resp.message);
+        if (forResource.val() == 'role') {
+          getRolesPagingList()
+        } else if(forResource.val() == 'permission') {
+          getPermissionsPagingList()
+        }
+      },
+      error: function(jqXHR,error1, errorThrown){
+        handleAjaxError(jqXHR,error1, errorThrown); 
+      },
+      complete: function(){
+        $submitBtn.text(btnText).attr('disabled', false);
+      }
+    })     
+});
+
+$(document).ready(function(){
+  getRolesPagingList();
+  getPermissionsPagingList();
+  setTimeout(() => {
+    let tableHtml =  `<thead><tr><th>#</th>`;
+    rolesList.forEach(function(role,i){
+      tableHtml += `<th>${role.name}</th>`
+    });
+    tableHtml += `</tr></thead><tbody>` ;
+    permsList.forEach(function(perm,i){
+      tableHtml += `<tr><td>${perm.name}</td>`;
+        rolesList.forEach(function(role1,i){
+          let isExists = role1.permissions.findIndex(el => el.name == perm.name);
+          tableHtml += `<td><input type="checkbox" name="aclInp_${role1.id}" value="${perm.id}" ${isExists >= 0 ? 'checked' : ''}  /></td>`
+        }); 
+        tableHtml += `</tr>`
+    });
+  //   console.log('roles: ', rolesList);
+  // console.log('perms: ', permsList);
+  tableHtml += `</tbody>` ;
+  $("#aclTable").html(tableHtml);
+  }, 500)
+})
+
+// Role Perm ACL FORM
+$("#aclRolePerm").on('submit', function(e){
+  e.preventDefault();
+  $.ajax({
+    url: '/ausr/api/acl/assign-permissions',
+    headers: {
+
+    },
+    method: 'post',
+    cache: false,
+    data: $(this).serializeArray(),
+    success: function(resp){
+      showSuccessToaster();
+    },
+    error: function(jqXHR, error, errorThrown){
+      handleAjaxError(jqXHR, errorThrown, $(this).attr('id'))
+    }
+  })
+})
+</script>
+</body>
+</html>

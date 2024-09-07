@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="<%= locals.lang%>">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%=title%></title>
+    <%- include('partials/header') -%>
+    <script>
+      //  var translation = JSON.parse('<%- JSON.stringify(translation.admin)%>');
+      const baseUrl = '<%= process.env.APP_BASE_URL%>';
+  </script>
+  <style>
+    .page-header{ display: flex; align-items: center; justify-content: space-between;}
+  </style>
+</head>
+<body>
+    <main class="main" id="top">
+        <div class="container" data-layout="container">
+          <script>
+            var isFluid = JSON.parse(localStorage.getItem('isFluid'));
+            if (isFluid) {
+              var container = document.querySelector('[data-layout]');
+              container.classList.remove('container');
+              container.classList.add('container-fluid');
+            }
+          </script>
+          <!-- top nav logo search and profile options-->
+          <%- include('partials/top-nav') -%>
+          <div class="row">
+            <div class="col-xl-2">
+              <%- include('partials/sidebar') -%>
+            </div>
+            <div class="col-xl-10">
+              <div class="content">
+                <div class="row g-3 mb-3">
+                 <div class="page-header">
+                  <h2><%= translation.admin.manage%> <%= translation.admin.sitemaps%></h2>     
+                  <div>
+                    <!-- <a href="/admin/sitemaps/add" class="btn btn-primary btn-sm"><%= translation.admin.addNew%></a> -->
+                    <button class="btn btn-primary btn-sm"  onclick="generateSitemap();"><%= translation.admin.generate%></button></div>         
+                 </div>
+                 <div class="page-content">
+                  <div class="row">
+                    <div class="col-md-12">
+                      <div class="card">                        
+                        <div class="card-body">                         
+                          <div class="row">
+                            <div class="col-md-7">                              
+                              <div class="actions" style="min-height: 40px;">                              
+                                <form id="bulkactions">
+                                  <div class="input-group">                                    
+                                    <select class="input-sm form-control w-auto" placeholder="" name="action" >
+                                      <option value=""><%= translation.admin.choose%></option>
+                                      <option value="delete"><%= translation.admin.delete%></option>
+                                      <option value="make_draft"><%= translation.admin.makeDraft%></option>
+                                      <option value="make_active"><%= translation.admin.makeActive%></option>
+                                    </select>
+                                    <button class="btn btn-primary btn-sm" type="submit" id="button-addon1"><%= translation.admin.submit%></button>
+                                  </div>
+                                </form>  
+                              </div>
+                            </div>
+                           
+                            <div class="col-md-5 ajpaging">
+                              
+                            </div>
+                          </div>
+                        <div class="table-responsive mt-2">
+                          <form name="list" id="bulkaction_form">
+                          <table id="listajax" class="table table-striped">
+                            <thead>
+                              <tr>
+                                <th><input type="checkbox" name="checkall" id="checkall" onClick="check_uncheck_checkbox(this.checked);" /></th>
+                                <th scope="col"><%= translation.admin.name%></th>
+                                <th scope="col"><%= translation.admin.path%></th>
+                                <th scope="col"><%= translation.admin.size%></th>
+                                <th scope="col"><%= translation.admin.modifiedDate%></th>
+                                <th scope="col"><%= translation.admin.createdDate%></th>
+                              </tr>
+                            </thead>
+                              <tbody>
+                                
+                              </tbody>
+                              <tfoot>
+                                <tr>
+                                  <th><input type="checkbox" name="checkall" id="checkall" onClick="check_uncheck_checkbox(this.checked);" /></th>
+                                  <th scope="col"><%= translation.admin.name%></th>
+                                  <th scope="col"><%= translation.admin.path%></th>
+                                  <th scope="col"><%= translation.admin.size%></th>
+                                  <th scope="col"><%= translation.admin.modifiedDate%></th>
+                                  <th scope="col"><%= translation.admin.createdDate%></th>
+                                </tr>
+                              </tfoot>
+                          </table>
+                        </form>
+                        </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>                  
+                 </div>
+                  <footer class="footer">
+                    <%- include('partials/footer')-%>
+                  </footer>
+              </div>         
+            </div>
+            </div>
+          </div> 
+      </main>
+    <!-- Bootstrapping js -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min" integrity="sha384-OERcA2EqjJCMA+/3y+gxIOqMEjwtxJY7qPCqsdltbNJuaOe923+mo//f6V8Qbsw3" crossorigin="anonymous"></script>
+    <script src="/static/js/theme"></script>
+    <script src="/static/js/jquery-3.7.min"></script>
+    <%- include('partials/scripts') -%>
+    <!-- <script src="/static/js/plugins/toastr/toastr.min"></script> -->
+<script>
+  var lang = '<%= locals.lang %>';
+   var $lisForm = $("#bulkaction_form");
+  var $sortAsc = '<i class="fa fa-sort-alpha-asc"></i>';
+  var $sortDesc = '<i class="fa fa-sort-alpha-desc"></i>';
+  var $sortOn = '';
+  var $sortBy = '';
+  var $sortSelect = $("#sort");
+  function check_uncheck_checkbox(isChecked) {
+        if(isChecked) {
+            $('input[name="chkrow[]"]').each(function() {this.checked = true;});
+        } else {
+            $('input[name="chkrow[]"]').each(function() {this.checked = false;});
+        }
+        $('input[name="checkall"]').each(function() {this.checked = isChecked;});
+    }
+</script>
+<script>
+$(document).ready(function(e){
+  getPagingList();
+  $("#bulkactions").hide();
+})
+
+$(document).on('change', 'input[name="checkall"], input[name="chkrow[]"]', function() {
+  var $checkedCheckboxes = $('input[name="chkrow[]"]:checked');
+      // const $submitBtn = $(this).find('button[type=submit]');
+      // const btnText = $submitBtn.text();
+      var countChecked = $checkedCheckboxes.length;
+      console.log('countChecked: ', countChecked);
+      if(countChecked > 0){
+        $("#bulkactions").show();
+      } else {
+        $("#bulkactions").hide();
+      }
+});
+
+$("#bulkactions").on('submit',function(event){
+      event.preventDefault();
+      var $checkedCheckboxes = $('input[name="chkrow[]"]:checked');
+      const $submitBtn = $(this).find('button[type=submit]');
+      const btnText = $submitBtn.text();
+      var countChecked = $checkedCheckboxes.length;
+      
+      if(countChecked == 0){ 
+        showErrorToaster('Please select atleast one row.');
+        return false;
+      };
+      if (!confirm('Are you sure?')) return false;
+      $.ajax({
+      url: `/ausr/api/sitemaps/bulkActions`,
+      headers: {'X-Requested-With': 'XMLHttpRequest', 'Accept-Language': lang },
+      data: $lisForm.serialize() + "&" + $(this).serialize(),
+      method: 'PUT',
+      beforeSend: function(){
+        
+         $submitBtn.text('Applying').attr('disabled', true);
+        //button.attr('disabled','disabled');
+      },
+      success : function(resp){
+        getPagingList();
+        showSuccessToaster(resp.message) 
+      },
+      error: function(jqXHR,error1, errorThrown){
+        handleAjaxError(jqXHR,error1, errorThrown); 
+        // showErrors(mstext);
+        // showErrorToaster(errorThrown,mstext);
+      },
+      complete: function(){
+        $submitBtn.text(btnText).attr('disabled', false);
+        getPagingList();
+      }
+      
+    })     
+      
+});
+var list= [];
+function getPagingList(page=1,sort='id',sortby='desc'){
+   let rowhtml = '';
+if(typeof Number(page) == 'number'){
+    var params = $("#filtersfrm").serializeArray();
+     params.push({name:"page",value:page});
+  
+    if(sort.length > 0 && ["title","createdAt","id"].includes(sort)){
+      params.push({name:"sortOn",value:`${sort}`});
+      params.push({name:"sortBy",value:sortby});
+    }
+    // if(ppage.value != 20){
+      // params.push({name:"perPage", value: ppage.value});
+    // }
+    var str = jQuery.param( params );
+  }else{
+
+  }
+   
+    let apiUrl = typeof Number(page) == 'number' ? '/ausr/api/sitemaps' : page;
+    $.ajax({
+        url: apiUrl,
+        headers: {'X-Requested-With': 'XMLHttpRequest', 'Accept-Language': lang },
+        method: 'GET',
+        beforeSend: function(){
+          $('.page-content').addClass('block');
+          $('.loader').css('visibility','visible');
+        },
+        success: function(resp){
+            if(resp.status = 1){
+              if(resp.data === undefined){
+                showErrorToaster('data is not available!');
+                return false;
+              }
+                if (resp.data.list != undefined && resp.data.list.length > 0) {
+                  list = resp.data.list;
+                    resp.data.list.forEach(function(row,i){
+                      let actbtn = `<a href="javascript:void(0);" onClick="updateReport('${row.id}',${row.isDraft})"><span class="badge bg-${row.isDraft == 1 ? 'danger' : 'info'}">${row.isDraft == 1 ? 'Draft' : 'Active'}</span></a>`
+                      let editBtn = `<a class="dropdown-item" href="/admin/reports/edit?id=${row.id}" target="_blank"><span class="material-symbols-outlined">edit_square</span> Edit</a>`;
+                
+                      rowhtml += `<tr class="gradeC" id="reprow${row.mtime}">
+                                    <td><input type="checkbox" name="chkrow[]" id="rowid_${row.mtime}" value="${row.path}" /></td>
+                                    <td>${row.name}</td>
+                                    <td class="d-flex" style="gap: 1rem;">${row.path} <a href="${baseUrl}${row.path}" target="_blank"><span class="material-symbols-outlined">link</span></a></td>   
+                                    <td>${row.size}</td>   
+                                    <td>${row.modifiedDate}</td>   
+                                    <td>${row.createdDate}</td>
+                                </tr>`;
+                  }); 
+                }else{
+                  rowhtml += `<tr class="gradeC">
+                                  <td colspan="9" style="text-align:center">No data to show</td>                                 
+                              </tr>`;
+                }         
+            $('#listajax tbody').html(rowhtml);
+            $('.ajpaging').html(resp.data.links);
+        }
+        else{
+          showErrorToaster(resp.message);          
+         }
+        },
+        error: function(jqXHR,error, errorThrown){
+            handleAjaxError(jqXHR,error, errorThrown);
+        },
+        complete: function(){
+          $('.page-content').removeClass('block');
+          $('.loader').css('visibility','hidden');
+        }
+    })
+}
+function generateSitemap(){
+    $.ajax({
+      url: '/ausr/api/sitemaps',
+      headers: {'X-Requested-With': 'XMLHttpRequest', 'Accept-Language': lang },
+      method: 'post',
+      beforeSend: function(){
+          
+      },
+      success: function(resp){
+        console.log('resp', resp);
+        if(resp.status = 1){}
+      },
+      error: function(jqXHR,error, errorThrown){
+            handleAjaxError(jqXHR,error, errorThrown);
+      },
+      complete: function(){
+        getPagingList();
+      }
+    })
+}
+</script>
+</body>
+</html>
