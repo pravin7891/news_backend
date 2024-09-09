@@ -2,8 +2,9 @@ import { validateJWT } from "../utils/auth";
 import { HTTP_STATUS } from "../constants/index";
 import { errorUnAuthorized } from "../utils/responses";
 import * as lhRepo from "#repos/loginhistory.repository";
+import { Request, Response, NextFunction } from "express";
 
-const requiresBasicAuthentication = (req, res, next) => {
+const requiresBasicAuthentication = (req: Request, res: Response, next: NextFunction) => {
     if(!req.xhr){
         return res.status(401).json({
             message: "Unauthorized."
@@ -26,7 +27,7 @@ const requiresBasicAuthentication = (req, res, next) => {
     }
   };
 
-const requiresJWTAuthentication = async (req, res, next) => {
+const requiresJWTAuthentication = async (req: Request, res: Response, next: NextFunction) => {
     
     const authHeader = req.headers.authorization;
   

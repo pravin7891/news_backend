@@ -1,10 +1,10 @@
 "use strict";
 import db from "#models";
-const { News, UploadedFile} = await db;
+const { News, UploadedFile, User} = await db;
 import { Op } from "sequelize";
 import isEmpty from "../validations/isEmpty";
 
-const getAllNews = async (s='', page=1, perPage=15, sortOn='pubDate', sortBy='DESC') => {
+export const getAllNews = async (s='', page=1, perPage=15, sortOn='pubDate', sortBy='DESC') => {
   try {
     const where = {};
 
@@ -37,30 +37,45 @@ const getAllNews = async (s='', page=1, perPage=15, sortOn='pubDate', sortBy='DE
   } catch(e) { console.log("DB ERROR: ", e)}
   finally {}
 }
+export const getNewsBySlug = async (slug, includeImage= false, includeUser = false) => {
+  try {
+    const opt = { where: { slug }}
+    opt.include = [];
+    if(includeImage){
+      opt.include.push({ model: UploadedFile, as: "files"})
+    }
+    if(includeUser){
+      opt.include.push({ model: User, as: "user", attributes: ['id', 'firstName', 'email']})
+    }
+    return await News.findOne(opt); 
+  } finally {}
+}
 
-const getNews = async (id, includeImage= false) => {
+export const getNews = async (id, includeImage= false, includeUser = false) => {
     try {
       const opt = {}
+      opt.include = [];
       if(includeImage){
-        opt.include = [
-          { model: UploadedFile, as: "files"},
-        ]
+        opt.include.push({ model: UploadedFile, as: "files"})
+      }
+      if(includeUser){
+        opt.include.push({ model: User, as: "user", attributes: ['id', 'firstName', 'email']})
       }
       return await News.findByPk(id, opt); 
     } finally {}
 }
-const getNewsByReportId = async (reportId) => {
+export const getNewsByReportId = async (reportId) => {
   try {
     return await News.findOne({ 
       where: { reportId } }); 
   } finally {}
 }
-const storeNews = async (createObj) => {
+export const storeNews = async (createObj) => {
   try {
     return await News.create(createObj); 
   } finally {}
 }
-const updateNews = async (id, updateObj, clearUploadedFiles = false) => {
+export const updateNews = async (id, updateObj, clearUploadedFiles = false) => {
   try {
     await UploadedFile.destroy({
       where: {
@@ -75,7 +90,7 @@ const updateNews = async (id, updateObj, clearUploadedFiles = false) => {
     });
   } finally {}
 }
-const bulkDeleteByIds = async (ids=[]) => {
+export const bulkDeleteByIds = async (ids=[]) => {
   try {
     return await News.destroy({
       where: {
@@ -86,7 +101,7 @@ const bulkDeleteByIds = async (ids=[]) => {
     });
   } finally {}
 }
-const bulkUpdateByIds = async (ids, updateObj) => {
+export const bulkUpdateByIds = async (ids, updateObj) => {
   try {
     return await News.update(updateObj, {
       where: {
@@ -96,7 +111,4 @@ const bulkUpdateByIds = async (ids, updateObj) => {
       }
     });
   } finally {}
-}
-export  {
-  getAllNews, storeNews, getNews, getNewsByReportId, updateNews,  bulkDeleteByIds, bulkUpdateByIds
 }

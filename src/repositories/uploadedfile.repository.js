@@ -20,40 +20,40 @@ const getAllUploadedFiles = async (s='', page=1, perPage=15) => {
     const offset = (page - 1) * perPage;
     const options = {
           }
-    const resultCount = await sequelize.models.UploadedFile.count({
+    const resultCount = await UploadedFile.count({
       where
     });
     options.where = where; 
-    const list = await sequelize.models.UploadedFile.findAll(options); 
+    const list = await UploadedFile.findAll(options); 
     return { list, totalCount: resultCount};
   } finally {}
 }
 
 const getUploadedFile = async (id) => {
     try {
-      return await sequelize.models.UploadedFile.findByPk(id); 
+      return await UploadedFile.findByPk(id); 
     } finally {}
 }
 const getUploadedFileByReportId = async (reportId) => {
   try {
-    return await sequelize.models.UploadedFile.findOne({ 
+    return await UploadedFile.findOne({ 
       where: { reportId } }); 
   } finally {}
 }
 const storeUploadedFile = async (createObj) => {
   try {
-    return await sequelize.models.UploadedFile.create(createObj); 
+    return await UploadedFile.create(createObj); 
   } finally {}
 }
-const updateUploadedFile = async (id, updateObj) => {
+const updateUploadedFile = async (id, updateObj, uploadedType) => {
   try {
-    await sequelize.models.UploadedFile.destroy({
+    await UploadedFile.destroy({
       where: {
         uploadableId: id,
-        uploadableType: 'pressrelease'
+        uploadableType: uploadedType
       },
     });
-    return await sequelize.models.UploadedFile.update(updateObj, {
+    return await UploadedFile.update(updateObj, {
       where: {
         id
       }
@@ -62,10 +62,10 @@ const updateUploadedFile = async (id, updateObj) => {
 }
 const deleteUploadedByIds = async (uploadableIds=[], uploadableType) => {
   try {
-    return await sequelize.models.UploadedFile.destroy({
+    return await UploadedFile.destroy({
       where: {
         uploadableId: {
-          [Op.in]: ids
+          [Op.in]: uploadableIds
         },
         uploadableType
       }

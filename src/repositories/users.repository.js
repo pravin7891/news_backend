@@ -1,6 +1,6 @@
 import validator from 'validator';
 import db from "#models";
-const { User, Role, Permission, Loginhistory } = await db;
+const { User, Role, Permission, Loginhistory, News } = await db;
 // import Permission from "./permission";
 import { Op } from "sequelize";
 import { getCurrentDT } from '#utils';
@@ -14,7 +14,12 @@ export const getAllUsers = async () => {
 
 export const getUserByPk = async (id) => {
     try {
-      const user = await User.findByPk(id); 
+      const opt = {}
+      opt.include = [];
+      if(includeUser){
+        opt.include.push({ model: News, as: "news"})
+      }
+      const user = await User.findByPk(id, opt); 
       return user;
     } finally {}
 }
@@ -51,6 +56,7 @@ export const getUserProfile = async ( id ) => {
           as: "roles", 
           attributes: ['id', 'name']        
         },
+        { model: News, as: "news"}
       ], 
       where: { id } }); 
     return user;

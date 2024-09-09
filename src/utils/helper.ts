@@ -1,8 +1,8 @@
 import bcrypt from "bcrypt";
 
-export const encryptString = (str) => bcrypt.hashSync(str, bcrypt.genSaltSync(8));
+export const encryptString = (str: string) => bcrypt.hashSync(str, bcrypt.genSaltSync(8));
 
-export const generateRandom = (length) => {
+export const generateRandom = (length: number) => {
     let result = '';
     const characters =
       'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
@@ -13,4 +13,6 @@ export const generateRandom = (length) => {
     return result;
   };
 
-export const includesAny = (arr, values = ['admin', 'administrator', 'root']) => values.some(v => arr.includes(v));
+export const includesAny = (arr: Array<any>, values = ['admin', 'administrator', 'root']) => values.some(v => arr.includes(v));
+export const getSiteUrl = (str: string) => `${process.env.FE_BASE_URL}${str}`;
+export const getCmsUrl = (str: string) => `${process.env.APP_BASE_URL}${str}`;

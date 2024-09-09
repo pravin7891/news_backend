@@ -1,7 +1,7 @@
 'use strict';
 
 /** @type {import('sequelize-cli').Migration} */
-export  {
+module.exports =  {
   async up (queryInterface, Sequelize) {
     /**
      * Add seed commands here.

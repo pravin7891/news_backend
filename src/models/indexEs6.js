@@ -8,14 +8,12 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
 const db = {};
-console.log("Crdds: ", process.env.DB_DATABASE, process.env.DB_USER, process.env.DB_PASSWORD)
 const sequelize = new Sequelize(process.env.DB_DATABASE, process.env.DB_USER, process.env.DB_PASSWORD, {
     host: process.env.DB_HOST,
     dialect: 'mysql' /* one of 'mysql' | 'postgres' | 'sqlite' | 'mariadb' | 'mssql' | 'db2' | 'snowflake' | 'oracle' */
   });
 
 export default (async () => {
-  console.log("basename: ", basename);
   const files = readdirSync(__dirname)
     .filter(
       file => {

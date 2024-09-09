@@ -1,36 +1,19 @@
 'use strict';
 /** @type {import('sequelize-cli').Migration} */
-export default {
+module.exports =  {
   async up(queryInterface, Sequelize) {
-    await queryInterface.createTable('News', {
+    await queryInterface.createTable('acl_permissions', {
       id: {
         allowNull: false,
         autoIncrement: true,
         primaryKey: true,
         type: Sequelize.INTEGER
       },
-      userId: {
-        type: Sequelize.INTEGER
-      },
-      headline: {
-        type: Sequelize.STRING
-      },
-      slug: {
-        type: Sequelize.STRING
-      },
-      featuredImage: {
+      name: {
         type: Sequelize.STRING
       },
       description: {
-        type: Sequelize.STRING(1000),
-        allowNull: true,
-      },
-      content: {
-        type: Sequelize.TEXT('long')
-      },
-      isPublished: {
-        type: Sequelize.BOOLEAN,
-        defaultValue: false,
+        type: Sequelize.STRING
       },
       createdAt: {
         allowNull: false,
@@ -43,6 +26,6 @@ export default {
     });
   },
   async down(queryInterface, Sequelize) {
-    await queryInterface.dropTable('News');
+    await queryInterface.dropTable('acl_permissions');
   }
 };

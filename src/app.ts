@@ -3,34 +3,30 @@
 import express from "express";
 const app: express.Express = express();
 // const bodyParser = require('body-parser');
+import cors from "cors";
 import bodyParser from "body-parser";
 import {siteRouter} from './routes/site';
-// const siteRouter = require('./routes/site');
-// const adminRouter = require('./routes/admin');
-// const adminApiRouter = require('./routes/api.admin');
 import adminApiRouter from "./routes/api.admin";
 // const authRouter = require('./routes/auth');
 import authRouter from "./routes/auth";
-import 'dotenv/config';
+import dotenv from "dotenv";
+dotenv.config();
 // const helper = require('./resources/utils');
 import * as helper from "./resources/utils/index";
 import * as aclHelper from './resources/utils/acl_helper.js';
 import {Routes} from './routes/customRoutes.js';
 import session from 'express-session';
+import path from "path";
 // import "./passport";
 // import SequelizeStore from "connect-session-sequelize"; //(session.Store);
 import { createLogger, format, transports} from 'winston';
+app.use(cors());
 const {combine, printf, timestamp, metadata} = format;
 //initialize Database
 // @type-ignore
 import obj from "#models";
 const { sequelize } = await obj;
-declare namespace Express {
-  export interface Request {
-     user?: object
-     session?: object
-  }
-}
+
 // console.log("DB:" , await obj);
 (async function(){
   try {
@@ -42,6 +38,7 @@ declare namespace Express {
 })();
 
 import { requiresJWTAuthentication } from './middlewares/index.js';
+import { errorHandler } from "./middlewares/errors.middleware";
 const loggerFormat = printf(({level, message, timestamp, ...metadata}) =>{
   let msg =   `{timestamp: ${timestamp} level: ${level} message: ${message}}`;
   if(metadata){
@@ -54,19 +51,19 @@ const loggerFormat = printf(({level, message, timestamp, ...metadata}) =>{
   }
 });
 
-global.logger = createLogger({
-  format: combine(timestamp(),loggerFormat),
-  transports: [
-    new transports.Console({
-      level: 'info'
-    })
-  ]
-})
-//app.use(express.static('public'));
-app.use('/static/', express.static( import.meta.dirname + '/public/static' ));
-app.use('/plugins/', express.static( import.meta.dirname + '/public/plugins' ));
-app.use('/assets/', express.static( import.meta.dirname + '/public/assets' ));
-app.use('/sitemaps/', express.static( import.meta.dirname + '/public/sitemaps' ));
+// global.logger = createLogger({
+//   format: combine(timestamp(),loggerFormat),
+//   transports: [
+//     new transports.Console({
+//       level: 'info'
+//     })
+//   ]
+// })
+app.use(express.static(path.join(import.meta.dirname, '../public')));
+app.use('/static/', express.static( import.meta.dirname + '../public/static' ));
+app.use('/plugins/', express.static( import.meta.dirname + '../public/plugins' ));
+app.use('/assets/', express.static( import.meta.dirname + '../public/assets' ));
+app.use('/sitemaps/', express.static( import.meta.dirname + '../public/sitemaps' ));
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
 // const seqSessionStore = new SequelizeStore({
@@ -81,23 +78,23 @@ app.use(session({
 }));
 // seqSessionStore.sync(); 
 //expose url to view
-app.use ((req, res, next) => {
-  let baseUrl = '';
-  res.app.locals.originalUrl = req.originalUrl;
-  res.app.locals.url = req.url;
-  res.app.locals.query = req.query;
-  res.app.locals.urlSegments = req.originalUrl.replace(/^\/+|\/+$/g, '');
-  if(res.app.locals.originalUrl.indexOf('?') > 0) {
-    res.app.locals.originalUrl = res.app.locals.originalUrl.split('?')[0];
-  }
-  res.app.locals.baseUrl = baseUrl = `${req.protocol}://${req.get('host')}`;
-  res.app.locals.adminBaseUrl = `${baseUrl}/admin/`;
-  // res.app.locals.userPermissions = req.session.userPermissions ?? []
-  //req.app.locals.userPermissions = req.session?.user?.userPermissions ?? []
-  global.authUser = req.session?.user ?? {}
-  res.app.locals.cookieMaxAge = req.session.cookie.maxAge;
-  next();
-});
+// app.use ((req, res, next) => {
+//   let baseUrl = '';
+//   res.app.locals.originalUrl = req.originalUrl;
+//   res.app.locals.url = req.url;
+//   res.app.locals.query = req.query;
+//   res.app.locals.urlSegments = req.originalUrl.replace(/^\/+|\/+$/g, '');
+//   if(res.app.locals.originalUrl.indexOf('?') > 0) {
+//     res.app.locals.originalUrl = res.app.locals.originalUrl.split('?')[0];
+//   }
+//   res.app.locals.baseUrl = baseUrl = `${req.protocol}://${req.get('host')}`;
+//   res.app.locals.adminBaseUrl = `${baseUrl}/admin/`;
+//   // res.app.locals.userPermissions = req.session.userPermissions ?? []
+//   //req.app.locals.userPermissions = req.session?.user?.userPermissions ?? []
+//   global.authUser = req.session?.user ?? {}
+//   res.app.locals.cookieMaxAge = req.session.cookie.maxAge;
+//   next();
+// });
 ;
 // add localization here
 //const i18next = require('i18next');
@@ -126,17 +123,5 @@ app.use('/api/auth/', authRouter);
 app.use('/api/usr/', requiresJWTAuthentication, adminApiRouter);
 // app.locals.ADMINURL = 
 //error handling
-function logErrors (err, req, res, next) {
-  console.error(err.stack)
-  next(err)
-}
-function errorHandler (err, req, res, next) {
-  if(req.xhr){
-  } else {
-    console.error("Error", err.message, err);
-    return res.status(500).json({ message: 'Something went wrong!'});
-  }
-}
-app.use(logErrors)
-app.use(errorHandler)
+app.use(errorHandler);
 export default app;

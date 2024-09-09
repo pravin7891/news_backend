@@ -14,10 +14,10 @@ export default (sequelize, DataTypes) => {
      */
     static associate(models) {
       // define association here
-      // this.hasMany(models.Report,{
-      //   foreignKey: 'userId',
-      //   as: "reports"
-      // });
+      this.hasMany(models.News,{
+        foreignKey: 'userId',
+        as: "news"
+      });
 
       this.belongsToMany(models.Role, {
         through: 'users_roles',
@@ -49,6 +49,7 @@ export default (sequelize, DataTypes) => {
   }, {
     sequelize,
     timestamps: true,
+    paranoid: true,
     tableName: 'users',
     modelName: 'User',
   });

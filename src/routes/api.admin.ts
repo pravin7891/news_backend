@@ -6,7 +6,8 @@ import express from 'express';
 var adminApiRouter = express.Router();
 // import { permissionCheck } from '../middlewares/rbac.middleware.js';
 import multer from 'multer';
-const upload = multer({ dest: 'public/assets/' })
+const upload = multer({ dest: './uploads' })
+import DtoValidate from "../middlewares/dtoValidation.middleware";
 // import {}
 // const { getAllReports, addReport, updateReport, applyBulkActions} = require('../controllers/backend/api/reports.controller');
 // const { getAllCategories, applyBulkActionsCategories, storeCategory} = require('../controllers/backend/api/categories.controller');
@@ -14,7 +15,10 @@ const upload = multer({ dest: 'public/assets/' })
 // const prApiController = require('../controllers/backend/api/pr.controller');
 // const newsApiController = require('../controllers/backend/api/news.controller');
 import { getProfile, updateProfile, logoutUser } from '../controllers/backend/api/profile.controller';
-// import { getAllNews, addNews, getNews, updateNews } from "../controllers/backend/api/news.controller.js"
+import { UpdateProfileDto } from '../dto/users/user.dto';
+import { getAllNews, addNews, getNews, updateNews } from "../controllers/backend/api/news.controller"
+import { CreateNewsDto, PatchNewsDto } from '../dto/news.dto';
+import UniqueValue from '../middlewares/uniqueSlug.middleware';
 // const sitemapApiController = require('../controllers/backend/api/sitemap.controller');
 // const uploadsApiController = require('../controllers/backend/api/uploads.controller');
 // const { getRoles, storeRole, storePermission, getPermissions, assignPermissionsToRoles, applyBulkActions:applyBulkActionsAcl} = require('../controllers/backend/api/acl.controller');
@@ -34,11 +38,11 @@ import { getProfile, updateProfile, logoutUser } from '../controllers/backend/ap
 // adminApiRouter.put('/users/bulkActions', applyBulkActionsUsers);
 
 //News
-// adminApiRouter.route('/news')
-//                 .get(getAllNews)
-//                  .post(upload.single('featuredImage'), addNews);
-// adminApiRouter.route('/news/:id').get(getNews)
-//                 .post(upload.single('featuredImage'), updateNews);
+adminApiRouter.route('/news')
+                .get(getAllNews)
+                 .post(upload.single('featuredImage'), DtoValidate(CreateNewsDto), addNews);
+adminApiRouter.route('/news/:id').get(getNews)
+                .post(upload.single('featuredImage'), DtoValidate(PatchNewsDto), updateNews);
 //Pressreleases
 // adminApiRouter.route('/pressreleases')
 //                 .get(prApiController.getAllPressreleases)
@@ -61,10 +65,7 @@ import { getProfile, updateProfile, logoutUser } from '../controllers/backend/ap
 // adminApiRouter.get('/profile', permissionCheck('manage_categories'), getProfile)
 adminApiRouter.route('/profile')
                 .get(getProfile)
-                .post((req,res,next) => {
-                    console.log("Route method middleware");
-                    next();
-                },updateProfile);
+                .post(upload.single('profilePicture'), DtoValidate(UpdateProfileDto), updateProfile);
 adminApiRouter.post('/logout', logoutUser);
 
 //Uploads

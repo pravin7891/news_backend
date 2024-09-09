@@ -1,27 +1,30 @@
 'use strict';
 /** @type {import('sequelize-cli').Migration} */
-export default {
+module.exports = {
   async up(queryInterface, Sequelize) {
-    await queryInterface.createTable('pressreleases', {
+    await queryInterface.createTable('uploadedfiles', {
       id: {
         allowNull: false,
         autoIncrement: true,
         primaryKey: true,
         type: Sequelize.INTEGER
       },
-      userId: {
+      name: {
+        type: Sequelize.STRING
+      },
+      path: {
+        type: Sequelize.STRING
+      },
+      uploadableId: {
         type: Sequelize.INTEGER
       },
-      title: {
+      uploadableType: {
         type: Sequelize.STRING
       },
-      slug: {
-        type: Sequelize.STRING
+      filesize: {
+        type: Sequelize.INTEGER
       },
-      featuredImage: {
-        type: Sequelize.STRING
-      },
-      content: {
+      filetype: {
         type: Sequelize.STRING
       },
       createdAt: {
@@ -31,14 +34,10 @@ export default {
       updatedAt: {
         allowNull: false,
         type: Sequelize.DATE
-      },      
-      updatedBy: {
-        allowNull: false,
-        type: Sequelize.INTEGER
       }
     });
   },
   async down(queryInterface, Sequelize) {
-    await queryInterface.dropTable('pressreleases');
+    await queryInterface.dropTable('uploadedfiles');
   }
 };

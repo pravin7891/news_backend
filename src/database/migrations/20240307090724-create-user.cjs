@@ -22,6 +22,9 @@ module.exports = {
       password: {
         type: Sequelize.STRING
       },
+      profilePicture: {
+        type: Sequelize.TEXT('medium')
+      },
       isEmailVerified: {
         type: Sequelize.BOOLEAN,
         defaultValue: 0
@@ -49,6 +52,10 @@ module.exports = {
       },
       updatedAt: {
         allowNull: false,
+        type: Sequelize.DATE
+      },
+      deletedAt: {
+        allowNull: true,
         type: Sequelize.DATE
       }
     });

@@ -10,10 +10,8 @@ export default (sequelize, DataTypes) => {
      * The `models/index` file will call this method automatically.
      */
     static associate(models) {
-      // define association here
-      // this.belongsTo(models.Report, {
-      //   foreignKey: 'reportId'
-      // })
+      // define association herep
+      this.belongsTo(models.User, { as: "user"})
 
       this.hasMany(models.UploadedFile, {
         foreignKey: 'uploadableId',
@@ -26,20 +24,28 @@ export default (sequelize, DataTypes) => {
     }
   }
   News.init({
+    userId: DataTypes.BIGINT,
     headline: DataTypes.STRING,
     slug: DataTypes.STRING,
     featuredImage: DataTypes.STRING,
     description: DataTypes.STRING,
     content: DataTypes.TEXT('long'),
-    isPublished: DataTypes.BOOLEAN,
+    publishedAt: DataTypes.DATE,
     fullSlug: {
       type: DataTypes.VIRTUAL,
       get(){
           return `/news/${this.slug}`
       }
+    },
+    isPublished: {  
+      type: DataTypes.VIRTUAL,
+      get(){
+        return this.publishedAt != null
+      }
     }
   }, {
     sequelize,
+    paranoid: true,
     timestamps: true,
     modelName: 'News',
     tableName: 'news'

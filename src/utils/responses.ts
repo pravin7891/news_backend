@@ -1,8 +1,8 @@
 import { HTTP_STATUS } from "../constants/index";
 
 export const successWithData = (
-  data,
-  message = `Operation is Successfull`,
+  data: object,
+  message: string = `Operation is Successfull`,
 ) => {
   return {
     statusCode: HTTP_STATUS.OK,
@@ -11,7 +11,7 @@ export const successWithData = (
   };
 };
 
-export const successWithNoData = (message = `Operation is Successfull`) => {
+export const successWithNoData = (message: string = `Operation is Successfull`) => {
   return {
     statusCode: HTTP_STATUS.OK,
     message,
@@ -19,16 +19,18 @@ export const successWithNoData = (message = `Operation is Successfull`) => {
 };
 
 export const successWithPagination = (
-  list,
-  totalPages,
-  currentPage,
-  perPage,
-  message = `Operation is Successfull`,
+  list: Array<any>,
+  totalCount: number,
+  totalPages: number,
+  currentPage: number,
+  perPage: number,
+  message: string = `Operation is Successfull`,
 ) => {
   return {
     statusCode: HTTP_STATUS.OK,
     data: {
       list,
+      totalCount,
       totalPages,
       currentPage,
       perPage,
@@ -37,7 +39,7 @@ export const successWithPagination = (
   };
 };
 
-export const errorWithValidation = (list, msg=`Bad Request`) => {
+export const errorWithValidation = (list: any, msg=`Bad Request`) => {
   return {
     statusCode: HTTP_STATUS.BAD_REQUEST,
     messages: list,
@@ -45,14 +47,14 @@ export const errorWithValidation = (list, msg=`Bad Request`) => {
   };
 };
 
-export const errorWithUnProcessable = (message) => {
+export const errorWithUnProcessable = (message: string) => {
   return {
     statusCode: HTTP_STATUS.UNPROCESSABLE_ENTITY,
     message,
   };
 };
 
-export const errorNotFound = (error = '') => {
+export const errorNotFound = (error: string = '') => {
   return {
     statusCode: HTTP_STATUS.NOT_FOUND,
     error,
@@ -60,7 +62,7 @@ export const errorNotFound = (error = '') => {
   };
 };
 
-export const errorUnAuthorized = (error = '') => {
+export const errorUnAuthorized = (error: string = '') => {
   return {
     statusCode: HTTP_STATUS.UNAUTHORIZED,
     error,
@@ -68,7 +70,7 @@ export const errorUnAuthorized = (error = '') => {
   };
 };
 
-export const errorInternalServer = (error = '') => {
+export const errorInternalServer = (error: string = '') => {
   return {
     statusCode: HTTP_STATUS.INTERNAL_SERVER_ERROR,
     error,
