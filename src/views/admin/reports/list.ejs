@@ -259,7 +259,7 @@ var ppage = document.getElementById('per_Page');
       getPagingList(1, $sortOn, $sortBy);
     }
     function listPerPage(ppage) {
-      getPagingList(1, 'pubDate', 'desc');
+      getPagingList(1, 'publishedAt', 'desc');
     }
 </script>
 <script>
@@ -306,7 +306,7 @@ $("#bulkactions").on('submit',function(event){
       
 });
 var list= [];
-function getPagingList(page=1,sort='pubDate',sortby='desc'){
+function getPagingList(page=1,sort='publishedAt',sortby='desc'){
    let rowhtml = '';
   if(typeof Number(page) == 'number'){
     var params = $("#filtersfrm").serializeArray();

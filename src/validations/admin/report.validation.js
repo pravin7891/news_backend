@@ -18,7 +18,7 @@ const addReportFormValidation = (data) => {
     if(isEmpty(infoTitle)){ errors['infoTitle'] = 'Info Title is Required';}
     if(isEmpty(keyword)){ errors['keyword'] = 'Keyword is Required';}
     if(isEmpty(studyPeriod)){ errors['studyPeriod'] = 'Study Period is Required';}
-    if(isEmpty(pubDate)){ errors['pubDate'] = 'Published Date is Required';}
+    if(isEmpty(pubDate)){ errors['publishedAt'] = 'Published Date is Required';}
     if(isEmpty(pages)){ errors['pages'] = 'Pages is Required';}
     if(isEmpty(forecastYear)){ errors['forecastYear'] = 'Forecast Year is Required';}
     if(isEmpty(marketSizeBaseYear)){ errors['marketSizeBaseYear'] = 'Market Size (Base Year) is Required';}

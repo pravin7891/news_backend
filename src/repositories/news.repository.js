@@ -4,7 +4,7 @@ const { News, UploadedFile, User} = await db;
 import { Op } from "sequelize";
 import isEmpty from "../validations/isEmpty";
 
-export const getAllNews = async (s='', page=1, perPage=15, sortOn='pubDate', sortBy='DESC') => {
+export const getAllNews = async (s='', page=1, perPage=15, sortOn='publishedAt', sortBy='DESC') => {
   try {
     const where = {};
 
