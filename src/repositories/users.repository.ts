@@ -1,31 +1,57 @@
-import validator from 'validator';
 import db from "#models";
-const { User, Role, Permission, Loginhistory, News } = await db;
+const { User, Role, Permission, News } : { User?: any, Role?: any, Permission?: any, News?: any } = await db;
 // import Permission from "./permission";
 import { Op } from "sequelize";
 import { getCurrentDT } from '#utils';
+import { BadRequestException } from '../common/customExceptions';
+import isEmpty from '../validations/isEmpty';
 
-export const getAllUsers = async () => {
+export const getAllUsers = async (s: string, page: number, perPage: number, sortOn: string ='createdAt', sortBy: string ='DESC') => {
   try {
-    const list = await User.findAll(); 
-    return list;
+    const where: any = {};
+
+    if(!isEmpty(s)){
+      where[Op.or] = [
+        {
+          firstName: {
+            [Op.like]: `%${s}%`
+          }
+        }
+      ]
+    }
+    const offset = (page - 1) * perPage;
+    const options = {
+      attributes: {
+        exclude: ["password", "emailVerificationCode", "token", "tokenExpireAt",]
+      },
+      // include: [
+      //   { model: UploadedFile, as: "files"},
+      // ],
+      order: [
+        [sortOn, sortBy.toUpperCase()]
+      ],
+      offset,
+      limit: perPage
+    }
+    const { count, rows } = await User.findAndCountAll(options);
+    return { list: rows, totalCount: count};
   } finally {}
 }
 
-export const getUserByPk = async (id) => {
+export const getUserByPk = async (id:number, includeNews=false) => {
     try {
-      const opt = {}
+      const opt: { include?: Array<any> } = {}
       opt.include = [];
-      if(includeUser){
+      if(includeNews){
         opt.include.push({ model: News, as: "news"})
       }
       const user = await User.findByPk(id, opt); 
       return user;
     } finally {}
 }
-export const getUserByToken = async (token) => {
+export const getUserByToken = async (token: string) => {
   try {
-    const whereObj = {}
+    const whereObj: { token?: string, isActive?: boolean, tokenExpireAt?: any} = {}
     whereObj.token = token;
     whereObj.isActive = true;
     whereObj.tokenExpireAt = {};
@@ -38,15 +64,15 @@ export const getUserByToken = async (token) => {
     return user;
   } finally {}
 }
-export const getUserByEmail = async (email) => {
+export const getUserByEmail = async (email: string) => {
   try {
     const user = await User.findOne({ 
-      attributes: ['id','firstName', 'lastName', 'email', 'password', 'isActive', 'isEmailVerified'],
+      attributes: ['id', 'firstName', 'lastName', 'email', 'password', 'isActive', 'isEmailVerified'],
       where: { email } }); 
     return user;
   } finally {}
 }
-export const getUserProfile = async ( id ) => {
+export const getUserProfile = async ( id: number ) => {
   try {
     const user = await User.findOne({ 
       attributes: [ 'firstName', 'lastName', 'email'],
@@ -62,9 +88,9 @@ export const getUserProfile = async ( id ) => {
     return user;
   } finally {}
 }
-export const getUserACLPermissions = async (email) => {
+export const getUserACLPermissions = async (email: string) => {
   try {
-    const where = {};
+    const where: { email?: string, id?: number} = {};
     //console.log('email: ', email, isNumeric(email));
     if (typeof email == 'string') {
       where.email = email
@@ -88,10 +114,16 @@ export const getUserACLPermissions = async (email) => {
     return user;
   } finally {}
 }
-export const storeUser = async (createObj) => {
+export const storeUser = async (createObj: object) => {
   try {
+    console.log('STIREUSER', createObj)
+    // catch (e) {
+    //   console.log('STIREUSER ERR',e)
+    //   throw new BadRequestException(e.message)
+      
+    // }
     return await User.create(createObj); 
-  } finally {}
+  }  finally { }
 }
 
 export const bulkDeleteByIds = async (ids=[]) => {
@@ -106,7 +138,7 @@ export const bulkDeleteByIds = async (ids=[]) => {
   } finally {}
 }
 
-export const updateUser = async (user, updateObj) => {
+export const updateUser = async (user: any, updateObj: object) => {
   try {
     return await user.update(updateObj);
   } finally {}

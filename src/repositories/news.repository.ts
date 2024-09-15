@@ -1,12 +1,12 @@
 "use strict";
 import db from "#models";
-const { News, UploadedFile, User} = await db;
+const { News, UploadedFile, User}: { News?: any, UploadedFile?: any, User?: any } = await db;
 import { Op } from "sequelize";
 import isEmpty from "../validations/isEmpty";
 
 export const getAllNews = async (s='', page=1, perPage=15, sortOn='publishedAt', sortBy='DESC') => {
   try {
-    const where = {};
+    const where: any = {};
 
     if(!isEmpty(s)){
       where[Op.or] = [
@@ -18,7 +18,7 @@ export const getAllNews = async (s='', page=1, perPage=15, sortOn='publishedAt',
       ]
     }
     const offset = (page - 1) * perPage;
-    const options = {
+    const options: any = {
       include: [
         { model: UploadedFile, as: "files"},
       ],
@@ -28,18 +28,16 @@ export const getAllNews = async (s='', page=1, perPage=15, sortOn='publishedAt',
       offset,
       limit: perPage
     }
-    const resultCount = await News.count({
-      where
-    });
+    const resultCount = await News.count({ where });
     options.where = where; 
     const list = await News.findAll(options); 
     return { list, totalCount: resultCount};
   } catch(e) { console.log("DB ERROR: ", e)}
   finally {}
 }
-export const getNewsBySlug = async (slug, includeImage= false, includeUser = false) => {
+export const getNewsBySlug = async (slug: string, includeImage= false, includeUser = false) => {
   try {
-    const opt = { where: { slug }}
+    const opt: { where?: any, include?: Array<any>} = { where: { slug }}
     opt.include = [];
     if(includeImage){
       opt.include.push({ model: UploadedFile, as: "files"})
@@ -51,9 +49,9 @@ export const getNewsBySlug = async (slug, includeImage= false, includeUser = fal
   } finally {}
 }
 
-export const getNews = async (id, includeImage= false, includeUser = false) => {
+export const getNews = async (id: number, includeImage= false, includeUser = false) => {
     try {
-      const opt = {}
+      const opt: { where?: any, include?: Array<any>} = {}
       opt.include = [];
       if(includeImage){
         opt.include.push({ model: UploadedFile, as: "files"})
@@ -64,18 +62,18 @@ export const getNews = async (id, includeImage= false, includeUser = false) => {
       return await News.findByPk(id, opt); 
     } finally {}
 }
-export const getNewsByReportId = async (reportId) => {
+export const getNewsByReportId = async (reportId: number) => {
   try {
     return await News.findOne({ 
       where: { reportId } }); 
   } finally {}
 }
-export const storeNews = async (createObj) => {
+export const storeNews = async (createObj: object) => {
   try {
     return await News.create(createObj); 
   } finally {}
 }
-export const updateNews = async (id, updateObj, clearUploadedFiles = false) => {
+export const updateNews = async (id: number, updateObj: object, clearUploadedFiles = false) => {
   try {
     await UploadedFile.destroy({
       where: {
@@ -101,7 +99,7 @@ export const bulkDeleteByIds = async (ids=[]) => {
     });
   } finally {}
 }
-export const bulkUpdateByIds = async (ids, updateObj) => {
+export const bulkUpdateByIds = async (ids: Array<number>, updateObj: object) => {
   try {
     return await News.update(updateObj, {
       where: {

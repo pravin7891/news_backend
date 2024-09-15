@@ -1,12 +1,12 @@
 "use strict";
 import db from "#models";
-const { UploadedFile } = await db;
+const { UploadedFile }: { UploadedFile?: any } = await db;
 import { Op } from "sequelize";
 import isEmpty from "../validations/isEmpty";
 
 const getAllUploadedFiles = async (s='', page=1, perPage=15) => {
   try {
-    const where = {};
+    const where: any = {};
 
     if(!isEmpty(s)){
       where[Op.or] = [
@@ -18,34 +18,32 @@ const getAllUploadedFiles = async (s='', page=1, perPage=15) => {
       ]
     }
     const offset = (page - 1) * perPage;
-    const options = {
-          }
-    const resultCount = await UploadedFile.count({
-      where
-    });
+    const options: { where?: any} = { }
+
+    const resultCount = await UploadedFile.count({ where });
     options.where = where; 
     const list = await UploadedFile.findAll(options); 
     return { list, totalCount: resultCount};
   } finally {}
 }
 
-const getUploadedFile = async (id) => {
+const getUploadedFile = async (id: number) => {
     try {
       return await UploadedFile.findByPk(id); 
     } finally {}
 }
-const getUploadedFileByReportId = async (reportId) => {
+const getUploadedFileByReportId = async (reportId: number) => {
   try {
     return await UploadedFile.findOne({ 
       where: { reportId } }); 
   } finally {}
 }
-const storeUploadedFile = async (createObj) => {
+const storeUploadedFile = async (createObj: any) => {
   try {
     return await UploadedFile.create(createObj); 
   } finally {}
 }
-const updateUploadedFile = async (id, updateObj, uploadedType) => {
+const updateUploadedFile = async (id: number, updateObj: any, uploadedType: string) => {
   try {
     await UploadedFile.destroy({
       where: {
@@ -60,7 +58,7 @@ const updateUploadedFile = async (id, updateObj, uploadedType) => {
     });
   } finally {}
 }
-const deleteUploadedByIds = async (uploadableIds=[], uploadableType) => {
+const deleteUploadedByIds = async (uploadableIds=[], uploadableType: string) => {
   try {
     return await UploadedFile.destroy({
       where: {

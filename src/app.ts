@@ -19,46 +19,25 @@ import session from 'express-session';
 import path from "path";
 // import "./passport";
 // import SequelizeStore from "connect-session-sequelize"; //(session.Store);
-import { createLogger, format, transports} from 'winston';
+import { logger } from '@services';
 app.use(cors());
-const {combine, printf, timestamp, metadata} = format;
 //initialize Database
 // @type-ignore
 import obj from "#models";
 const { sequelize } = await obj;
-
 // console.log("DB:" , await obj);
 (async function(){
   try {
   await sequelize.authenticate();
-  console.log('Database Connection has been established successfully.');
+  logger.debug('Database Connection has been established successfully.');
 } catch (error) {
-  console.error('Unable to connect to the database:', error);
+  logger.error('Unable to connect to the database:', error);
 }
 })();
 
 import { requiresJWTAuthentication } from './middlewares/index.js';
 import { errorHandler } from "./middlewares/errors.middleware";
-const loggerFormat = printf(({level, message, timestamp, ...metadata}) =>{
-  let msg =   `{timestamp: ${timestamp} level: ${level} message: ${message}}`;
-  if(metadata){
-    Object.keys(metadata).forEach((k) =>{
-      if(metadata[k] instanceof Error){
-        metadata[k] = metadata[k].stack;
-      }
-    })
-    msg += ' '+JSON.stringify(metadata);
-  }
-});
 
-// global.logger = createLogger({
-//   format: combine(timestamp(),loggerFormat),
-//   transports: [
-//     new transports.Console({
-//       level: 'info'
-//     })
-//   ]
-// })
 app.use(express.static(path.join(import.meta.dirname, '../public')));
 app.use('/static/', express.static( import.meta.dirname + '../public/static' ));
 app.use('/plugins/', express.static( import.meta.dirname + '../public/plugins' ));

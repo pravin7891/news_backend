@@ -1,11 +1,13 @@
-const { Sequelize, Agency } = require('.');
+"use strict";
+import db from "#models";
+const { Agency }: { Agency?: any } = await db;
 import { Op } from "sequelize";
 
-const getAll = async (page=1, perPage=15, sortOn='createdAt', sortBy='DESC') => {
+export const getAll = async (page=1, perPage=15, sortOn='createdAt', sortBy='DESC') => {
     try {
       const offset = (page - 1) * perPage;
       const where = {}
-      const options = { 
+      const options: any = { 
         order: [
           [sortOn, sortBy.toUpperCase()]
         ],
@@ -30,13 +32,13 @@ const getAll = async (page=1, perPage=15, sortOn='createdAt', sortBy='DESC') => 
     } finally {}
 }
 
-const createAgency = async (data) => {
+export const createAgency = async (data: object) => {
   try {
     return await Agency.create(data); 
   } finally {}
 }
 
-const bulkDeleteByIds = async (ids=[]) => {
+export const bulkDeleteByIds = async (ids=[]) => {
   try {
     return await Agency.destroy({
       where: {
@@ -46,8 +48,4 @@ const bulkDeleteByIds = async (ids=[]) => {
       }
     });
   } finally {}
-}
-
-export  {
-  getAll, createAgency, bulkDeleteByIds
 }

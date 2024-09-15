@@ -5,7 +5,7 @@ import { where } from "sequelize";
 import { TABLE_COLUMNS } from "../constants/index";
 
 
-export const getUserJWTToken = async (user) => {
+export const getUserJWTToken = async (user: any) => {
     if(process.env.ALLOW_MULTILOGINS){
         await loginhistoryRepo.logoutPreviousLogins({
             userId: user.id,
@@ -25,7 +25,7 @@ export const getUserJWTToken = async (user) => {
     return token;
 }
 
-export const userSessionLogout = async (lhId) => {
+export const userSessionLogout = async (lhId: number) => {
     
     // if logout from all devices
     // await loginhistoryRepo.markInvalid(lhId, TABLE_COLUMNS.USERID);

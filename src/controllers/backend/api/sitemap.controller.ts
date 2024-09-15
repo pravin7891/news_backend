@@ -1,33 +1,28 @@
 /**
  * Handle API for Backend for Pressreleases module
  */
-const ejs = require('ejs');
-const dayjs = require('dayjs');
-var utc = require('dayjs/plugin/utc')
-var timezone = require('dayjs/plugin/timezone')
+import { Request, Response, NextFunction } from "express";
+import dayjs from "dayjs";
+import utc from "dayjs/plugin/utc";
+import timezone from "dayjs/plugin/timezone";
 dayjs.extend(utc)
 dayjs.extend(timezone)
-const fs = require('fs');
-const utils = require('../../../resources/utils');
-const builder = require('xmlbuilder');
-const userService = require('../../../models/reports.repository')
+import fs from "fs"
+import { formatBytes } from "#utils";
+import builder from "xmlbuilder"
+import * as newsService from "#repos/news.repository";
 
-const getAllSitemaps = async (req,res,next) => {
+export const getAllSitemaps = async (req: Request, res: Response, next: NextFunction ) => {
     try {
-       const sitemaps = [];
-        // const { list, totalCount } = await prService.getAllPressreleases(s, page, perPage, sortOn, sortBy );
-        // const totalPages = Math.ceil(totalCount / perPage);
-        // const pagin = await ejs.renderFile(__dirname + '../../../../views/admin/partials/api-pagination-link.ejs', {
-        //     current: page, totalPages, totalCount, perPage
-        // });
+       const sitemaps: Array<any> = [];
 
-        const flist = fs.readdirSync('public/sitemaps', { encoding: 'utf8', flag: 'r' });
+        const flist = fs.readdirSync('public/sitemaps', { encoding: 'utf8' });
         flist.forEach(f => {
            const fstat =  fs.statSync('public/sitemaps/' + f);
            sitemaps.push({
              name: f,
              path: `/sitemaps/${f}`,
-             size: utils.formatBytes(fstat.size),
+             size: formatBytes(fstat.size),
              modifiedDate: dayjs(fstat.mtime).format('D MMM, YYYY hh:mm A'),
              createdDate: dayjs(fstat.ctime).format('D MMM, YYYY hh:mm A'),
            })
@@ -42,9 +37,10 @@ const getAllSitemaps = async (req,res,next) => {
         next(error)
     }
 }
-const generateSitemap = async (req,res,next) => {
+
+export const generateSitemap = async (req: Request, res: Response, next: NextFunction) => {
     try {
-       const count = await userService.getReportsCount({ isDraft: 0 });
+       const count = 120; //await newsService.getPostsCount({ isDraft: 0 });
        const totalNoOfStmp = Math.ceil(count/1);
        const reportBaseUrl = `${process.env.APP_BASE_URL}/report/`;
 
@@ -56,9 +52,9 @@ const generateSitemap = async (req,res,next) => {
        for (let index = 1; index <= totalNoOfStmp; index++) {
         const offset = (index - 1) * 1;
         
-        const list = await userService.getReports(offset, 1);
-        const stUrls = [];
-        list.forEach((report) => {
+        const list: Array<any> = []; //await newsService.getPosts(offset, 1);
+        const stUrls: Array<{ loc?: string, lastmod?: string}> = [];
+        list.forEach((report: any) => {
          console.log('updatedAt',report.updatedAt, dayjs(report.updatedAt).format())
          const updatedAt = dayjs(report.updatedAt).tz('Asia/Kolkata', true).format();
          stUrls.push({
@@ -106,12 +102,13 @@ const generateSitemap = async (req,res,next) => {
         next(error) 
     }
 }
-const applyBulkActions = async (req,res,next) => {
+
+export const applyBulkActions = async (req: Request, res: Response, next: NextFunction) => {
     try {
         const {chkrow, action} = req.body;
         switch (action) {
             case 'delete':
-                chkrow.forEach((fpath) => {
+                chkrow.forEach((fpath: string) => {
                     fs.unlinkSync('public' + fpath);
                 })
                 break;
@@ -129,7 +126,4 @@ const applyBulkActions = async (req,res,next) => {
     } catch (error) {
        next(error);
     }
-}
-export  {
-    getAllSitemaps, generateSitemap, applyBulkActions
 }

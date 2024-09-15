@@ -1,10 +1,11 @@
 import nodemailer from "nodemailer";
+import SMTPTransport from "nodemailer/lib/smtp-transport";
 
-export const sendEmail = async (to, subject, body, attachments=[]) => {
-    let config = {
-        pool: true,
+export const sendEmail = async (to: Array<string> | string, subject: string, body: string, attachments: Array<any> = []) => {
+    let config: SMTPTransport.Options = {
+        // pool: true,
         host: process.env.SMTP_EMAIL_HOST,
-        port: process.env.SMTP_EMAIL_PORT,
+        port: Number(process.env.SMTP_EMAIL_PORT),
         secure: false, // upgrade later with STARTTLS
         auth: {
             user: process.env.SMTP_EMAIL_USER,

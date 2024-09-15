@@ -1,6 +1,6 @@
 import { Request, Response, NextFunction } from 'express';
 
-const reportViewHandler = async(req: Request, res: Response, next: NextFunction) => {
+export const newsViewHandler = async(req: Request, res: Response, next: NextFunction) => {
     try {
         const data = {title: 'Show RD page here'}
         res.render('reports/view', data); 
@@ -8,7 +8,7 @@ const reportViewHandler = async(req: Request, res: Response, next: NextFunction)
         next(error);
     }
 } 
-const reportsListViewHandler = async(req: Request, res: Response, next: NextFunction) => {
+export const newsListViewHandler = async(req: Request, res: Response, next: NextFunction) => {
     try {
         const data = {title: 'Show Reports List page here'}
         res.render('reports/list', data); 
@@ -16,7 +16,3 @@ const reportsListViewHandler = async(req: Request, res: Response, next: NextFunc
         next(error); 
     }
 } 
-
-export {
-    reportViewHandler, reportsListViewHandler
-}

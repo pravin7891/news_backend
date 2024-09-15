@@ -47,18 +47,27 @@ export default (sequelize, DataTypes) => {
     tokenExpireAt: DataTypes.DATE,
     isActive: DataTypes.BOOLEAN
   }, {
+    hooks: {
+      beforeCreate: (user, options) => {
+        if(user?.password){
+          // user.password = encryptString(user.password)
+          user.setDataValue('password', encryptString(user.password));
+        }
+        return user;
+      },
+      beforeUpdate: (user, options) => {
+        if(user?.password){
+          // user.password = encryptString(user.password)
+          user.setDataValue('password', encryptString(user.password));
+        }
+        return user;
+      },
+    },
     sequelize,
     timestamps: true,
     paranoid: true,
     tableName: 'users',
     modelName: 'User',
   });
-
-  User.beforeUpdate('updatePassword', (user, opt) => {
-    if(user?.password){
-      user.password = encryptString(user.password)
-    }
-    return user;
-  })
   return User;
 }

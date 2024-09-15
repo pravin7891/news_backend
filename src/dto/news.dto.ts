@@ -1,7 +1,7 @@
 import { IsEmail, IsNumber, IsOptional, IsString, Length, MinLength } from "class-validator";
 import {IsUserEmailAlreadyExist} from "../validations/users.decorator";
 import { IsNewsSlugAlreadyExist } from "../validations/news.decorator";
-interface NewsDTO {
+export interface NewsDTO {
   userId?: string;
   headline?: string;
   slug?: string;
