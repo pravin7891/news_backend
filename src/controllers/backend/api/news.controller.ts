@@ -9,9 +9,10 @@ import * as newsService from "#repos/news.repository";
 import * as uploadedFilesService from "#repos/uploadedfile.repository";
 // const uploadedFilesService = require('#repos/uploadedfile.repository');
 // const {addPrFormValidation} = require('../../../validations/admin/cms.validation');
-import { getCmsUrl, getSiteUrl, successWithData, successWithPagination } from "#utils";
+import { errorUnAuthorized, getCmsUrl, getSiteUrl, ifGranted, isAdmin, successWithData, successWithPagination } from "#utils";
 import { HTTP_STATUS } from "../../../constants";
 import { BadRequestException, NotFoundException, ServerException } from "../../../common/customExceptions";
+import { checkPermission, checkRole } from "#repos/acl.repository";
 type PagingResult = {
     list?: Array<any>; 
     totalCount?: number;
@@ -95,10 +96,19 @@ export const getNews = async (req: Request, res: Response, next: NextFunction) =
 export const updateNews = async (req: Request, res: Response, next: NextFunction) => {
     try {
         const { for:for1, ...formData } = req.body;
-
-        //clear uploaded Files
-        const post = await newsService.getNews(req.params.id, true);
         
+        //clear uploaded Files
+        const post = await newsService.getNews(req.params.id, false, true); // include User
+        // console.log("USer: ", req.user, post.dataValues);
+
+        //Check if owner of the post or admin or author or with permission EDIT_OTHERS_POST
+        const ifAllow = ifGranted(req.user, 'EDIT_OTHERS_POST');
+        const isAdm = isAdmin(req.user);
+        console.log("CHECKING POST OWNER or PERMISSION HOLDER: ", isAdm, ifAllow, post.user.id === req.user.id)
+
+        if (!isAdm && !ifAllow && post.user.id !== req.user.id) {
+            return res.status(401).json(errorUnAuthorized("you are not authorized to perform this action."));
+        }
         await newsService.updateNews(post.id, formData, true);
         if (req.file) {
             if(post.files){

@@ -113,6 +113,7 @@ export const assignPermissionsToRoles = async (req: Request, res: Response, next
             assignPermissionsToRole(key, req.body[key])
 
         }
+        // dismiss all active sessions by affected users
         return res.status(HTTP_STATUS.OK).json(successWithNoData())
     } catch (error) {
        next(error);
@@ -127,6 +128,8 @@ export const assignRolesToUsers = async (req: Request, res: Response, next: Next
         for (const key in req.body) {
             assignRolesToUser(key, req.body[key])
         }
+
+        // dismiss all active sessions by affected users
         return res.status(HTTP_STATUS.OK).json(successWithNoData())
     } catch (error) {
        next(error);

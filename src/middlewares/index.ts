@@ -15,11 +15,11 @@ const requiresBasicAuthentication = (req: Request, res: Response, next: NextFunc
     if (authHeader) {
       const token = authHeader.split(' ')[1]; // Bearer <token>
       
-      const payload = validateJWT(token);
+      const payload: any = validateJWT(token);
       if (!payload) {
         return res.status(HTTP_STATUS.UNAUTHORIZED).json(errorUnAuthorized('Token is invalid'));
       } else {
-        req.user = payload;
+        req.user = { ...payload };
         next();
       }
     } else {
@@ -34,7 +34,7 @@ const requiresJWTAuthentication = async (req: Request, res: Response, next: Next
     if (authHeader) {
       const token = authHeader.split(' ')[1]; // Bearer <token>
       try {
-        const payload = validateJWT(token);
+        const payload: any = validateJWT(token);
         if (!payload ) {
           return res.status(HTTP_STATUS.UNAUTHORIZED).json(errorUnAuthorized('Token is invalid'));
         } else {
@@ -44,8 +44,8 @@ const requiresJWTAuthentication = async (req: Request, res: Response, next: Next
           if(!lh || !lh.isActive){
             return res.status(HTTP_STATUS.UNAUTHORIZED).json(errorUnAuthorized('Token is invalid'));
           }
-          req.user = payload;
-          next();
+          req.user = { ...payload };
+          return next();
         }   
       } catch (error) {
         return res.status(HTTP_STATUS.UNAUTHORIZED).json(errorUnAuthorized('Token is invalid'));

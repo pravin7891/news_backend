@@ -1,7 +1,7 @@
 import db from "#models";
 const { User, Role, Permission, News } : { User?: any, Role?: any, Permission?: any, News?: any } = await db;
 // import Permission from "./permission";
-import { Op } from "sequelize";
+import { Op, where } from "sequelize";
 import { getCurrentDT } from '#utils';
 import { BadRequestException } from '../common/customExceptions';
 import isEmpty from '../validations/isEmpty';
@@ -138,8 +138,14 @@ export const bulkDeleteByIds = async (ids=[]) => {
   } finally {}
 }
 
-export const updateUser = async (user: any, updateObj: object) => {
+export const update = async (id: any, updateObj: object) => {
   try {
-    return await user.update(updateObj);
+    return await User.update(updateObj, { where: { id }});
+  } finally {}
+}
+
+export const updateWithInstance = async (user: any, updateObj: object) => {
+  try {
+    return await user.save(updateObj);
   } finally {}
 }
