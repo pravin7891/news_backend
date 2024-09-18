@@ -18,8 +18,9 @@ import { UpdateProfileDto } from '../dto/users.dto';
 import * as sitemapApiController from '@controllersBackendApi/sitemap.controller';
 import { CreateCategoryDto, UpdateCategoryDto } from '../dto/categories.dto';
 import { logIncomingReq } from '../middlewares/logging.middleware.js';
-import mCRouter from './news.route';
-import aclRouter from './acl.route';
+import mCRouter from './admin/news.route.js';
+import aclRouter from './admin/acl.route';
+import agenciesRouter from './admin/agencies.route';
 
 // all api incming requests with method and path
 adminApiRouter.use(logIncomingReq);
@@ -33,6 +34,7 @@ adminApiRouter.put('/categories/bulkActions', applyBulkActionsCategories);
 // Nested routers
 adminApiRouter.use("/acl", aclRouter);
 adminApiRouter.use("/news", mCRouter);
+adminApiRouter.use("/agencies", agenciesRouter);
 
 // Users
 adminApiRouter.route('/users')

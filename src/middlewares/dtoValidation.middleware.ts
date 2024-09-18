@@ -8,7 +8,7 @@ import { logger } from "@services";
 
 export default function DtoValidate(
   schema: new () => {},
-  skipMissingProperties = true
+  skipMissingProperties = false
 ): RequestHandler {
   return (req: Request, res: Response, next: NextFunction) => {
     const dtoObj = plainToInstance(schema, { ...req.body });
@@ -20,7 +20,7 @@ export default function DtoValidate(
       // forbidNonWhitelisted: true,
     }).then((errors: ValidationError[]) => {
       // console.log("V ERRORS: ",req.method, req.originalUrl, errors);
-      // console.log("dtoObj: ", dtoObj, req.body);
+       console.log("dtoObj: ", dtoObj, req.body);
 
       if (errors.length > 0) {
         //   const dtoErrors = errors.map((error: ValidationError) =>

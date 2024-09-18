@@ -1,10 +1,12 @@
 import { validateJWT } from "../utils/auth";
 import { HTTP_STATUS } from "../constants/index";
-import { errorUnAuthorized } from "../utils/responses";
+import { errorNotFound, errorUnAuthorized } from "../utils/responses";
 import * as lhRepo from "#repos/loginhistory.repository";
-import { Request, Response, NextFunction } from "express";
+import { Request, Response, NextFunction, RequestHandler } from "express";
+import { getNews } from "#repos/news.repository";
+import { findOne } from "#repos/agencies.repository";
 
-const requiresBasicAuthentication = (req: Request, res: Response, next: NextFunction) => {
+export const requiresBasicAuthentication = (req: Request, res: Response, next: NextFunction) => {
     if(!req.xhr){
         return res.status(401).json({
             message: "Unauthorized."
@@ -27,7 +29,7 @@ const requiresBasicAuthentication = (req: Request, res: Response, next: NextFunc
     }
   };
 
-const requiresJWTAuthentication = async (req: Request, res: Response, next: NextFunction) => {
+export const requiresJWTAuthentication = async (req: Request, res: Response, next: NextFunction) => {
     
     const authHeader = req.headers.authorization;
   
@@ -54,6 +56,26 @@ const requiresJWTAuthentication = async (req: Request, res: Response, next: Next
       return  res.status(HTTP_STATUS.UNAUTHORIZED).json(errorUnAuthorized('Token is invalid'));
     }
   };
-export {
-    requiresJWTAuthentication, requiresBasicAuthentication
-}
+
+
+  export const attachResource = (type: string): RequestHandler => {
+    return async (req: Request, res: Response, next: NextFunction, gid: number) => {
+      console.log("GID: ", type, gid);
+      let resource: any = null;
+      switch (type) {
+        case 'agency':
+          resource = await findOne(gid)
+          break;
+        case 'news':
+          resource = await getNews(gid)
+          break;
+        default:
+          break;
+      }
+      if(resource) { 
+        req.resource = resource;
+        return next();
+      }
+      return  res.status(HTTP_STATUS.NOT_FOUND).json(errorNotFound());
+    }
+  }

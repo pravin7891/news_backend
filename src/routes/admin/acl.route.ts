@@ -2,11 +2,11 @@
 
 import express from "express";
 import { getRoles, storeRole, storePermission, getPermissions, assignPermissionsToRoles, applyBulkActions, assignRolesToUsers } from '@controllersBackendApi/acl.controller';
-import { CreatePermissionDto, CreateRoleDto } from '../dto/acl.dto';
-import { IsAdmin } from '../middlewares/rbac.middleware.js';
+import { CreateRoleDto } from '@dtos';
+import { IsAdmin } from '../../middlewares/rbac.middleware.js';
 import multer from 'multer';
 const upload = multer({ dest: './uploads' })
-import DtoValidate from "../middlewares/dtoValidation.middleware.js";
+import DtoValidate from "../../middlewares/dtoValidation.middleware.js";
 
 const aclRouter = express.Router({ mergeParams: true });
 aclRouter.use(IsAdmin);

@@ -23,7 +23,7 @@ const logger = createLogger({
       timestamp(),
       loggerFormat
     ),
-    defaultMeta: { service: 'user-service' },
+    // defaultMeta: { service: 'user-service' },
     transports: [
       //
       // - Write all logs with importance level of `error` or less to `error.log`
@@ -31,7 +31,7 @@ const logger = createLogger({
       //
      
       new winston.transports.File({ filename: 'error.log', level: 'error' }),
-      new winston.transports.File({ filename: 'combined.log' }),
+      // new winston.transports.File({ filename: 'combined.log' }),
     ],
   });
   
